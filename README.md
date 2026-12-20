@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): What colour is it now?, Weave a sum, Add up the water
+- [Spectrum tricks](#spectrum-tricks): The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour
 - [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -164,6 +164,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 A Spectrum, doing things I didn't think it could.
 
+### The Silver Swan
+
+![A white swan on black, with a little silver fish in its beak. Under it are nine rows of water, stripes of cyan, blue and white going round like barber's poles](pictures/silver-swan.png)
+
+In 1773 somebody made a swan out of silver, sat on water made of glass rods that turn. It looks round, has a preen, sees a fish, and eats it. Here it is on a Spectrum. The water's nine glass rods. Turning one's only sliding its stripe along a dot, so it's never two colours in a square. It goes for thirty-two seconds, the same as the real one, and stops.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
+
 ### What colour is it now?
 
 ![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
@@ -187,6 +195,30 @@ x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the 
 A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts every dot to see if they all came home. There's 2,816 dots and it adds up half of them every time. There isn't any going backwards in the program. It only does the same step twice.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?add-up-the-water), [get the tape](tapes/add-up-the-water.tap).
+
+### Move me
+
+![A red brick mill at night with yellow lit windows, a tall chimney with smoke, a big moon, a little fire on the towpath, and a blue canal with a white weir falling in the middle](pictures/move-me.png)
+
+A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. Every square's got a FLASH bit and nobody wants FLASH, so I pinched it. If it's on, it means move me. Then a table turns it into a colour, and the next table turns it into the next one.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?move-me), [get the tape](tapes/move-me.tap).
+
+### The red and white ball
+
+![A red and white checked ball in the air over a white floor, with a grey shadow under it](pictures/the-red-and-white-ball.png)
+
+The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I looked how they did it. Only two colours anywhere, so it can't clash. Eight pictures, and each one's turned a bit and moved a dot, so one number does the spin and the going along. The shadow's always there, white on white, till the ball comes over it.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-red-and-white-ball), [get the tape](tapes/the-red-and-white-ball.tap).
+
+### One colour
+
+![A round kaleidoscope pattern on black: red spirals, cyan knots, yellow loops and magenta circles, all folded eight ways round the middle](pictures/one-colour.png)
+
+The man who invented the kaleidoscope said it looks best with only one colour in. Nobody's listened for two hundred years. So here's one where you can try it, with his own shapes in. O and P turn it. 1 is one colour, 2 is two that go together, 3 is the lot. A Spectrum's colours come in squares, and a square turned over is still a square, so the colours fold up with the picture and can't clash.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-colour), [get the tape](tapes/one-colour.tap).
 
 ## Try it
 
@@ -552,6 +584,10 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
+| `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
+| `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
+| `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
+| `one-colour.tap` | `73d1e2311ee795c9776d46f738ac715e4263392d3029e90a2434fa24707d4a58` |
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
 | `weave-a-sum.tap` | `898ae6c5924a923a05984a2ab787b51ce2881803261838994f9911b55be3f10d` |
 | `add-up-the-water.tap` | `bf2b0f9bac06d8d25c99bfb97083798785ae39a789874310aa8a33d0942c623f` |
