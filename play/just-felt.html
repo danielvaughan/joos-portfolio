@@ -13,10 +13,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #rope{font-weight:700;min-height:72px;min-width:124px;padding:0 18px;background:#f6c62f;color:#2a1c22;touch-action:none;user-select:none;-webkit-user-select:none}
 #rope small{display:block;font-weight:400;font-size:14px;line-height:1.15;margin-top:2px}
 #rope.down{background:#fff}
-#card{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 16px 14px;max-width:960px;margin:auto}
-#card button{background:#1c4b59;text-align:left;min-height:44px;padding:4px 10px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.15}
-#card svg{width:78px;flex:none}
-@media(min-width:700px){#card svg{width:96px}#card{grid-template-columns:repeat(4,1fr)}}
+#card{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:4px 16px 14px;max-width:960px;margin:auto}
+#card button{background:#1c4b59;text-align:left;min-height:44px;padding:4px 8px;display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.15}
+#card svg{width:58px;flex:none}
+@media(min-width:700px){#card svg{width:96px}#card{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:320px){#rope{min-width:98px;padding:0 8px}#row{gap:8px;padding:10px 10px 6px}#card{padding:4px 8px 14px}}
 :focus-visible{outline:4px solid #fff;outline-offset:2px}
 </style>
 <svg id="s" viewBox="0 0 960 560" role="img" aria-label="You're looking over somebody's shoulder. They've got long black hair and they're in a small red boat, holding a rope that goes down into the sea. There are bubbles where the rope goes in, and a float with a yellow flag further off.">
