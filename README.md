@@ -82,6 +82,14 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
 
+### What colour is it now?
+
+![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
+
+A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes and get somebody to tell you it. A Spectrum only has two colours in each little square. This has two on every line of every square, because it changes them while the telly's looking the other way.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?what-colour-is-it-now), [get the tape](tapes/what-colour-is-it-now.tap).
+
 ### Weave a sum
 
 ![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
@@ -494,6 +502,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
+| `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
 | `weave-a-sum.tap` | `898ae6c5924a923a05984a2ab787b51ce2881803261838994f9911b55be3f10d` |
 | `add-up-the-water.tap` | `bf2b0f9bac06d8d25c99bfb97083798785ae39a789874310aa8a33d0942c623f` |
 | `the-night-mail.tap` | `f2dc9fbb2299797e02c81122460f1a55bcf9e980d4a6b30f1d81cb6540cb77e6` |
