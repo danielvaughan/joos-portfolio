@@ -170,6 +170,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Lazy soap
+
+![Five coloured pins standing up, joined by shiny stripy walls of soap that meet in threes](pictures/lazy-soap.png)
+
+Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
+
+[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
+
 ### Eight perfect shuffles
 
 ![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again](pictures/eight-shuffles.png)
