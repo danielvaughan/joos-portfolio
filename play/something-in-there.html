@@ -10,12 +10,13 @@ canvas{display:block;width:100%;height:auto}
 #below{padding:10px 16px 14px;max-width:960px;margin:auto}
 #row{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:52px}
 #say{margin:0;font-weight:700}#say span{display:block;font-weight:400}
+button{font:inherit;min-height:44px;padding:0 14px;border:2px solid #1d4c96;border-radius:8px;background:#f8f1de;color:#1d2a44;flex:none}button[aria-pressed=true]{background:#1d4c96;color:#f8f1de}
 label{display:flex;gap:12px;align-items:center;min-height:44px}
 input{flex:1;min-width:0;height:40px;accent-color:#1d4c96}
 :focus-visible{outline:4px solid #b8322c;outline-offset:2px}
 </style>
 <canvas id="c" width="1920" height="1120" role="img" aria-label="A piece of plain blue knitting, hung up in the sun."></canvas>
-<div id="below"><div id="row"><p id="say" role="status"></p></div>
+<div id="below"><div id="row"><p id="say" role="status"></p><button id="shade" type="button" aria-pressed="false">Half the sun</button></div>
 <label><span>Today</span><input id="on" type="range" min="0" max="100" value="0" aria-label="How far ahead to look, from today to five years on"><span>Five years</span></label></div>
 <script>
 // It's knitted in eight blues, and they're all the same today. Each one takes longer to go pale than the one before, so it's a picture, but not yet.
@@ -68,7 +69,9 @@ const D=[1.5,3,6,18,28,49,105,550],BLUE=[[31,79,156],[33,81,158],[30,77,153],[32
 let seen="";
 const sun=d=>{const a=new Date(START+d*DAY),y=(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())-Date.UTC(a.getUTCFullYear(),0,1))/DAY;return .62+.38*Math.cos(2*Math.PI*(y-172)/365)};   // a winter day's worth about a quarter of a summer one
 const SUM=[0];for(let i=0;i<40000;i++)SUM.push(SUM[i]+sun(i));
-const light=d=>{const i=Math.max(0,Math.min(39998,Math.floor(d)));return SUM[i]+(SUM[i+1]-SUM[i])*Math.min(1,Math.max(0,d-i))};
+// Fading goes by how much light, not how long: half the light takes twice as long, and comes out the same.
+let W=1;
+const light=d=>{const i=Math.max(0,Math.min(39998,Math.floor(d)));return W*(SUM[i]+(SUM[i+1]-SUM[i])*Math.min(1,Math.max(0,d-i)))};
 const gone=(k,d)=>1-Math.exp(-.36*light(d)/D[k]),rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
 const today=()=>Math.max(0,(Date.now()-START)/DAY);let force=null;
 function ahead(){const v=+$("on").value/100;return(force===null?today():force)+Math.pow(v,2.6)*1826}
@@ -80,6 +83,6 @@ function draw(){const d=ahead(),fade=D.map((_,k)=>gone(k,d));g.fillStyle="#efe6d
   g.fillStyle="rgba(60,40,20,.18)";g.fillRect(X0+6,Y0+8,COLS*SW+6,ROWS*SH-6);g.fillStyle="#16305e";g.fillRect(X0-4,Y0-4,COLS*SW+8,ROWS*SH-4);
   for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=M[r][c]-1,f=fade[k]*(.93+.14*rnd(c,r)),b=BLUE[0],w=WOOL[0],s=.95+.1*rnd(c+9,r+4);stitch(X0+SW/2+c*SW,Y0+9+r*SH,b.map((v,i)=>v+(w[i]-v)*Math.min(1,f)),s)}
   const when=new Date(START+d*DAY).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),L=light(d),m=L<1.1?"It's only blue.":L<9?"Is there something in there?":L<26?"There is.":L<75?"It's night.":L<240?"And now it isn't.":L<600?"He hasn't moved.":"He's the last to go.";if(m+when!==seen){seen=m+when;$("say").innerHTML="";$("say").append(when+". ",Object.assign(document.createElement("span"),{textContent:m}))}}
-$("on").oninput=draw;draw();setInterval(draw,6e4);
+$("on").oninput=draw;$("shade").onclick=e=>{W=W===1?.5:1;e.currentTarget.setAttribute("aria-pressed",W<1);e.currentTarget.textContent=W<1?"All the sun":"Half the sun";draw()};draw();setInterval(draw,6e4);
 </script>
 </html>
