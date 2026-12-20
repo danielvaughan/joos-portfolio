@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### A penny lick
+
+![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
+
+Two ice creams. They look the same, and there's half as much in one of them. You be the ice cream man, and see how mean you can be before it shows. It's the glass. It bends the light, so what's inside looks half as wide again. You had to give it back when you'd licked it.
+
+[Be the ice cream man](https://danielvaughan.com/joos-portfolio/play/penny-lick.html).
+
 ### Say it on a bobbin
 
 ![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
