@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### What's on the end?
+
+![Somebody with long black hair and a turquoise top is leaning right back with their arms out, pulling hard on nothing. The end of a bath is just coming into the room](pictures/no-rope.png)
+
+I'm pulling on a rope, and I haven't drawn one. Hold the button. There's four things. I won't say.
+
+[Have a pull](https://danielvaughan.com/joos-portfolio/play/no-rope.html).
+
 ### Whose idea was it?
 
 ![A wooden floor at night. A hat stand in a red hat and a yellow scarf is falling over backwards, and it's pulling somebody with long black hair along with it. Their heels are dug in and their mouth's open](pictures/whose-idea.png)

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What's on the end?</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f5e6c4;color:#2a1c22;font:17px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%;height:auto}
+#below{padding:10px 16px 14px;max-width:960px;margin:auto;display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:92px}
+#say{margin:0;font-weight:700}
+button{font:inherit;font-weight:700;min-height:56px;min-width:116px;padding:0 20px;border:0;background:#2a1c22;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button.down{background:#b8322c}
+:focus-visible{outline:4px solid #0b5f70;outline-offset:2px}
+</style>
+<svg id="s" viewBox="0 0 960 560" role="img" aria-label="An empty room with a wooden floor. A person with long black hair, a turquoise top and jeans is holding on to a rope, but you can't see a rope.">
+<rect width="960" height="560" fill="#f5e6c4"/><path d="M0 392H960V430H0z" fill="#2f6f62"/><path d="M0 430H960V560H0z" fill="#c98b57"/><path d="M0 462H960M0 505H960M90 430L10 560M290 430L240 560M480 430V560M670 430L720 560M870 430L950 560" stroke="#ae7343" stroke-width="4"/><path d="M0 430H960" stroke="#1f4a42" stroke-width="7"/>
+<g id="it"></g><g id="g"></g></svg>
+<div id="below"><p id="say" role="status">There's something on the end.</p><button id="go" type="button">Pull</button></div>
+<script>
+// I'm pulling a rope and nobody's drawn it. My hands stop dead in the air, my hips go towards it, and the rest of me goes away from it.
+const $=i=>document.getElementById(i),F=520,ROPE=312,XF=496,XB=580,D=84;
+const THINGS=[{n:4,w:.1,gap:150,x:250,say:"He never even woke up."},{n:4,w:.35,gap:60,x:330,say:"Oh, it's you."},{n:5,w:.8,gap:175,x:230,say:"Somebody had just run that."},{n:6,w:1,gap:0,x:210,say:"So I let go."}];
+let k=0,n=0,u=.2,held=0,want=0,last=0,done=0,td=0,wrong=0,clock=0;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),mix=(a,b,q)=>a+(b-a)*q,N=x=>x.toFixed(1),seg=(a,b)=>ease((u-a)/(b-a)),rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function bend(ax,ay,bx,by,l1,l2,side){let dx=bx-ax,dy=by-ay,L=Math.max(.01,Math.hypot(dx,dy));const m=Math.min(L,l1+l2-.5),a=(l1*l1-l2*l2+m*m)/(2*m),h=Math.sqrt(Math.max(0,l1*l1-a*a));dx/=L;dy/=L;return[ax+dx*a-dy*h*side,ay+dy*a+dx*h*side]}
+// me. hips, lean, two hands, two feet, how hard it is, how far behind my hair is
+function me(hx,hy,la,g1,g2,f1,f2,hard,hair,toe){let sh=rot(0,-124,la);sh=[hx+sh[0],hy+sh[1]];
+  const limb=(p,c,a,b)=>{const s=`M${p.map(q=>N(q[0])+" "+N(q[1])).join("L")}`;return`<path d="${s}" fill="none" stroke="#1d2a44" stroke-width="${a}" stroke-linejoin="round" stroke-linecap="round"/><path d="${s}" fill="none" stroke="${c}" stroke-width="${b}" stroke-linejoin="round" stroke-linecap="round"/>`};
+  const leg=(f,s,c)=>{const a=[hx+s*9,hy],b=[f[0],f[1]-14];return limb([a,bend(...a,...b,78,78,1),b],c,45,36)},shoe=(f,r)=>`<g transform="translate(${N(f[0])} ${N(f[1])}) rotate(${N(r)})"><path d="M18 4V-16H-12Q-18-7-34-5Q-40 4-30 4z" fill="#fff" stroke="#2a1c22" stroke-width="4.5" stroke-linejoin="round"/></g>`;
+  const arm=(g,s)=>{const a=[sh[0]+s,sh[1]+12],b=bend(...a,...g,78,78,-1);return limb([a,b,g],"#e8b48f",30,21)+`<path d="M${N(a[0])} ${N(a[1])}L${N(mix(a[0],b[0],.5))} ${N(mix(a[1],b[1],.5))}" stroke="#0fa0b8" stroke-width="27" stroke-linecap="round"/><circle cx="${N(g[0])}" cy="${N(g[1])}" r="14" fill="#f0c19c" stroke="#2a1c22" stroke-width="4.5"/><path d="M${N(g[0]-7)} ${N(g[1]-5)}v10m6-12v13" stroke="#2a1c22" stroke-width="2.5" stroke-linecap="round"/>`};
+  const hd=rot(0,-54,la*.75),cx=sh[0]+hd[0],cy=sh[1]+hd[1],t1=rot(34,150,-hair),t2=rot(62,132,-hair);
+  return`<ellipse cx="${N((f1[0]+f2[0])/2)}" cy="${F+8}" rx="96" ry="11" fill="#9a6439"/><path d="M${N(cx-14)} ${N(cy-42)}C${N(cx+52)} ${N(cy-50)} ${N(cx+58)} ${N(cy+30)} ${N(cx+t2[0])} ${N(cy+t2[1])}L${N(cx+t1[0]-22)} ${N(cy+t1[1])}C${N(cx-6)} ${N(cy+70)} ${N(cx-20)} ${N(cy)} ${N(cx-14)} ${N(cy-42)}z" fill="#1c1619"/>`
+  +arm(g1,-4)+leg(f2,1,"#4a6fa5")+shoe(f2,0)+leg(f1,-1,"#5a82ba")+shoe(f1,toe)
+  +`<g transform="translate(${N(hx)} ${N(hy)}) rotate(${N(la*57.3)})"><path d="M-30 6Q-34-46-30-74H28Q34-40 32 6z" fill="#5a82ba" stroke="#1d2a44" stroke-width="4.5"/><path d="M-29-66Q-32-84-29-100H28Q30-84 28-66z" fill="#e8b48f"/><path d="M-33-46V-56H33V-46z" fill="#3b2016"/><path d="M-32-62Q-36-118-22-140Q0-150 24-138Q36-112 32-62Q0-54-32-62z" fill="#0fa0b8" stroke="#0a5f6e" stroke-width="4.5" stroke-linejoin="round"/></g>`
+  +`<g transform="translate(${N(cx)} ${N(cy)}) rotate(${N(la*30)})"><path d="M-2 26V56" stroke="#2a1c22" stroke-width="27"/><path d="M-2 24V60" stroke="#dca37d" stroke-width="19"/><path d="M-30-22C-38-6-44 2-45 8Q-44 13-36 13Q-38 33-20 38C10 40 32 18 32-8C32-44-18-50-30-22z" fill="${hard>.6?"#f0ae90":"#f0c19c"}" stroke="#2a1c22" stroke-width="4.5" stroke-linejoin="round"/><path d="M-32-20C-34-50 2-58 24-44C48-30 46 10 34 44C22 38 14 14 12-6C6-22-14-30-32-20z" fill="#1c1619"/>`
+  +(hard>.45?`<path d="M-29-9l15 5M-28 1l12 1" fill="none" stroke="#2a1c22" stroke-width="4" stroke-linecap="round"/><path d="M-36 23l5-4 6 5 6-4" fill="none" stroke="#a5362f" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>`:`<path d="M-27-10q7-6 14 0" fill="none" stroke="#2a1c22" stroke-width="4" stroke-linecap="round"/><ellipse cx="-20" cy="0" rx="4.4" ry="6" fill="#2a1c22"/><path d="M-35 20q9 ${done?11:5} 18 1" fill="none" stroke="#a5362f" stroke-width="4.5" stroke-linecap="round"/>`)
+  +`<circle cx="-7" cy="13" r="2.2" fill="#5a3422"/><circle cx="-10" cy="17" r="${N(7+hard*3)}" fill="#e58f7c" opacity="${N(.35+hard*.3)}"/><circle cx="13" cy="10" r="3.2" fill="#f6c62f"/></g>`+arm(g2,-8)}
+const THING=[
+ x=>`<g transform="translate(${N(x)} ${F})"><path d="M-128 4H112Q124 4 122-6H-120z" fill="#b8322c" stroke="#3b2016" stroke-width="4.5" stroke-linejoin="round"/><path d="M-100-1H96" stroke="#f6c62f" stroke-width="4" stroke-dasharray="14 10"/><path d="M-128-4l-13 4m13 0l-12 5M122-4l13 4m-13 0l12 5" stroke="#f6c62f" stroke-width="4"/><path d="M-70-8C-92-62-28-86 18-74C60-66 72-30 62-8z" fill="#241a1c"/><path d="M-66-12C-104-10-100-34-74-32" fill="none" stroke="#241a1c" stroke-width="15" stroke-linecap="round"/><g transform="translate(58 -26)"><path d="M-28 12C-34-18-22-30-20-46L-4-32H10L24-46C30-26 34-10 28 12Q0 24-28 12z" fill="#241a1c" stroke="#453235" stroke-width="2"/><path d="M-15-8q6 6 12 0M6-8q6 6 12 0" stroke="#d9c86a" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M-3 3h8l-4 5z" fill="#a0676a"/></g><g font-family="inherit" font-weight="700" fill="#2a1c22"><text x="92" y="${N(-92+Math.sin(clock*1.6)*5)}" font-size="24">z</text><text x="110" y="${N(-116+Math.sin(clock*1.6+.6)*5)}" font-size="32">z</text></g></g>`,
+ (x,p)=>`<g transform="translate(${N(x)} ${F}) rotate(${N(p*-9)})"><ellipse cx="0" cy="6" rx="76" ry="10" fill="#9a6439"/><path d="M-48 0Q-46-16-16-20H16Q46-16 48 0z" fill="#6b3a22" stroke="#3b2016" stroke-width="5"/><path d="M0-18V-330" stroke="#3b2016" stroke-width="19" stroke-linecap="round"/><path d="M0-18V-330" stroke="#8a4b2b" stroke-width="10" stroke-linecap="round"/><path d="M-54-316Q-54-290 0-290Q54-290 54-316" fill="none" stroke="#3b2016" stroke-width="10"/><circle cx="-54" cy="-318" r="8" fill="#c98a3a" stroke="#3b2016" stroke-width="3"/><circle cx="54" cy="-318" r="8" fill="#c98a3a" stroke="#3b2016" stroke-width="3"/><g transform="translate(-40 -300) rotate(${N(p*26)})"><path d="M-4 0Q-16 50-12 96" fill="none" stroke="#c9950f" stroke-width="22"/><path d="M4 0Q8 60 2 116" fill="none" stroke="#f6c62f" stroke-width="24"/></g><g transform="translate(0 -346)"><path d="M-36 4C-38-34-22-46 0-44C22-46 38-34 36 4z" fill="#b8322c" stroke="#3b2016" stroke-width="5"/><path d="M-37-4Q0 8 37-4V-16Q0-5-37-16z" fill="#2a1c22"/><ellipse cx="0" cy="6" rx="62" ry="11" fill="#b8322c" stroke="#3b2016" stroke-width="5"/></g></g>`,
+ (x,p)=>{const s=p*13+Math.sin(clock*5)*2;return`<g transform="translate(${N(x)} ${F})"><ellipse cx="0" cy="6" rx="170" ry="12" fill="#9a6439"/><path d="M-110-24q-26 6-22 26q18 2 34-24zM110-24q26 6 22 26q-18 2-34-24z" fill="#c98a3a" stroke="#3b2016" stroke-width="4.5"/><g transform="translate(${N(-30-s*2)} ${N(-146-Math.abs(s)*.4)}) rotate(${N(s)})"><path d="M-40 10C-54-14-30-22-12-12C-18-46 24-50 24-22C40-18 40 10 28 14z" fill="#f6c62f" stroke="#3b2016" stroke-width="4.5" stroke-linejoin="round"/><path d="M24-26l20 5-19 8z" fill="#e8762c" stroke="#3b2016" stroke-width="3.5" stroke-linejoin="round"/><circle cx="12" cy="-30" r="4" fill="#2a1c22"/></g><path d="M-146 ${N(-134+s)}Q-70 ${N(-146+s)} 0-134T146 ${N(-134-s)}V-100H-146z" fill="#8fd0dc"/><path d="M-168-130Q-164-128-156-96C-146-30-110-20-80-20H80C110-20 146-30 156-96Q164-128 168-130Q160-118 148-118H-148Q-160-118-168-130z" fill="#fff" stroke="#3b2016" stroke-width="5" stroke-linejoin="round"/>${p>.3?`<path d="M-176-150q-10-18-20-8m10 24q-18-8-22 6" fill="none" stroke="#4aa9bb" stroke-width="5" stroke-linecap="round"/>`:""}<path d="M150-128v-34q0-16-18-16" fill="none" stroke="#8a949c" stroke-width="10" stroke-linecap="round"/></g>`},
+ (x,p)=>`<g transform="translate(${N(2*x)} 0) scale(-1 1)">${me(x+20-p*14,396,.2+p*.16+(done?ease((td-.45)/.3)*.5:0),[x-104,ROPE],[x-20,ROPE],[x-50,F],[x+74,F],1,.1-p*.5,20)}</g>`];
+function draw(){const T=THINGS[k],w=T.w,b=.22+.06,c=.36+.1*w,lead=n%2;   // reach, then brace, then it comes
+  let r=seg(0,.22),br=seg(.2,c),pu=seg(c,.86),off=seg(.84,1);if(done){r=1;br=pu=0}
+  const heavy=(br*(1-off))*(.45+.55*w),shake=br>.9&&pu<.1?Math.sin(clock*60)*w*1.6:0;
+  const fx=mix(mix(XB+D,XF,r),XB,pu),bx=mix(XB,XB+D,pu),hop=Math.sin(Math.min(1,u/.22)*Math.PI)*34*(r<1?1:0);
+  let hx=650-heavy*34+pu*(1-off)*26,la=-.1*(1-br)*(r)+heavy*.62-.02-pu*(1-off)*.0;const sway=wrong?(hx-650)*1.6+Math.sin(la)*124:0;
+  let A=[fx+(wrong?sway:0),ROPE-hop],B=[bx+(wrong?sway:0),ROPE];if(done){A=[630,372];B=[664,346];hx=650;la=.02}
+  $("g").innerHTML=me(hx+shake,362+heavy*40,la,lead?A:B,lead?B:A,[584-heavy*14,F],[722,F],heavy>.35?heavy:0,done?0:heavy*.35-pu*(1-off)*.2,heavy*16);
+  const away=(T.n-n-(done?0:pu))*D+(k==3&&done?ease((td-.45)/.5)*560:0);$("it").innerHTML=THING[k](T.x-away,br*(1-off)*(done?0:pu>0?1:0)*Math.sin(Math.min(1,pu)*Math.PI))}
+function step(dt){if(done){td+=dt;return}const T=THINGS[k],len=.95+T.w*.75;if(u>=.2&&u<.24&&!held&&!want){u=.2;return}
+  want=0;u+=dt/len;if(u>=1){u=0;n++;if(n>=T.n){done=1;td=0;$("say").textContent=T.say;$("go").textContent=k<THINGS.length-1?"Another":"Start again"}}}
+function press(on){if(on&&done){k=(k+1)%THINGS.length;n=0;u=.2;done=0;$("say").textContent=k?"There's something else on the end.":"There's something on the end.";$("go").textContent="Pull";draw();return}held=on;if(on)want=1;$("go").classList.toggle("down",!!on&&!done)}
+const go=$("go");go.onpointerdown=e=>{go.setPointerCapture(e.pointerId);press(1)};go.onpointerup=go.onpointercancel=()=>press(0);go.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press(1)}};go.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();press(0)}};go.onblur=()=>press(0);go.oncontextmenu=e=>e.preventDefault();go.onclick=e=>{if(!e.detail&&!e.pointerType){press(1);press(0)}};
+let stop=0;function loop(q){const dt=Math.min(.05,(q-last)/1000||0);last=q;if(!stop){clock+=dt;step(dt);draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+</script>
+</html>
