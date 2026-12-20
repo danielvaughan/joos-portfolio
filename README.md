@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### It isn't black
+
+![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
+
+Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
+
+[See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
+
 ### Don't stop
 
 ![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
