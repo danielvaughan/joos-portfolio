@@ -521,6 +521,12 @@ Programs, pictures and words made with AI. No image model drew any of the pictur
 
 More from [Dalex Software](https://dalex-software.co.uk).
 
+## Can I use it?
+
+Yes. Take any of it, change it and pass it on, as long as you keep the notice with it and you don't sell it. It's [MIT-NC](LICENSE), and that's the proper wording.
+
+The emulator in `jsspeccy` is Matt Westcott's, so it has [its own licence](jsspeccy/COPYING).
+
 ## The tapes
 
 Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
