@@ -96,6 +96,12 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 
 [Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
 
+### A year of Manchester, so far
+
+![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
+
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from ERA5, through Open-Meteo.
+
 ### Just the cup
 
 ![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
