@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Whose idea was it?
+
+![A wooden floor at night. A hat stand in a red hat and a yellow scarf is falling over backwards, and it's pulling somebody with long black hair along with it. Their heels are dug in and their mouth's open](pictures/whose-idea.png)
+
+I'm dancing with a hat stand. It's the same dance every time, and all you can change is who goes first. Fred Astaire did it with a hat rack in 1951, because his partner didn't turn up.
+
+[Have a dance](https://danielvaughan.com/joos-portfolio/play/whose-idea.html).
+
 ### Never sneeze
 
 ![A marsh at sunrise. Somebody in a white sheet with a net over their face is kneeling, with wide eyes. The crane puppet on their own arm has turned round and is glaring at them. A fluffy ginger chick is wide awake](pictures/never-sneeze.png)

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whose idea was it?</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#f3c9b4;color:#2a1c22;font:17px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%;height:auto}
+#below{padding:10px 16px 14px;max-width:960px;margin:auto;display:grid;grid-template-columns:1fr auto;gap:2px 16px;align-items:center}
+#w{display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;font-weight:700}
+input{width:100%;height:44px;accent-color:#b8322c;margin:0}
+button{font:inherit;font-weight:700;min-height:44px;min-width:78px;padding:0 14px;border:0;background:#2a1c22;color:#fff;cursor:pointer}
+:focus-visible{outline:4px solid #0b5f70;outline-offset:2px}
+@media(max-width:520px){#w{grid-template-columns:1fr 1fr}#w input{grid-row:1;grid-column:1/3}#w label:last-child{text-align:right}}
+</style>
+<svg id="s" viewBox="0 0 960 620" role="img" aria-label="A wooden floor at night. A person with long black hair, a turquoise top and jeans is dancing with a hat stand that's got a red hat and a yellow scarf on.">
+<rect width="960" height="620" fill="#f3c9b4"/><path d="M0 0H960V470H0z" fill="#e9a98f"/>
+<g fill="#26314f" stroke="#fff3e2" stroke-width="10"><path d="M70 60H250V300H70zM710 60H890V300H710z"/></g><path d="M160 60V300M70 180H250M800 60V300M710 180H890" stroke="#fff3e2" stroke-width="7"/><circle cx="845" cy="112" r="20" fill="#fff3c4"/><g fill="#fff3c4"><circle cx="110" cy="110" r="3"/><circle cx="205" cy="90" r="3"/><circle cx="215" cy="230" r="3"/><circle cx="755" cy="225" r="3"/><circle cx="760" cy="95" r="3"/></g>
+<path d="M0 470H960V620H0z" fill="#b87348"/><path d="M0 505H960M0 552H960M120 470L40 620M300 470L262 620M480 470V620M660 470L698 620M840 470L920 620" stroke="#a0603a" stroke-width="4"/><path d="M0 470H960" stroke="#7c4529" stroke-width="8"/>
+<g id="g"></g></svg>
+<div id="below"><div id="w"><label for="d">I go first</label><input id="d" type="range" min="-100" max="100" value="-100"><label for="d">It goes first</label></div><button id="go" type="button">Stop</button></div>
+<script>
+// The two of them do the same dance every time. All the slider does is start one of them a bit sooner, up to a third of a second.
+const $=i=>document.getElementById(i),BEAT=.62,GAP=.34;let t=0,last=0,on=1,d=-1;
+const ease=x=>x<0?0:x>1?1:x*x*(3-2*x),mix=(a,b,k)=>a+(b-a)*k;
+function key(L,p){p=((p%8)+8)%8;const i=Math.floor(p),k=ease((p-i)/.72);return mix(L[(i+7)%8],L[i],k)}
+// eight beats: rock, rock, rock, rock, spin, spin, dip, up
+const LEAN=[-14,5,-14,5,-3,-3,-38,0],GO=[-26,16,-34,20,0,0,-30,0],HOP=[1,1,1,1,0,0,0,.5];
+const spin=p=>{p=((p%8)+8)%8;return ease((p-4)/1.8)*Math.PI*2};
+const hop=p=>{p=((p%8)+8)%8;const i=Math.floor(p),f=(p-i)/.6;return f<1?Math.sin(f*Math.PI)*HOP[i]:0};
+const rot=(x,y,a)=>[x*Math.cos(a)-y*Math.sin(a),x*Math.sin(a)+y*Math.cos(a)];
+function bend(ax,ay,bx,by,l1,l2,side){let dx=bx-ax,dy=by-ay,D=Math.max(.01,Math.hypot(dx,dy));const m=Math.min(D,l1+l2-.5),a=(l1*l1-l2*l2+m*m)/(2*m),h=Math.sqrt(Math.max(0,l1*l1-a*a));dx/=D;dy/=D;return[ax+dx*a-dy*h*side,ay+dy*a+dx*h*side]}
+const n=x=>x.toFixed(1);
+function scene(ps,ph,dt){const F=560,H=350;
+  // the hat stand
+  const a=key(LEAN,ps)*Math.PI/180,sx=330+key(GO,ps),sy=F-hop(ps)*16,w=48,piv=a<0?-w:w,at=(x,y)=>{const r=rot(x-piv,y,a);return[sx+piv+r[0],sy+r[1]]},deg=a*57.2958,turn=Math.cos(spin(ps)),side=Math.sin(spin(ps));
+  const a2=key(LEAN,ps-.35)*Math.PI/180,fly=(a-a2)*1.3+side*.9;   // the scarf's always a bit late
+  let o=`<ellipse cx="${sx}" cy="${F+10}" rx="76" ry="11" fill="#8d5231"/>`;
+  const hook=(u,y,l)=>{const x=u*turn;return`<path d="M0 ${y+26}Q${x*l*.7} ${y+26} ${x*l} ${y-6}" fill="none" stroke="#3b2016" stroke-width="10" stroke-linecap="round"/><circle cx="${x*l}" cy="${y-8}" r="8" fill="#c98a3a" stroke="#3b2016" stroke-width="3"/>`};
+  const sc=[-40*turn,-H+40],e=rot(0,118,-fly),e2=rot(0,96,-fly*1.4);
+  o+=`<g transform="translate(${n(sx+piv)} ${n(sy)}) rotate(${n(deg)}) translate(${-piv} 0)"><path d="M-48 0Q-46-16-16-20H16Q46-16 48 0z" fill="#6b3a22" stroke="#3b2016" stroke-width="5" stroke-linejoin="round"/><path d="M0-18V${-H}" stroke="#3b2016" stroke-width="19" stroke-linecap="round"/><path d="M0-18V${-H}" stroke="#8a4b2b" stroke-width="10" stroke-linecap="round"/><path d="M-11-120H11M-11-262H11" stroke="#3b2016" stroke-width="7"/>${hook(-1,-H+20,54)}${hook(1,-H+20,54)}<circle cx="0" cy="${-H-6}" r="12" fill="#c98a3a" stroke="#3b2016" stroke-width="4"/>`;
+  o+=`<g transform="translate(${n(sc[0])} ${sc[1]})"><path d="M-6-14Q${n(e2[0]*.4-10)} ${n(e2[1]*.5)} ${n(e2[0]-16)} ${n(e2[1])}" fill="none" stroke="#c9950f" stroke-width="22"/><path d="M4-14Q${n(e[0]*.4+6)} ${n(e[1]*.5)} ${n(e[0])} ${n(e[1])}" fill="none" stroke="#f6c62f" stroke-width="24"/><path d="M${n(e[0]-11)} ${n(e[1])}l-2 13m11-12l0 14m11-14l3 13" stroke="#f6c62f" stroke-width="4"/></g>`;
+  o+=`<g transform="translate(${n(20*turn)} ${-H-16}) rotate(${n(8*turn)})"><path d="M-36 4C-38-34-22-46 0-44C22-46 38-34 36 4z" fill="#b8322c" stroke="#3b2016" stroke-width="5"/><path d="M-37-4Q0 8 37-4V-16Q0-5-37-16z" fill="#2a1c22"/><ellipse cx="0" cy="6" rx="62" ry="11" fill="#b8322c" stroke="#3b2016" stroke-width="5"/></g></g>`;
+  // me
+  const b=key(LEAN,ph)*Math.PI/180,dip=Math.max(0,-key(LEAN,ph)-13)/25;let hx=580+key(GO,ph)-dip*60,hy=388-hop(ph)*13+dip*16,pull=Math.max(0,d)*Math.max(0,Math.min(1,(b-a)/.42)),la=b*.62-.04+pull*.5;   // if it's got away from me, I lean the other way
+  let sh=rot(0,-124,la);sh=[hx+sh[0],hy+sh[1]];const R=146;
+  // keep hold. wherever the pole's got to, that's where my hands are
+  const grip=q=>{const g=at(0,-q);return g};let g1=grip(226),g2=grip(160);const over=Math.hypot(g2[0]-sh[0],g2[1]-sh[1])-R;if(over>0){hx-=over*.9;sh[0]-=over*.9}
+  const st=((ph%8)+8)%8,bt=Math.floor(st),lift=hop(ph),A=bt%2?1:0,f1=[hx-34-pull*40-(A?0:lift*14),F-(A?0:lift*34)],f2=[mix(hx+42,hx+128,dip),F-(A?lift*34:0)-dip*74];
+  const leg=(f,s,c)=>{const k=bend(hx+s*9,hy,f[0],f[1]-14,94,94,1);return`<path d="M${n(hx+s*9)} ${n(hy)}L${n(k[0])} ${n(k[1])}L${n(f[0])} ${n(f[1]-14)}" fill="none" stroke="#1d2a44" stroke-width="45" stroke-linejoin="round" stroke-linecap="round"/><path d="M${n(hx+s*9)} ${n(hy)}L${n(k[0])} ${n(k[1])}L${n(f[0])} ${n(f[1]-14)}" fill="none" stroke="${c}" stroke-width="36" stroke-linejoin="round" stroke-linecap="round"/>`},shoe=(f,r)=>`<g transform="translate(${n(f[0])} ${n(f[1])}) rotate(${n(r)})"><path d="M18 4V-16H-12Q-18-7-34-5Q-40 4-30 4z" fill="#fff" stroke="#2a1c22" stroke-width="4.5" stroke-linejoin="round"/></g>`;
+  const arm=(g,s)=>{const x=sh[0]+s,y=sh[1]+12,k=bend(x,y,g[0],g[1],78,78,-1);return`<path d="M${n(x)} ${n(y)}L${n(k[0])} ${n(k[1])}L${n(g[0]+6)} ${n(g[1])}" fill="none" stroke="#2a1c22" stroke-width="30" stroke-linejoin="round" stroke-linecap="round"/><path d="M${n(x)} ${n(y)}L${n(k[0])} ${n(k[1])}L${n(g[0]+6)} ${n(g[1])}" fill="none" stroke="#e8b48f" stroke-width="21" stroke-linejoin="round" stroke-linecap="round"/><path d="M${n(x)} ${n(y)}L${n(mix(x,k[0],.5))} ${n(mix(y,k[1],.5))}" stroke="#0fa0b8" stroke-width="27" stroke-linecap="round"/>`};
+  const lb=key(LEAN,ph-.4)*Math.PI/180,hair=(la-lb*.62)*1.5+Math.sin(spin(ph))*.35,hd=rot(0,-54,la*.8);const cx=sh[0]+hd[0],cy=sh[1]+hd[1],tip=rot(34,150,-hair),tip2=rot(62,132,-hair);
+  o+=`<ellipse cx="${n(hx)}" cy="${F+10}" rx="92" ry="11" fill="#8d5231"/>`;
+  o+=`<path d="M${n(cx-14)} ${n(cy-42)}C${n(cx+52)} ${n(cy-50)} ${n(cx+58)} ${n(cy+30)} ${n(cx+tip2[0])} ${n(cy+tip2[1])}L${n(cx+tip[0]-22)} ${n(cy+tip[1])}C${n(cx-6)} ${n(cy+70)} ${n(cx-20)} ${n(cy)} ${n(cx-14)} ${n(cy-42)}z" fill="#1c1619"/>`;
+  o+=leg(f2,1,"#4a6fa5")+shoe(f2,-dip*58)+arm(g1,-4)+leg(f1,-1,"#5a82ba")+shoe(f1,pull*30);
+  const px=la>0?1:1;o+=`<g transform="translate(${n(hx)} ${n(hy)}) rotate(${n(la*57.2958)})"><path d="M-30 6Q-34-46-30-74H28Q34-40 32 6z" fill="#5a82ba" stroke="#1d2a44" stroke-width="4.5"/><path d="M-29-66Q-32-84-29-100H28Q30-84 28-66z" fill="#e8b48f"/><path d="M-33-46V-56H33V-46z" fill="#3b2016"/><path d="M-32-62Q-36-118-22-140Q0-150 24-138Q36-112 32-62Q0-54-32-62z" fill="#0fa0b8" stroke="#0a5f6e" stroke-width="4.5" stroke-linejoin="round"/></g>`;
+  // head, facing the hat stand
+  o+=`<g transform="translate(${n(cx)} ${n(cy)}) rotate(${n(la*38)})"><path d="M-2 26V56" stroke="#2a1c22" stroke-width="27"/><path d="M-2 24V60" stroke="#dca37d" stroke-width="19"/><path d="M-30-22C-38-6-44 2-45 8Q-44 13-36 13Q-38 33-20 38C10 40 32 18 32-8C32-44-18-50-30-22z" fill="#f0c19c" stroke="#2a1c22" stroke-width="4.5" stroke-linejoin="round"/><path d="M-32-20C-34-50 2-58 24-44C48-30 46 10 34 44C22 38 14 14 12-6C6-22-14-30-32-20z" fill="#1c1619"/><path d="M-27 ${n(-9-pull*9)}q7-${n(6+pull*3)} 14 0" fill="none" stroke="#2a1c22" stroke-width="4" stroke-linecap="round"/><ellipse cx="-20" cy="0" rx="${n(4.4+pull*3.6)}" ry="${n(6+pull*4)}" fill="${pull>.3?"#fff":"#2a1c22"}" stroke="#2a1c22" stroke-width="${pull>.3?3:0}"/>${pull>.3?`<circle cx="-23" cy="0" r="3.4" fill="#2a1c22"/>`:""}${pull>.3?`<ellipse cx="-28" cy="24" rx="${n(3+pull*4)}" ry="${n(3+pull*6)}" fill="#a5362f" stroke="#2a1c22" stroke-width="3"/>`:`<path d="M-35 20q9 9 18 1" fill="none" stroke="#a5362f" stroke-width="4.5" stroke-linecap="round"/>`}<circle cx="-7" cy="13" r="2.2" fill="#5a3422"/><circle cx="-10" cy="17" r="7" fill="#e58f7c" opacity=".35"/><circle cx="13" cy="10" r="3.2" fill="#f6c62f"/></g>`;
+  o+=arm(g2,-8)+`<circle cx="${n(g2[0]+3)}" cy="${n(g2[1])}" r="14" fill="#f0c19c" stroke="#2a1c22" stroke-width="4.5"/><circle cx="${n(g1[0]+3)}" cy="${n(g1[1])}" r="13" fill="#f0c19c" stroke="#2a1c22" stroke-width="4.5"/>`;
+  $("g").innerHTML=o}
+function draw(){const off=d*GAP/BEAT/2;scene(t/BEAT+off,t/BEAT-off)}
+$("d").oninput=e=>{d=e.target.value/100;draw()};$("go").onclick=()=>{on=!on;$("go").textContent=on?"Stop":"Dance"};
+if(matchMedia("(prefers-reduced-motion:reduce)").matches){on=0;$("go").textContent="Dance"}
+let held=0;function loop(k){const dt=Math.min(.05,(k-last)/1000||0);last=k;if(on&&!held){t+=dt;draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+</script>
+</html>
