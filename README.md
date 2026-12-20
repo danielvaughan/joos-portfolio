@@ -66,6 +66,12 @@ You're in the sorting van, in the dark, and the train won't wait. Swing the bag 
 
 ## Look
 
+### Where've you been?
+
+![A big pale furry moth flat against a dark kitchen window, seen from indoors, under a red checked curtain. It looks straight out with round black eyes, and its chest is covered in yellow, orange, white, purple and green pollen](pictures/whereve-you-been.png)
+
+People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
+
 ### Nobody's up yet
 
 ![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
