@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Till you can just feel them
+
+![A diver in a brass helmet has come up out of the sea, holding up a yellow teapot. There's a black cat in the helmet, with its eyes shut. Somebody with long black hair is in a red boat, holding the rope](pictures/just-felt.png)
+
+There's somebody under the water, and all you've got is a rope. Hold it for a pull, tap it for a tug. They'll send it back. It's what divers really use. The book I got it from is from 1911, and it says to pull up the slack "till the diver can be just felt".
+
+[Take the rope](https://danielvaughan.com/joos-portfolio/play/just-felt.html).
+
 ### What's on the end?
 
 ![Somebody with long black hair and a turquoise top is leaning right back with their arms out, pulling hard on nothing. The end of a bath is just coming into the room](pictures/no-rope.png)

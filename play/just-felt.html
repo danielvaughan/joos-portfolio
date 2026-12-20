@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Till you can just feel them</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#12343f;color:#fff;font:17px/1.3 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%;height:auto}
+#row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px 6px;max-width:960px;margin:auto;min-height:88px}
+#say{margin:0;font-weight:700}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#rope{font-weight:700;min-height:72px;min-width:124px;padding:0 18px;background:#f6c62f;color:#2a1c22;touch-action:none;user-select:none;-webkit-user-select:none}
+#rope small{display:block;font-weight:400;font-size:14px;line-height:1.15;margin-top:2px}
+#rope.down{background:#fff}
+#card{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px 16px 14px;max-width:960px;margin:auto}
+#card button{background:#1c4b59;text-align:left;min-height:44px;padding:4px 10px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.15}
+#card svg{width:78px;flex:none}
+@media(min-width:700px){#card svg{width:96px}#card{grid-template-columns:repeat(4,1fr)}}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+</style>
+<svg id="s" viewBox="0 0 960 560" role="img" aria-label="You're looking over somebody's shoulder. They've got long black hair and they're in a small red boat, holding a rope that goes down into the sea. There are bubbles where the rope goes in, and a float with a yellow flag further off.">
+<rect width="960" height="560" fill="#f2b98f"/><circle cx="742" cy="178" r="46" fill="#f9e3b0"/><path d="M0 190H960V560H0z" fill="#1d7280"/><path d="M0 190H960V250H0z" fill="#2f8a94"/><path d="M0 250H960V330H0z" fill="#267e8a"/>
+<g id="w" stroke="#8fd0d0" stroke-width="4" stroke-linecap="round"></g><g id="sea"></g><g id="boat"></g><g id="marks"></g></svg>
+<div id="row"><p id="say" role="status">There's somebody down there, under the bubbles. Get them to the flag.</p><button id="rope" type="button">The rope<small>hold: a pull<br>tap: a tug</small></button></div>
+<div id="card"></div>
+<script>
+// Hold for a pull, tap for a tug. Whatever I send down, they send it back, so I know they've got it. If it's not on the card, nothing comes back.
+const $=i=>document.getElementById(i),N=x=>x.toFixed(1),mix=(a,b,q)=>a+(b-a)*q,ease=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const CARD=[["P","Are you all right?"],["PP","I'm sending something down"],["PPP","Go back down"],["PPPP","Come up"],["TT","Go further out"],["TTTTT","Come back this way"],["TTT","Go right"],["TTTT","Go left"]];
+const FIND=["teapot","skate","duck"],SPOT=[[1,1],[3,2],[0,2]],stop={on:0};
+let cx=2,cy=0,x=2,y=0,n=0,up=0,upWant=0,found=0,sent="",back="",sentOn=0,since=-1,downAt=-1,taut=0,tw=0,tug=0,busy=0,t=0,last=0,tea=0,eye=0,q=[],open=[];
+const pos=(a,b)=>{const Y=[366,292,236][0]+(b<=1?(292-366)*b:-74+(236-292)*(b-1)),k=(Y-110)/230;return[480+(a-2)*190*k,Y,k]};
+function marks(s,X,Y,c){let o="",p=X,k=0;for(const m of s){if(m==="P"){o+=`<path d="M${p} ${Y}h44" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`;p+=68;k=0}else{o+=`<circle cx="${p}" cy="${Y}" r="7.5" fill="${c}"/>`;k++;p+=k%2?20:38}}return o}
+function wide(s){let p=0,k=0;for(const m of s){if(m==="P"){p+=68;k=0}else{k++;p+=k%2?20:38}}return p}
+$("card").innerHTML=CARD.map((c,i)=>`<button type="button" data-i="${i}"><svg viewBox="-14 0 276 26" aria-hidden="true">${marks(c[0],0,13,"#f6c62f")}</svg><span>${c[1]}</span></button>`).join("");
+[...$("card").children].forEach((b,i)=>b.setAttribute("aria-label",`${CARD[i][1]}: ${CARD[i][0].length} ${CARD[i][0][0]==="P"?"pull":"tug"}${CARD[i][0].length>1?"s":""}`));
+const ITEM={teapot:`<path d="M-26 0Q-30-34 0-36Q30-34 26 0z" fill="#f6c62f" stroke="#2a1c22" stroke-width="4"/><path d="M24-22q18-2 20-18M-26-24q-20-4-18 10q2 12 18 8" fill="none" stroke="#2a1c22" stroke-width="7"/><circle cy="-40" r="5" fill="#2a1c22"/>`,skate:`<path d="M-20-58H6V-30Q32-26 32-10H-20z" fill="#fff" stroke="#2a1c22" stroke-width="4" stroke-linejoin="round"/><path d="M6-50h-14M6-40h-14" stroke="#b8322c" stroke-width="4"/><circle cx="-10" cy="-2" r="8" fill="#b8322c" stroke="#2a1c22" stroke-width="3"/><circle cx="22" cy="-2" r="8" fill="#b8322c" stroke="#2a1c22" stroke-width="3"/>`,duck:`<path d="M-34-6C-40-22-22-26-10-18C-14-42 20-44 20-22C32-16 30 2 18 2H-20z" fill="#f6c62f" stroke="#2a1c22" stroke-width="4" stroke-linejoin="round"/><path d="M20-24l16 4-15 6z" fill="#e8762c" stroke="#2a1c22" stroke-width="3"/><circle cx="10" cy="-25" r="3.4" fill="#2a1c22"/>`};
+function diver(X,Y,k,u){k*=1.35;const h=(1-u)*150;return`<svg x="${N(X-110*k)}" y="${N(Y-190*k)}" width="${N(220*k)}" height="${N(190*k)}" viewBox="-110 -190 220 190"><g transform="translate(0 ${N(h)})"><path d="M-52 10V-26Q-44-46 0-46T52-26V10z" fill="#7a6a4a" stroke="#2a1c22" stroke-width="5"/><g transform="translate(64 -${found?64:0}) rotate(8)">${found?`<path d="M-24 60L2 2" stroke="#2a1c22" stroke-width="26" stroke-linecap="round"/><path d="M-24 60L2 2" stroke="#7a6a4a" stroke-width="17" stroke-linecap="round"/><g transform="translate(2 -4)">${ITEM[FIND[n%3]]}</g>`:""}</g><path d="M-44-36H44V-52H-44z" fill="#a5702a" stroke="#2a1c22" stroke-width="5"/><circle cy="-92" r="46" fill="#d29a3f" stroke="#2a1c22" stroke-width="5"/><path d="M-34-112Q-24-130-6-132" fill="none" stroke="#f6dc9a" stroke-width="6" stroke-linecap="round"/><circle cx="-38" cy="-92" r="9" fill="#23343a" stroke="#2a1c22" stroke-width="4"/><circle cx="38" cy="-92" r="9" fill="#23343a" stroke="#2a1c22" stroke-width="4"/><circle cy="-90" r="28" fill="#cfe6e2" stroke="#8a5a1d" stroke-width="7"/><path d="M-20-72V-104L-9-98H9L20-104V-72Q0-58-20-72z" fill="#241a1c"/>${eye?`<path d="M-14-86h9M5-86h9" stroke="#d9c86a" stroke-width="3.5" stroke-linecap="round"/>`:`<circle cx="-9" cy="-86" r="5.5" fill="#d9c86a"/><circle cx="9" cy="-86" r="5.5" fill="#d9c86a"/><path d="M-9-90v8M9-90v8" stroke="#241a1c" stroke-width="3"/>`}<path d="M-3-77h6l-3 4z" fill="#a0676a"/><path d="M-14-75l-9-2m9 5l-9 2M14-75l9-2m-9 5l9 2" stroke="#8d7f80" stroke-width="1.6"/></g></svg><ellipse cx="${N(X)}" cy="${N(Y)}" rx="${N(76*k)}" ry="${N(12*k)}" fill="none" stroke="#fff" stroke-width="5"/>`}
+function flag(){const s=SPOT[n%3],[X,Y,k]=pos(...s),b=Math.sin(t*2)*4*k;return`<g transform="translate(${N(X+74*k)} ${N(Y+b)}) scale(${N(k)})"><path d="M0-14V-104" stroke="#2a1c22" stroke-width="6"/><path d="M0-104L52-88L0-68z" fill="#f6c62f" stroke="#2a1c22" stroke-width="4" stroke-linejoin="round"/><path d="M-22-4Q-20-26 0-26T22-4z" fill="#b8322c" stroke="#2a1c22" stroke-width="5"/></g><ellipse cx="${N(X+74*k)}" cy="${N(Y)}" rx="${N(34*k)}" ry="${N(6*k)}" fill="none" stroke="#bfe6e2" stroke-width="3"/>`}
+function draw(){let o="";for(let i=0;i<26;i++){const r=i/26,Y=206+r*r*340,k=.3+r,X=((i*397+t*(6+i))%1060)-50;o+=`<path d="M${N(X)} ${N(Y)}q${N(14*k)}-${N(7*k)} ${N(28*k)} 0" fill="none" opacity="${N(.25+r*.35)}"/>`}$("w").innerHTML=o;
+  const[X,Y,k]=pos(x,y);let g="";const f=found?"":flag(),d=up>.02?diver(X,Y,k,ease(up)):"";
+  let b="";for(let i=0;i<9;i++){const a=(t*.8+i/9)%1,j=Math.sin(i*7.3);b+=`<circle cx="${N(X+j*42*k)}" cy="${N(Y-4*k+Math.cos(i*4.1)*9*k)}" r="${N((4+a*10)*k)}" fill="${a>.85?"none":"#e6f7f5"}" stroke="#e6f7f5" stroke-width="2.5"/>`}
+  g=SPOT[n%3][1]>=y?f+(up>.02?d:b):(up>.02?d:b)+f;if(tea){const e=pos(x,y);g+=`<g transform="translate(${N(mix(620,X-44*k,tea))} ${N(mix(400,Y,tea)+Math.max(0,tea-.8)*200*k)}) scale(${N(mix(1,k,tea))})" opacity="${tea>.95?0:1}"><path d="M-18-30H18L14 0H-14z" fill="#b8bdc2" stroke="#2a1c22" stroke-width="4"/><path d="M-18-30Q0-66 18-30" fill="none" stroke="#2a1c22" stroke-width="4"/><path d="M-10-34q-6-8 0-14m10 14q-6-8 0-14" stroke="#fff" stroke-width="3" fill="none"/></g>`}
+  $("sea").innerHTML=g;
+  const hy=424+taut*26+tug*20,hx=560,sag=(1-Math.max(taut,tw))*90+8,w=tw*Math.sin(t*70)*5;
+  $("boat").innerHTML=`<path d="M${hx} ${N(hy)}Q${N((hx+X)/2+w)} ${N((hy+Y)/2+sag)} ${N(X)} ${N(Y+2)}" fill="none" stroke="#2a1c22" stroke-width="11"/><path d="M${hx} ${N(hy)}Q${N((hx+X)/2+w)} ${N((hy+Y)/2+sag)} ${N(X)} ${N(Y+2)}" fill="none" stroke="#f0d9a8" stroke-width="6"/>
+  <path d="M190 560Q200 462 480 440Q760 462 770 560z" fill="#8a231f" stroke="#2a1c22" stroke-width="6"/><path d="M232 560Q250 488 480 468Q710 488 728 560z" fill="#c98b57" stroke="#2a1c22" stroke-width="5"/>
+  <g transform="translate(${N(taut*-2)} ${N(taut*12)})"><path d="M362 506Q440 ${N(hy+66)} ${hx-8} ${N(hy+4)}M424 500Q500 ${N(hy+84)} ${hx-16} ${N(hy+34)}" fill="none" stroke="#2a1c22" stroke-width="30" stroke-linecap="round"/><path d="M362 506Q440 ${N(hy+66)} ${hx-8} ${N(hy+4)}M424 500Q500 ${N(hy+84)} ${hx-16} ${N(hy+34)}" fill="none" stroke="#e8b48f" stroke-width="21" stroke-linecap="round"/>
+  <g transform="translate(-94 46)"><path d="M420 566Q418 478 446 462H518Q546 478 544 566z" fill="#0fa0b8" stroke="#0a3f4a" stroke-width="5"/><path d="M482 366C436 364 432 410 436 450C438 490 432 520 438 548Q482 560 526 548C532 520 526 490 528 450C532 410 528 364 482 366z" fill="#1c1619"/><path d="M482 372V540" stroke="#4a3d44" stroke-width="3"/><circle cx="437" cy="424" r="4" fill="#f6c62f"/><circle cx="527" cy="424" r="4" fill="#f6c62f"/></g><g fill="#f0c19c" stroke="#2a1c22" stroke-width="5"><circle cx="${hx-14}" cy="${N(hy+34)}" r="17"/><circle cx="${hx-4}" cy="${N(hy+2)}" r="17"/></g><path d="M${hx-24} ${N(hy+30)}h18M${hx-14} ${N(hy-2)}h18" stroke="#2a1c22" stroke-width="3"/></g>${open.map((f,i)=>`<g transform="translate(${[610,664,276][i]} 546) scale(.85)">${ITEM[f]}</g>`).join("")}`;
+  $("marks").innerHTML=(sent||back?`<rect x="18" y="18" width="${Math.max(wide(sent),wide(back),60)+38}" height="84" fill="#12343f"/>`:"")+marks(sent,44,42,"#f6c62f")+marks(back,44,78,"#fff")}
+const buzz=m=>{try{navigator.vibrate&&navigator.vibrate(m)}catch(e){}},say=m=>{$("say").textContent=m},after=(s,f)=>q.push([t+s,f]);
+function send(m){sent=m;back="";busy=1;const on=CARD.findIndex(c=>c[0]===m);
+  if(on<0){after(1.5,()=>{say(m==="T"?"Nothing. One little tug could just be the rope catching on something.":"Nothing came back. That isn't one they know.");busy=0});return}
+  let d=.8;[...m].forEach((c,i)=>{const L=c==="P"?.5:.14;after(d,()=>{tw=1;back+=c;buzz(c==="P"?450:90)});after(d+L,()=>{tw=0});d+=L+(c==="P"?.22:i%2?.34:.13)});after(d+.35,()=>act(on))}
+function move(a,b,m){if(a<0||a>4||b<0||b>2){say(b<0?"They're nearly under the boat.":"That's all the rope there is.");busy=0;return}if(up>0){say("They're up here. They can hear you.");busy=0;return}cx=a;cy=b;say(m);after(1.5,()=>{const s=SPOT[n%3];if(s[0]===a&&s[1]===b){found=1;sent="";back="";let d=.3;for(let i=0;i<5;i++){after(d,()=>{tw=1;back+="T";buzz(90)});after(d+.14,()=>{tw=0});d+=i%2?.5:.28}after(d+.4,()=>{say("Five tugs! They've found something.");busy=0})}else busy=0})}
+function act(i){if(i===0){say(up?"They're looking right at you.":"One pull back. They're all right.");busy=0}
+ if(i===1){if(up){say("You could just hand it over.");busy=0}else{say("Hot milk.");tea=.01;after(2.4,()=>{tea=0;busy=0})}}
+ if(i===2){if(!up){say("They're already down.");busy=0}else{upWant=0;say("Down they go.");after(1.4,()=>{const had=found;if(found){open.push(FIND[n%3]);if(open.length>3)open=[FIND[n%3]];found=0;n++}say(!had?"Off they go again.":n%3?"The flag's moved.":"That's the lot. You can start again if they want to.");busy=0})}}
+ if(i===3){if(up){say("They can't come up any more than that.");busy=0}else{upWant=1;say("Here they come…");after(1.9,()=>{say(found?{teapot:"A teapot! Good cat.",skate:"That's my other skate!",duck:"It was only floating."}[FIND[n%3]]:"Oh! It's a cat.");busy=0})}}
+ if(i===4)move(cx,cy+1,"Further out.");if(i===5)move(cx,cy-1,"Back this way.");
+ if(i===6)move(cx-1,cy,"They're facing you, so their right's your left.");if(i===7)move(cx+1,cy,"They're facing you, so their left's your right.")}
+function press(on){if(on){if(busy||downAt>=0)return;if(since<0){sent="";back=""}downAt=t;since=-1;taut=1;buzz(20)}else{if(downAt<0)return;const L=t-downAt;sent+=L<.3?"T":"P";downAt=-1;taut=0;since=t}$("rope").classList.toggle("down",on)}
+function step(dt){t+=dt;const s=1-Math.exp(-dt*3.2);x+=(cx-x)*s;y+=(cy-y)*s;up+=Math.sign(upWant-up)*Math.min(Math.abs(upWant-up),dt*.75);eye=t%4<.16;tug*=Math.exp(-dt*9);if(tea)tea=Math.min(1,tea+dt*.5);
+  if(sent.length>7&&!busy&&since>=0){since=-1;send(sent)}if(since>=0&&t-since>.95){since=-1;send(sent)}
+  const go=q.filter(e=>e[0]<=t);q=q.filter(e=>e[0]>t);go.sort((a,b)=>a[0]-b[0]).forEach(e=>e[1]())}
+const r=$("rope");r.onpointerdown=e=>{r.setPointerCapture(e.pointerId);press(true)};r.onpointerup=r.onpointercancel=()=>press(false);r.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press(true)}};r.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();press(false)}};r.onblur=()=>press(false);r.oncontextmenu=e=>e.preventDefault();
+$("card").onclick=e=>{const b=e.target.closest("button");if(!b||busy||downAt>=0||since>=0)return;tug=1;send(CARD[b.dataset.i][0])};
+function loop(m){const dt=Math.min(.05,(m-last)/1000||0);last=m;if(!stop.on){step(dt);draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+</script>
+</html>
