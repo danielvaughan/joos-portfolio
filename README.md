@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Eight blues
+
+![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left to nearly as blue as the bottom on the right](pictures/eight-blues.png)
+
+I knitted this, and it went in the window on the twentieth of December. They're all the same blue. Come back in a fortnight. Real ones are for measuring sunshine, and each one takes about twice as long to fade as the one before. If you can't wait, there's a slider.
+
+[See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
+
 ### Shut your eyes at him
 
 ![A dark brown cat sitting on a red rug, close to, with his eyes shut. The top and the bottom of the picture are dark, like somebody's just opening their eyes](pictures/shut-your-eyes.png)
