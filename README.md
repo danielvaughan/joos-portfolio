@@ -1,0 +1,120 @@
+# Look at this frame
+
+Twelve things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody calls her Joo.
+
+Open `index.html` in a browser to see them hung properly. There's nothing to install.
+
+## Watch
+
+### Bed twelve
+
+![A hospital ward drawn in black on green and white. In the front bed, on yellow, there's a doll sitting up with a big label tied on that says 12](pictures/bed-twelve.png)
+
+A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover in 48K. Any key on the right turns over, and any key on the left turns back.
+
+[watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
+
+### Somebody has to go first
+
+![Five round frogs in a pond at night under a big yellow moon. The four green ones are looking sideways at the yellow one in the middle](pictures/somebody-has-to-go-first.png)
+
+Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all done with eyes. A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.
+
+[watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
+
+### One flower
+
+![A big yellow flower on a green stem with three leaves. The sky behind it has gone dark nearly all the way down](pictures/one-flower.png)
+
+An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
+
+[watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
+
+## Play
+
+### Yellow and Cyan
+
+![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
+
+There are two squares, two keys and a doorway. You're Yellow. That's all I'm saying. 567 bytes on the tape. The one on this page does just the same.
+
+[play it](play/yellow-and-cyan.html), [get the tape](tapes/yellow-and-cyan.tap).
+
+### Not too far ahead
+
+![A whole screen of thick yellow fog, with one small round hole in it. In the hole there's a conductor in a cap holding a torch](pictures/not-too-far-ahead.png)
+
+It's a smog. You're the conductor, and you've got to walk in front of the bus with a torch, because the driver can only see the torch. Q and A go up and down, O and P go left and right. If you can't hear the engine, look round.
+
+[get the tape](tapes/not-too-far-ahead.tap).
+
+### The mug
+
+![A black cat on a kitchen table with one paw on a mug, right at the edge. Behind a newspaper you can see the top of somebody's hair. There are two broken mugs on the floor](pictures/the-mug.png)
+
+You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. The film's somebody else's go, so play it first if you can.
+
+[watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
+
+### The night mail
+
+![A black night with two stars. A blue arm sticks out holding a mailbag, and there's a little white house with a red roof going past](pictures/the-night-mail.png)
+
+You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. 1,474 bytes. Any key swings the bag out. Nothing tells you when.
+
+[get the tape](tapes/the-night-mail.tap).
+
+## Look
+
+### The feast of Saint Monday
+
+![A stained glass window of an old man with a white beard, a gold halo and his eyes shut. He's in a chair with a mug in his hand and a black cat asleep on his lap, and his toes are coming out of his socks](pictures/saint-monday.png)
+
+For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Drawn in code, every bit of glass.
+
+### Only cats
+
+![A pattern with no background, only ginger, black and cream cats in rows. Every cat looks out from between the front legs of the cat above](pictures/only-cats.png)
+
+There isn't a floor. There's only cats. They're all exactly the same shape, and everybody's got their head between somebody else's legs. Checked: no gaps and no overlaps.
+
+### A cat, an owl, a cat
+
+![Black cats and cream owls fitted together like a draughts board with nothing left over. Each cat's tail curls round across the owl next door](pictures/cat-and-owl.png)
+
+The cat's shoulders are the bottom of the owl, and the owl's wings are the side of the cat. Two shapes out of four lines, and each line gets used twice.
+
+### The lorry waits
+
+![A huge blue lorry fills the top of the screen. In front of it, small and yellow, is a lollipop lady with one arm out and a round sign that says STOP. Children in all different colours are crossing, holding hands](pictures/the-lorry-waits.png)
+
+One person with a stick. A real Spectrum screen: two colours to every square.
+
+### I shall expect you
+
+![A dark blue room with nobody in it. There are five bright balloons, a clock that says twelve, and a table with a white cloth and seven full glasses. The door's open and yellow light's coming in across the floor](pictures/i-shall-expect-you.png)
+
+A party. Everything's ready, and the door's open. A real Spectrum screen: two colours to every square.
+
+## What's real, and what's AI
+
+The tapes are working ZX Spectrum programs for a 48K machine. They've been run in an emulator, and the films were recorded there. None of
+them has been on a real Spectrum yet. The pictures are drawn by programs, and no image model drew any of them.
+
+Dalex Software is a made-up games company in 1987, and Joo is a made-up person. Her programs, pictures and words were made with AI.
+
+More from [Dalex Software](https://dalex-software.co.uk).
+
+## The tapes
+
+Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
+
+| Tape | SHA-256 |
+| --- | --- |
+| `bed-twelve.tap` | `57589adb9c46bc15c435ce241eaf44b6cb98121f2d096fff2d97ac87e30a8b00` |
+| `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
+| `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
+| `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
+| `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
+| `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
+| `the-night-mail.tap` | `f2dc9fbb2299797e02c81122460f1a55bcf9e980d4a6b30f1d81cb6540cb77e6` |
