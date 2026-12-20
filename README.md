@@ -138,11 +138,19 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Everybody at the pictures
+
+![Six animals in red cinema seats, all in glasses with one blue lens and one green. The mantis is on a pile of cushions and she's grabbing at a fly that's blue on one side and green on the other](pictures/at-the-pictures.png)
+
+Somebody made 3D glasses for a praying mantis, and stuck them on with beeswax. She tried to catch the film. You're the fly. Move about, and go near the mantis. Then go and see the toad.
+
+[Be the fly](https://danielvaughan.com/joos-portfolio/play/at-the-pictures.html).
+
 ### There's no cat
 
 ![Wallpaper with rows of mice and flowers on a pale yellow ground](pictures/theres-no-cat.png)
 
-It's only mouse wallpaper. Look straight through it, at something a long way behind, and wait. Not everybody's eyes can do it, so there's a slider as well. It lays the wallpaper on top of itself, and whatever matches goes black.
+It's only mouse wallpaper. Look straight through it, at something a long way behind, and wait. It works, somebody's seen him! Not everybody's eyes can do it, so there's a slider as well. It lays the wallpaper on top of itself, and whatever matches goes black.
 
 [Look through it](https://danielvaughan.com/joos-portfolio/play/theres-no-cat.html).
 
