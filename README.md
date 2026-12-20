@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Say it on a bobbin
+
+![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
+
+Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
+
+[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
+
 ### Eating the ship
 
 ![A wooden plank full of long winding tunnels, with pink and cream shipworms asleep at the ends of them, each with a little white shell on its head](pictures/eating-the-ship.png)
