@@ -74,6 +74,14 @@ You're in the sorting van, in the dark, and the train won't wait. Swing the bag 
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Who are you looking at?
+
+![Twelve things on coloured squares: a coconut, a front door, a cassette, a coat hook, a car, a washing machine, two taps, a radio, a house, a bowling ball, a satchel and a socket. Most of them seem to be looking at you](pictures/turn-them-over.png)
+
+Two things at the top and one underneath, and there's somebody in there. Turn them over and see if they go. Baby tortoises walk towards three squares like that, and they've never seen a face.
+
+[Turn them over](https://danielvaughan.com/joos-portfolio/play/turn-them-over.html).
+
 ### Eighty miles
 
 ![The inside of a carriage. A tortoise is leaning out of a wooden box of earth on the seat with her mouth open, hissing, and fields are going past the window](pictures/eighty-miles.png)
