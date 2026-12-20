@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Eating the ship
+
+![A wooden plank full of long winding tunnels, with pink and cream shipworms asleep at the ends of them, each with a little white shell on its head](pictures/eating-the-ship.png)
+
+It's a plank with shipworms in. They never go through each other's walls. Let some more in, and then take the wood away. They aren't worms. They're clams, and that's their shell on their heads.
+
+[Let some in](https://danielvaughan.com/joos-portfolio/play/eating-the-ship.html).
+
 ### Christmas floor
 
 ![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
