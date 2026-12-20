@@ -76,7 +76,7 @@ Spectrum games. They play here, and there are buttons if you've got a phone.
 
 ![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
 
-There are two squares, two keys and a doorway. You're Yellow. That's all I'm saying. 567 bytes of program.
+There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. 567 bytes of program.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
 
