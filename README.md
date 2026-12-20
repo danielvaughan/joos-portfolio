@@ -94,6 +94,12 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 
 [Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
 
+### Just the cup
+
+![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
+
+Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
+
 ### Which way's up?
 
 ![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)
