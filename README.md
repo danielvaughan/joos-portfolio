@@ -146,6 +146,12 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Christmas floor
+
+![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
+
+The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
+
 ### One tick of cat
 
 ![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
