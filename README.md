@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour
+- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour
 - [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -163,6 +163,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 ## Spectrum tricks
 
 A Spectrum, doing things I didn't think it could.
+
+### The cave
+
+![A yellow wall with black shadows going along it: a jar, a horse on a stick, and the heads of the people carrying them, above a low wall. Along the bottom are the backs of five heads. Over the top, in the border, red and yellow firelight](pictures/the-cave.png)
+
+Plato's prisoners can only see the wall in front of them, and the shadows on it. The fire's behind them. So the screen's the wall, and the fire's out in the border. Hold Space to turn round. The border's only meant to be one colour. This one's twelve colours on every line, forty-eight lines, and every one has to be exactly as long as the telly takes to draw a line, or the fire goes sideways.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-cave), [get the tape](tapes/the-cave.tap).
 
 ### The Silver Swan
 
@@ -584,6 +592,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
+| `the-cave.tap` | `952f24343795cf1ad9eb3b5223ec2ab44a2e54c99ec8a0b5d2d39ff321407d63` |
 | `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
