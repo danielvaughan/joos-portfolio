@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nobody's up yet</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#1c2233;color:#f6f1e4;font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+svg{display:block;width:100%;height:auto;touch-action:manipulation}
+#below{padding:12px 16px 16px;max-width:960px;margin:auto}
+#say{min-height:2.8em;margin:0 0 10px}
+#row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+input{flex:1 1 220px;min-width:0;height:44px;accent-color:#ffd23c}
+button{font:inherit;min-height:44px;padding:0 16px;border:2px solid #f6f1e4;border-radius:6px;background:none;color:inherit;cursor:pointer}
+button:hover{background:#f6f1e4;color:#1c2233}
+output{font-variant-numeric:tabular-nums;min-width:3.2em;font-weight:700}
+.f{cursor:pointer;outline:none}
+.f:focus-visible .ring{stroke:#ffd23c}
+:focus-visible{outline:3px solid #ffd23c;outline-offset:2px}
+</style>
+<svg id="g" viewBox="0 0 960 560" role="group" aria-label="A flower bed in front of a wall, with a small pond. The flowers open and shut by the time of day."></svg>
+<div id="below">
+<p id="say" aria-live="polite"></p>
+<div id="row"><label for="t">Time</label><input id="t" type="range" min="0" max="1439" step="1"><output id="o" for="t"></output><button id="go" type="button">Watch a whole day</button><button id="now" type="button">Now</button></div>
+</div>
+<script>
+// Twelve flowers out of Carl Linnaeus's list, with his times. "Shortly after five" is ten past and "shortly before six" is ten to: the ten minutes are made up, and so is how long they take to open.
+const F=[
+ // name, opens, shuts, x, foot, height, petals, petal length, width, colour, second colour, middle, pointed?
+ ["Spotted cat's-ear",370,1020,96,414,212,20,30,8,"#ffd21f","#f5b800","#e89c00",0],
+ ["Smooth sow-thistle",310,720,188,424,176,18,21,6,"#fbe777","#f3d64c","#e2b92c",0],
+ ["Lettuce, if you let it",430,600,270,410,226,12,17,7,"#fdf09a","#f6de62","#e9c53f",0],
+ ["False sow-thistle",350,600,352,438,128,18,28,8,"#ffd52e","#f7bd12","#6b2a2e",0],
+ ["Red hawk's-beard",390,840,440,426,170,20,30,8,"#f59ab8","#e9769d","#d45c86",0],
+ ["Proliferous pink",540,790,522,418,196,5,17,14,"#f3a3cf","#e57fb9","#c95598",0],
+ ["White African daisy",430,960,608,434,146,14,36,12,"#fffdf6","#e9e4f4","#4b2a5e",0],
+ ["Carolina bristlemallow",600,780,62,484,74,5,19,17,"#f2703a","#dd5424","#8d1f1c",0],
+ ["Dandelion",310,510,176,492,82,28,30,6,"#ffcf10","#ffbe00","#f0a400",0],
+ ["Ice plant",600,950,300,502,50,34,27,3.4,"#ffffff","#f6e3ea","#f3d56a",0],
+ ["Red sandspurry",600,900,430,500,60,5,17,12,"#ee9fd0","#df82bd","#f7dc5a",0],
+ ["White water lily",430,1030,742,492,0,16,46,17,"#ffffff","#f3eef0","#ffc928",1]];
+const NS="http://www.w3.org/2000/svg",svg=document.getElementById("g"),$=i=>document.getElementById(i);
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const mix=(a,b,t)=>a+(b-a)*t,cl=x=>Math.max(0,Math.min(1,x)),ease=x=>x*x*(3-2*x);
+const hex=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),col=(a,b,t)=>{a=hex(a);b=hex(b);return"rgb("+a.map((v,i)=>Math.round(mix(v,b[i],t))).join()+")"};
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+// the sky, always in June
+const SKY=[[0,"#141a33","#26305a"],[150,"#1a2244","#3b4477"],[225,"#4a4f86","#f0a58a"],[300,"#8fb9dc","#fbe0b8"],[420,"#7fb8e6","#dcefF7"],[1080,"#7fb8e6","#e3f1f5"],[1200,"#7a9fd0","#fbd6a0"],[1280,"#4c4f88","#ee8f72"],[1370,"#1d2549","#3f4577"],[1440,"#141a33","#26305a"]];
+const defs=el("defs",{}),lg=el("linearGradient",{id:"s",x1:0,y1:0,x2:0,y2:1},defs),s0=el("stop",{offset:0},lg),s1=el("stop",{offset:1},lg);
+el("rect",{width:960,height:300,fill:"url(#s)"});
+const stars=el("g",{"pointer-events":"none",fill:"#fff7dc"});for(let i=0;i<60;i++)el("circle",{cx:rnd()*960,cy:rnd()*190,r:.7+rnd()*1.1},stars);
+const moon=el("path",{d:"M0-26a26 26 0 1 0 22 40a22 22 0 1 1 -22 -40z",fill:"#fff3c4",transform:"translate(820 84)"});
+const sun=el("circle",{r:30,fill:"#fff0b0"});
+// the wall
+const wall=el("g",{});el("rect",{y:224,width:960,height:190,fill:"#a98d7c"},wall);
+for(let r=0;r<7;r++)for(let i=-1;i<15;i++)el("rect",{x:i*68+(r%2)*34+2,y:240+r*25,width:64,height:21,rx:3,fill:["#bf9a83","#b58c76","#c7a48c","#b99480","#ad8670"][Math.floor(rnd()*5)]},wall);
+el("rect",{y:218,width:960,height:20,rx:3,fill:"#d3c3b0"},wall);el("rect",{y:235,width:960,height:4,fill:"#8c7262"},wall);
+el("path",{d:"M0 398Q240 384 480 396T960 392V560H0Z",fill:"#6b4a38"});el("path",{d:"M0 452Q200 436 470 452T960 446V560H0Z",fill:"#7d5843"});
+for(let i=0;i<70;i++)el("ellipse",{cx:rnd()*960,cy:416+rnd()*140,rx:2+rnd()*5,ry:1.5+rnd()*2,fill:"#5c3f30",opacity:.6});
+// the pond
+el("ellipse",{cx:760,cy:502,rx:178,ry:50,fill:"#8f8577"});el("ellipse",{cx:760,cy:500,rx:164,ry:42,fill:"#4c7f95"});el("ellipse",{cx:760,cy:505,rx:150,ry:34,fill:"#5b93a8"});
+for(const[x,y,r,a]of[[650,502,34,20],[838,488,36,-30],[866,516,30,150],[742,502,52,60],[690,524,28,200]])el("path",{d:`M0 0L${r} -${r*.16}A${r} ${r*.32} 0 1 0 ${r} ${r*.16}Z`,fill:"#4f8a4e",stroke:"#3b6e3e","stroke-width":1.5,transform:`translate(${x} ${y}) rotate(${a>90&&a<270?180:0})`});
+const petal=(L,w,pt)=>pt?`M0 0C${w*.7} ${-L*.25} ${w*.75} ${-L*.65} 0 ${-L}C${-w*.75} ${-L*.65} ${-w*.7} ${-L*.25} 0 0Z`:`M0 0C${w*.25} ${-L*.3} ${w*.55} ${-L*.55} ${w*.5} ${-L*.86}Q${w*.3} ${-L*1.04} 0 ${-L}Q${-w*.3} ${-L*1.04} ${-w*.5} ${-L*.86}C${-w*.55} ${-L*.55} ${-w*.25} ${-L*.3} 0 0Z`;
+const words=m=>{const h=Math.floor(m/60),q=m%60,n=["twelve","one","two","three","four","five","six","seven","eight","nine","ten","eleven"];return q==0?n[h%12]+" o'clock":q==30?"half past "+n[h%12]:q<30?({10:"ten"}[q])+" past "+n[h%12]:({50:"ten"}[q])+" to "+n[(h+1)%12]};
+const P=F.map((f,k)=>{const[name,op,sh,x,y,h,n,L,w,c,c2,mid,lily]=f,g=el("g",{class:"f",tabindex:0,role:"button"}),lean=(rnd()-.5)*18,hx=x+lean,hy=y-h-(lily?8:0);
+ el("rect",{class:"ring",x:hx-L-8,y:hy-L-10,width:2*L+16,height:2*L+20,rx:10,fill:"transparent",stroke:"transparent","stroke-width":3},g);
+ if(!lily){const gr=["#4f7f3f","#5d8c46","#467845"][k%3];
+  for(let i=0;i<7;i++){const a=(i-3)*24+rnd()*10,l=(h>120?44:30)+rnd()*14;el("path",{d:`M0 0C9 ${-l*.3} 8 ${-l*.7} 0 ${-l}C-8 ${-l*.7} -9 ${-l*.3} 0 0Z`,fill:i%2?gr:"#6a9a4f",transform:`translate(${x} ${y+4}) rotate(${a})`},g)}
+  el("path",{d:`M${x} ${y}Q${x-lean*.6} ${y-h*.55} ${hx} ${hy}`,fill:"none",stroke:gr,"stroke-width":h>120?5:4,"stroke-linecap":"round"},g);
+  if(h>120)for(const[q,s]of[[.35,1],[.55,-1]])el("path",{d:`M0 0Q${s*16} -16 ${s*34} -10Q${s*18} 2 0 0Z`,fill:gr,transform:`translate(${x} ${y-h*q})`},g)}
+ const H=el("g",{},g),ps=[];
+ const ring=(m,LL,ww,cc,off)=>{for(let i=0;i<m;i++){let a=(i+off)*360/m;a=((a+180)%360+360)%360-180;ps.push({a,e:el("path",{d:petal(LL,ww,lily),fill:cc,stroke:"#00000026","stroke-width":.8})})}};
+ ring(n,L,w,c2,.5);ring(n>6?n:0,L*(lily?.8:.74),w*.95,c,0);if(n<=6)ps.forEach(p=>p.e.setAttribute("fill",c));
+ ps.sort((p,q)=>Math.abs(q.a)-Math.abs(p.a));ps.forEach(p=>H.appendChild(p.e));
+ const eye=el("circle",{r:L*(n<=6?.2:lily?.26:mid[1]<"9"?.3:.22),fill:mid},H),cup=el("path",{d:`M0 6C${L*.34} 4 ${L*.3} ${-L*.5} ${L*.1} ${-L*.72}L0 ${-L*.5}L${-L*.1} ${-L*.72}C${-L*.3} ${-L*.5} ${-L*.34} 4 0 6Z`,fill:lily?"#6f8d52":"#5b8a45",stroke:"#3f6a35","stroke-width":1},H);
+ const tell=()=>{said=name+(name.includes(",")?", ":" ")+"opens at "+words(op)+" and shuts at "+words(sh)+".";show()};
+ g.addEventListener("click",tell);g.addEventListener("keydown",e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tell()}});
+ return{name,op,sh,g,set(m){const o=ease(Math.min(cl((m-op)/30),cl((sh-m)/30)));
+  for(const p of ps)p.e.setAttribute("transform",`rotate(${mix(p.a*.055,p.a,o)}) scale(${mix(.7,1,o)} ${mix(.92,1,o)})`);
+  H.setAttribute("transform",`translate(${hx} ${hy}) scale(1 ${mix(1,lily?.62:.82,o)})`);eye.setAttribute("opacity",cl(o*2-.6));cup.setAttribute("opacity",cl(1.3-o*2.6));
+  g.setAttribute("aria-label",name+(o>.5?", open":", shut"))}}});
+const dark=el("rect",{width:960,height:560,fill:"#1b2350","pointer-events":"none",style:"mix-blend-mode:multiply"});
+svg.append(stars,moon);let m=0,live=true,said="",day=0;
+const clock=()=>{const d=new Date;return d.getHours()*60+d.getMinutes()};
+function show(){let i=1;while(SKY[i][0]<m)i++;const a=SKY[i-1],b=SKY[i],t=(m-a[0])/(b[0]-a[0]);s0.setAttribute("stop-color",col(a[1],b[1],t));s1.setAttribute("stop-color",col(a[2],b[2],t));
+ const n=m<720?cl((285-m)/110):cl((m-1230)/120);stars.setAttribute("opacity",cl(n*1.6-.6));moon.setAttribute("opacity",cl(n*1.6-.4));dark.setAttribute("opacity",n*.74);
+ const u=(m-220)/(1270-220);sun.setAttribute("cx",mix(30,930,u));sun.setAttribute("cy",250-Math.sin(Math.PI*cl(u))*190);sun.setAttribute("opacity",u>0&&u<1?1:0);
+ P.forEach(p=>p.set(m));const up=P.filter(p=>m>=p.op&&m<p.sh),hm=String(Math.floor(m/60)).padStart(2,0)+":"+String(Math.floor(m%60)).padStart(2,0);
+ $("t").value=m;$("t").setAttribute("aria-valuetext",hm);$("o").value=hm;
+ const line=said||(up.length?(up.length==12?"Everybody's up.":up.length+" up, "+(12-up.length)+" shut."):m<310?"Nobody's up yet. The first two are at ten past five.":"Everybody's gone in. Come back at ten past five.");if($("say").textContent!=line)$("say").textContent=line}
+function stop(){cancelAnimationFrame(day);day=0;$("go").textContent="Watch a whole day"}
+$("t").oninput=e=>{stop();live=false;said="";m=+e.target.value;show()};
+$("now").onclick=()=>{stop();live=true;said="";m=clock();show()};
+$("go").onclick=()=>{if(day){stop();return}live=false;said="";$("go").textContent="Stop";const t0=performance.now();const step=t=>{m=Math.max(0,(t-t0)/1000*45+180);if(m>=1320){m=1320;stop();show();return}show();day=requestAnimationFrame(step)};day=requestAnimationFrame(step)};
+setInterval(()=>{if(live){m=clock();show()}},10000);
+const q=new URLSearchParams(location.search).get("at");if(q!==null&&+q>=0&&+q<1440){live=false;m=+q}else m=clock();show();
+new ResizeObserver(()=>{if(parent!==window&&location.protocol!='file:')parent.postMessage({tall:svg.getBoundingClientRect().height+$('below').offsetHeight},location.origin)}).observe(document.body);
+</script>
+</html>

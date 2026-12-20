@@ -12,7 +12,7 @@ Things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody c
 
 A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover in 48K. Any key on the right turns over, and any key on the left turns back.
 
-[Watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?bed-twelve), [watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
 
 ### Somebody has to go first
 
@@ -20,7 +20,7 @@ A picture book with no words in it. A doll goes to hospital. Watch it before any
 
 Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all done with eyes. A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.
 
-[Watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?somebody-has-to-go-first), [watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
 
 ### One flower
 
@@ -28,7 +28,7 @@ Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all
 
 An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
 
-[Watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-flower), [watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
 
 ## Play
 
@@ -36,9 +36,9 @@ An evening primrose opening. It takes a minute and you can't hurry it. There are
 
 ![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
 
-There are two squares, two keys and a doorway. You're Yellow. That's all I'm saying. 567 bytes on the tape. The one on this page does just the same.
+There are two squares, two keys and a doorway. You're Yellow. That's all I'm saying. 567 bytes of program.
 
-[Play it](play/yellow-and-cyan.html), [get the tape](tapes/yellow-and-cyan.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
 
 ### Not too far ahead
 
@@ -46,15 +46,15 @@ There are two squares, two keys and a doorway. You're Yellow. That's all I'm say
 
 It's a smog. You're the conductor, and you've got to walk in front of the bus with a torch, because the driver can only see the torch. Q and A go up and down, O and P go left and right. If you can't hear the engine, look round.
 
-[Get the tape](tapes/not-too-far-ahead.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?not-too-far-ahead), [get the tape](tapes/not-too-far-ahead.tap).
 
 ### The mug
 
 ![A black cat on a kitchen table with one paw on a mug, right at the edge. Behind a newspaper you can see the top of somebody's hair. There are two broken mugs on the floor](pictures/the-mug.png)
 
-You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. The film's somebody else's go, so play it first if you can.
+You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. Play it before you watch somebody else's go.
 
-[Watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
 
 ### The night mail
 
@@ -62,9 +62,17 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. 1,474 bytes. Any key swings the bag out. Nothing tells you when.
 
-[Get the tape](tapes/the-night-mail.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
 
 ## Look
+
+### Nobody's up yet
+
+![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
+
+It's a garden and it knows what time it is where you are. If they're all shut, come back later. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June.
+
+[See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
 
 ### You can walk round it
 
@@ -117,7 +125,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 
 | Tape | SHA-256 |
 | --- | --- |
-| `bed-twelve.tap` | `57589adb9c46bc15c435ce241eaf44b6cb98121f2d096fff2d97ac87e30a8b00` |
+| `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |

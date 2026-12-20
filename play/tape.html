@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A tape, to play</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;background:#000;color:#fff;font:17px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+#screen{position:relative;width:100%;aspect-ratio:4/3;background:#000;overflow:hidden}
+#spectrum{width:100%;height:100%;outline:none}#spectrum>div{width:100%!important;height:100%!important}#spectrum canvas{display:block;width:100%!important;height:auto!important;image-rendering:pixelated}#spectrum button{display:none!important}
+#screen:focus-within{box-shadow:inset 0 0 0 3px #0ff}
+#cover{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:#000;cursor:pointer;color:#000;font:inherit}
+#cover img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+#cover span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#ff0;padding:14px 26px;font-weight:700;font-size:24px;white-space:nowrap;box-shadow:0 0 0 4px #000}
+#cover:hover span,#cover:focus-visible span{background:#fff}#cover:focus-visible{outline:4px solid #0ff;outline-offset:-4px}
+#bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px;min-height:64px}#bar button{font:inherit;font-weight:700;min-height:44px;min-width:44px;padding:0 14px;border:0;border-radius:6px;background:#cdcdcd;color:#000;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+#bar button.down{background:#ff0}#bar button:focus-visible{outline:3px solid #0ff;outline-offset:2px}#pad{display:flex;gap:8px;flex-wrap:wrap}#pad button{min-width:60px}#say{margin:0;flex:1 1 170px;font-size:16px}
+</style></head><body>
+<div id="screen"><div id="spectrum" tabindex="0" role="application"></div><button id="cover" type="button"><img alt=""><span>Play it</span></button></div>
+<div id="bar"><div id="pad"></div><p id="say" role="status"></p><button id="pause" type="button" hidden>Pause</button><button id="again" type="button" hidden>From the start</button></div>
+<script>
+'use strict';
+// One player for all the tapes. Nothing loads, and nothing makes a noise, till somebody presses Play.
+const TAPES={"bed-twelve": {"name": "Bed twelve", "say": "Any key on the right turns over. Any key on the left goes back.", "pad": [["Back", 81], ["Next", 80]]}, "somebody-has-to-go-first": {"name": "Somebody has to go first", "say": "Just watch.", "pad": []}, "one-flower": {"name": "One flower", "say": "Just watch. It takes a minute.", "pad": []}, "yellow-and-cyan": {"name": "Yellow and Cyan", "say": "O and P.", "pad": [["O", 79], ["P", 80]]}, "not-too-far-ahead": {"name": "Not too far ahead", "say": "O and P go left and right. Q and A go up and down. Listen for the engine.", "pad": [["Left", 79], ["Right", 80], ["Up", 81], ["Down", 65]]}, "the-mug": {"name": "The mug", "say": "Hold any key to push. If the paper rustles, let go.", "pad": [["Push", 32]]}, "the-night-mail": {"name": "The night mail", "say": "Any key swings the bag out. Listen.", "pad": [["Swing", 32]]}};
+const $=i=>document.getElementById(i),id=location.search.slice(1),T=Object.hasOwn(TAPES,id)?TAPES[id]:null,host=$('spectrum'),held=new Map();let api=null,emu=null,busy=false;
+const say=t=>{$('say').textContent=t},on=()=>!!(emu&&emu.isRunning);
+const key=(code,down)=>{if(!emu)return;const e={keyCode:code,key:'',code:'',metaKey:false,repeat:false,preventDefault(){}};emu.keyboardHandler[down?'keydownHandler':'keyupHandler'](e)};
+function letGo(){for(const c of held.values())key(c,false);held.clear();for(const b of document.querySelectorAll('.down'))b.classList.remove('down')}
+function pause(why){if(!on())return;letGo();emu.pause();$('pause').textContent='Carry on';say(why||'Stopped.')}
+function carryOn(){if(!emu||on())return;emu.start();$('pause').textContent='Pause';say(T.say);host.focus({preventScroll:true})}
+function emulator(){return window.JSSpeccy?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='../jsspeccy/jsspeccy.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('The emulator didn\'t come.'))};document.head.append(s)})}
+async function play(){if(busy||!T)return;busy=true;say('Loading.');host.focus({preventScroll:true});letGo();
+ try{if(api)api.exit();api=emu=null;host.replaceChildren();await emulator();const r=await fetch('../tapes/'+id+'.tap');if(!r.ok)throw new Error('The tape didn\'t come.');const tape=await r.arrayBuffer();
+  api=window.JSSpeccy(host,{machine:48,zoom:1,autoLoadTapes:true,autoStart:false,uiEnabled:false,sandbox:true});emu=window.__zxEmu;
+  await Promise.race([new Promise(ok=>api.onReady(ok)),new Promise((_,no)=>setTimeout(()=>no(new Error('It took too long to start.')),20000))]);
+  await emu.getFileOpener(id+'.tap')(tape);emu.setKeyboardEventRoot(host);for(const e of host.querySelectorAll('[tabindex]'))e.tabIndex=-1;
+  $('cover').hidden=true;$('pause').hidden=$('again').hidden=false;$('pause').textContent='Pause';emu.start();host.focus({preventScroll:true});say(T.say)}
+ catch(e){if(api)api.exit();api=emu=null;$('cover').hidden=false;$('cover').querySelector('span').textContent='Try again';say(e.message)}
+ busy=false}
+for(const k of['keydown','keyup','keypress'])host.addEventListener(k,e=>{
+ if(e.key==='Tab'||e.key==='Escape'){e.stopPropagation();if(e.key==='Escape'&&k==='keydown'){letGo();document.activeElement.blur()}return}   // so nobody gets stuck in it
+ if(e.metaKey||/^F\d+$/.test(e.key)){e.stopPropagation();return}
+ if(!on()){if(emu&&k==='keydown'&&!e.ctrlKey&&!e.altKey){e.preventDefault();carryOn()}else e.stopPropagation();return}
+ e.preventDefault();if(k==='keydown')held.set(e.code,e.keyCode);if(k==='keyup')held.delete(e.code)},true);
+host.addEventListener('focusout',letGo);host.addEventListener('pointerdown',()=>{carryOn();host.focus({preventScroll:true})});
+if(!T){$('cover').hidden=true;say('There isn\'t a tape called that.')}else{
+ document.title=T.name;host.setAttribute('aria-label',T.name+', running on a Spectrum. Escape or Tab gets you out.');$('cover').setAttribute('aria-label','Play '+T.name);$('cover').querySelector('img').src='../pictures/'+id+'.png';say(T.say);
+ for(const[label,code]of T.pad){const b=document.createElement('button');b.type='button';b.textContent=label;const up=()=>{if(held.has(b)){held.delete(b);key(code,false);b.classList.remove('down')}},dn=()=>{if(busy)return;if(!emu){play();return}carryOn();if(!held.has(b)){held.set(b,code);key(code,true);b.classList.add('down')}};
+  b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);dn()});for(const x of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(x,up);b.addEventListener('contextmenu',e=>e.preventDefault());
+  b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)dn()}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});$('pad').append(b)}}
+$('cover').addEventListener('click',play);$('again').addEventListener('click',play);$('pause').addEventListener('click',()=>on()?pause():carryOn());
+addEventListener('blur',()=>pause('Stopped while you were somewhere else.'));document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+new ResizeObserver(()=>{if(parent!==window)parent.postMessage({tall:$('screen').offsetHeight+$('bar').offsetHeight},location.origin)}).observe(document.body);
+</script></body></html>
