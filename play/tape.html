@@ -45,7 +45,7 @@ for(const k of['keydown','keyup','keypress'])host.addEventListener(k,e=>{
  e.preventDefault();if(k==='keydown')held.set(e.code,e.keyCode);if(k==='keyup')held.delete(e.code)},true);
 host.addEventListener('focusout',letGo);host.addEventListener('pointerdown',()=>{carryOn();host.focus({preventScroll:true})});
 if(!T){$('cover').hidden=true;say('There isn\'t a tape called that.')}else{
- document.title=T.name;host.setAttribute('aria-label',T.name+', running on a Spectrum. Escape or Tab gets you out.');$('cover').setAttribute('aria-label','Play '+T.name);$('cover').querySelector('img').src='../pictures/'+id+'.png';say(T.say);
+ document.title=T.name;host.setAttribute('aria-label',T.name+', running on a Spectrum. Escape or Tab gets you out.');$('cover').setAttribute('aria-label','Play '+T.name);$('cover').querySelector('img').src='../pictures/web/'+id+'.webp';say(T.say);
  for(const[label,code]of T.pad){const b=document.createElement('button');b.type='button';b.textContent=label;const up=()=>{if(held.has(b)){held.delete(b);key(code,false);b.classList.remove('down')}},dn=()=>{if(busy)return;if(!emu){play();return}carryOn();if(!held.has(b)){held.set(b,code);key(code,true);b.classList.add('down')}};
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);dn()});for(const x of['pointerup','pointercancel','lostpointercapture','blur'])b.addEventListener(x,up);b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)dn()}});b.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')up()});$('pad').append(b)}}

@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everybody at the pictures</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#1b1426;color:#f7ead0;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:none}canvas:focus-visible{outline:4px solid #f2c14e;outline-offset:-4px}#say{margin:0;padding:12px 16px;min-height:4.1em}</style></head><body>
 <canvas id="c" width="1920" height="1120" tabindex="0" role="img" aria-label="A row at the cinema. A horse, an owl, a toad, a praying mantis on a pile of cushions, a cat and a falcon, all in 3D glasses with one blue lens and one green. A fly comes out of the screen, and you can move it with your finger, the mouse or the arrow keys"></canvas><p id="say" aria-live="polite"></p>
 <script>

@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>It isn't black</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#16161d;color:#f3efe6;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}canvas{display:block;width:100%;height:auto}canvas.pen{cursor:crosshair;touch-action:none}#say,#pens{min-height:86px;padding:10px 14px 6px;margin:0;font-size:17px}#pens{display:flex;gap:8px;align-items:center;flex-wrap:nowrap}[hidden]{display:none!important}#b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 12px}button{font:inherit;font-size:17px;min-height:48px;min-width:0;border:0;padding:4px 2px;background:#34343f;color:#f3efe6;cursor:pointer}button[aria-pressed=true]{background:#f3efe6;color:#16161d;font-weight:700}button:focus-visible{outline:4px solid #ff8ad0;outline-offset:2px}#pens button{flex:1;max-width:60px;border-radius:50%}#pens #rub{max-width:none;flex:2;border-radius:0}#pens button[aria-pressed=true]{outline:4px solid #fff;outline-offset:2px}@media(max-width:330px){button{font-size:15px}#pens{gap:6px}#say{font-size:16px}}</style></head><body><div id="w">
 <canvas id="c" width="900" height="540" role="img"></canvas><p id="say" aria-live="polite"></p><div id="pens" hidden></div><div id="b"></div></div>
 <script>

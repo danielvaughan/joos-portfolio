@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lazy soap</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#1d1830;color:#f6f2fb;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}#say{min-height:94px;padding:10px 14px 4px;margin:0}#say b{display:block}#b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:4px 12px 12px}button{font:inherit;font-weight:700;min-height:50px;min-width:0;border:0;padding:4px 2px;background:#fff;color:#1d1830;cursor:pointer}#blow{grid-column:1/-1;background:#8fe3f0}button:focus-visible{outline:4px solid #ffb4dc;outline-offset:2px}@media(max-width:330px){#b{gap:5px;padding:8px}button,#say{font-size:16px}}</style></head><body><div id="w">
 <canvas id="c" width="900" height="600" role="img" aria-label="Pins stood up between two sheets of glass, with a soap film joining them all together"></canvas><p id="say" aria-live="polite"></p>
 <div id="b"><button id="blow" type="button">Blow on it</button><button id="p3" type="button">Three</button><button id="p4" type="button">Four</button><button id="p5" type="button">Five</button><button id="p6" type="button">Six</button></div></div>

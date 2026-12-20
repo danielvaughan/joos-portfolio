@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>It doesn't stop</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#f3c8bd;color:#3a1420;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:ew-resize}button{display:block;width:calc(100% - 32px);margin:8px 16px 14px;font:inherit;font-weight:700;min-height:50px;border:0;background:#8e1f33;color:#fff;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:4px solid #1c4fa0;outline-offset:-4px}</style></head><body><div id="w">
 <canvas id="c" width="1400" height="820" tabindex="0" role="img" aria-label="A ring of paper, turning round. Diamonds on it turn into hearts, then bells, then Christmas trees with white birds between them, then diamonds, then stars with snowballs between them, and then it's diamonds again."></canvas><button id="b" type="button">Stop</button></div>
 <script>

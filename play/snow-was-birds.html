@@ -1,5 +1,12 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The snow was birds</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
 <style>*{box-sizing:border-box}body{margin:0;background:#12352f;color:#fff;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:620px;margin:auto}canvas{display:block;width:100%;height:auto;touch-action:pan-x;cursor:ns-resize}button{display:block;width:calc(100% - 32px);margin:10px 16px 14px;font:inherit;font-weight:700;min-height:50px;border:0;background:#f6f3ea;color:#12352f;cursor:pointer}button:focus-visible,canvas:focus-visible{outline:4px solid #ffd23f;outline-offset:-4px}</style></head><body><div id="w">
 <canvas id="c" width="1200" height="1500" tabindex="0" role="img" aria-label="Dark green Christmas trees in the snow at the bottom. Going up the picture, the snow between the trees turns into white birds, and the trees turn into the night sky behind them."></canvas><button id="b" type="button">Stop</button></div>
 <script>
