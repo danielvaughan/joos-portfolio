@@ -82,6 +82,14 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
 
+### Weave a sum
+
+![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
+
+x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the wind. The whole cloth gets drawn again fifty times a second, which is as fast as a telly goes. Ada Dietz thought of weaving sums, in the 1940s.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?weave-a-sum), [get the tape](tapes/weave-a-sum.tap).
+
 ### Add up the water
 
 ![A Christmas tree with a cross on the top, floating on a blue pond, all made of small white dots](pictures/add-up-the-water.png)
@@ -478,6 +486,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
+| `weave-a-sum.tap` | `898ae6c5924a923a05984a2ab787b51ce2881803261838994f9911b55be3f10d` |
 | `add-up-the-water.tap` | `bf2b0f9bac06d8d25c99bfb97083798785ae39a789874310aa8a33d0942c623f` |
 | `the-night-mail.tap` | `f2dc9fbb2299797e02c81122460f1a55bcf9e980d4a6b30f1d81cb6540cb77e6` |
 | `the-light-left-on.tap` | `1b3cbec4a7365d55c3dcf60928c4c0bc39c767352e25aedb7c6e04d3fc65857d` |
