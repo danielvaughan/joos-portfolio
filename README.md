@@ -146,6 +146,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### One tick of cat
+
+![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
+
+It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
+
+[Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
+
 ### Everybody at the pictures
 
 ![Six animals in red cinema seats, all in glasses with one blue lens and one green. The mantis is on a pile of cushions and she's grabbing at a fly that's blue on one side and green on the other](pictures/at-the-pictures.png)

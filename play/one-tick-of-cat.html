@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>One tick of cat</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6ead0;color:#1d1817;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}#say{margin:0;padding:10px 14px 0;min-height:3.3em}#row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 14px 14px}button{font:inherit;font-size:16px;line-height:1.1;font-weight:700;min-height:54px;padding:0 4px;border:0;background:#2b4670;color:#fff;cursor:pointer}#k{background:#b8322a}button:focus-visible{outline:4px solid #cd00cd;outline-offset:2px}</style></head><body>
+<canvas id="c" width="1440" height="960" role="img" aria-label="A sheet of squared paper with some of the squares filled in"></canvas><p id="say" aria-live="polite"></p><div id="row"><button id="k">Tick</button><button id="a" aria-pressed="false">Let it go</button><button id="p">Put it back</button><button id="r">Rub it out</button></div>
+<script>
+// Conway's Game of Life. Three neighbours and you're born, two or three and you stay, and anything else and you go. That's the whole rule.
+const START=`...#.#.##..#.#...#..#.#..##...#
+#..#.#.#....#.#.####.##.#....#.
+.#..#.#####....#.........#.####
+.#..#..######......##.#..#...##
+...#...#..########.#.#......##.
+.#.#...###...####.....#..##.##.
+....#...#..#..........#..#.####
+.#..###.#..#.#.#...#.#...#.....
+.#..#.........###..##..##..##..
+###..##..##...#.#....#..#....#.
+#...##.#...#..###..###..#..#...
+..#..#..##..#.#....##..##.##..#
+...#...##....#.##..#...#..#..#.
+###.#....#.#.#.##...........#..
+##...#..#..#.##....##..##..#.#.
+....###.......#..#..#.##.#.#.##
+###..##...#...#.#.##..#..##..#.
+..#.##..#.###...##....#...#...#
+#........#....#.#...#..#..#.##.
+.##..##.##..####.#.##..#....###
+...##........#...#...#..##.###.
+#...#.###.##.......####.#.##.##
+.#.#.#........##..##.#..##...#.
+..#.#..#..###...#.#....#..##..#
+.#...##..#....###.##.......#..#
+##..##..###.##.#.##..#.##.#..#.
+.....#..#...........##..#.#..##
+..#####.##.#....##...#...#.###.
+#.#.......#.####.#.##..##.....#
+..#.....#....#......#..#..#.#..`.split('\n'),CAT=`..#..........#.........
+..##........##.........
+..###......###.........
+..############.........
+.##############........
+.##############........
+.##...####...##........
+.##.#.####.#.##........
+.##...####...##........
+.##############........
+.######..######........
+..#####..#####.........
+...##########.......##.
+....########.........##
+...##########........##
+..############.......##
+..############......##.
+.##############....###.
+.#################.##..
+.##################....
+.################......
+..###..####..##........`.split('\n');
+const W=45,H=30,E=24,BW=W+2*E,BH=H+2*E,Z=32,$=i=>document.getElementById(i),g=$('c').getContext('2d');let b,n,go=false,due=0,moved,own,shape;
+const at=(x,y)=>(y+E)*BW+x+E,OX=(W-START[0].length)>>1,OY=0;
+function put(){b=new Uint8Array(BW*BH);START.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')b[at(x+OX,y+OY)]=1}));n=0;moved=own=false;draw()}
+function tick(){const o=new Uint8Array(BW*BH);for(let y=1;y<BH-1;y++)for(let x=1;x<BW-1;x++){const i=y*BW+x,s=!!b[i-BW-1]+!!b[i-BW]+!!b[i-BW+1]+!!b[i-1]+!!b[i+1]+!!b[i+BW-1]+!!b[i+BW]+!!b[i+BW+1];if(s===3||(b[i]&&s===2))o[i]=b[i]?Math.min(b[i]+1,9):1}b=o;n++;draw()}
+const M=4,isCat=()=>!own&&n===2&&CAT.every((r,y)=>[...r].every((c,x)=>(c==='#')===!!b[at(x+OX+M,y+OY+M)]));
+function draw(){const cat=isCat();g.fillStyle=cat?'#f2b53c':'#fbf7ea';g.fillRect(0,0,1440,960);g.strokeStyle=cat?'#e3a42c':'#d3e4e4';g.lineWidth=2;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(x*Z,0);g.lineTo(x*Z,960)}for(let y=0;y<=H;y++){g.moveTo(0,y*Z);g.lineTo(1440,y*Z)}g.stroke();
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=b[at(x,y)];if(v){g.fillStyle=cat?'#1d1817':n<2&&!own?'#2b4670':v===1?'#0fa0b8':v<4?'#0a6c7f':'#2b4670';g.fillRect(x*Z+(cat?0:2),y*Z+(cat?0:2),Z-(cat?0:4),Z-(cat?0:4))}}
+  const c=b.reduce((a,v)=>a+!!v,0),s=own?(n?(c?'That\'s yours. It\'s doing it by itself.':'It\'s all gone. Try some more.'):c?'That\'s yours. Now let it go.':'Tap some squares in. Three in a row\'s a good one.'):cat?'Percy!':moved&&n>=2?(n===2?'You moved one, so he\'s not quite right.':'He\'d have been in there.'):n===0?(moved?'You\'ve moved one. Let\'s see if it matters.':'It\'s only bits. Tick it.'):n===1?'Still only bits. Once more.':n===3?'And he\'s gone.':c?'Nobody\'s telling them what to do.':'That\'s everybody gone.';if($('say').textContent!==s)$('say').textContent=s;$('a').textContent=go?'Hold on':'Let it go';$('a').setAttribute('aria-pressed',go)}
+$('k').onclick=()=>{go=false;tick()};$('a').onclick=()=>{go=!go;due=0;draw()};$('p').onclick=()=>{go=false;put()};$('r').onclick=()=>{go=false;b=new Uint8Array(BW*BH);n=0;own=true;draw()};
+$('c').onclick=e=>{const r=$('c').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),i=at(x,y);go=false;if(!own&&n>2){own=true;n=0}b[i]=b[i]?0:1;moved=true;draw()};
+setInterval(()=>{const t=performance.now();if(go&&t>due){tick();due=t+(own?170:n<2?900:n===2?2200:n<8?320:150)}},30);put();
+</script></body></html>
