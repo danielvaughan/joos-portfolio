@@ -2,7 +2,7 @@
 
 Twelve things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody calls her Joo.
 
-Open `index.html` in a browser to see them hung properly. There's nothing to install.
+**[See them hung properly](https://danielvaughan.com/joos-portfolio/)**, or open `index.html` in a browser. There's nothing to install.
 
 ## Watch
 
@@ -12,7 +12,7 @@ Open `index.html` in a browser to see them hung properly. There's nothing to ins
 
 A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover in 48K. Any key on the right turns over, and any key on the left turns back.
 
-[watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
+[Watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
 
 ### Somebody has to go first
 
@@ -20,7 +20,7 @@ A picture book with no words in it. A doll goes to hospital. Watch it before any
 
 Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all done with eyes. A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.
 
-[watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
+[Watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
 
 ### One flower
 
@@ -28,7 +28,7 @@ Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all
 
 An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
 
-[watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
+[Watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
 
 ## Play
 
@@ -38,7 +38,7 @@ An evening primrose opening. It takes a minute and you can't hurry it. There are
 
 There are two squares, two keys and a doorway. You're Yellow. That's all I'm saying. 567 bytes on the tape. The one on this page does just the same.
 
-[play it](play/yellow-and-cyan.html), [get the tape](tapes/yellow-and-cyan.tap).
+[Play it](play/yellow-and-cyan.html), [get the tape](tapes/yellow-and-cyan.tap).
 
 ### Not too far ahead
 
@@ -46,7 +46,7 @@ There are two squares, two keys and a doorway. You're Yellow. That's all I'm say
 
 It's a smog. You're the conductor, and you've got to walk in front of the bus with a torch, because the driver can only see the torch. Q and A go up and down, O and P go left and right. If you can't hear the engine, look round.
 
-[get the tape](tapes/not-too-far-ahead.tap).
+[Get the tape](tapes/not-too-far-ahead.tap).
 
 ### The mug
 
@@ -54,7 +54,7 @@ It's a smog. You're the conductor, and you've got to walk in front of the bus wi
 
 You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. The film's somebody else's go, so play it first if you can.
 
-[watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
+[Watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
 
 ### The night mail
 
@@ -62,7 +62,7 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. 1,474 bytes. Any key swings the bag out. Nothing tells you when.
 
-[get the tape](tapes/the-night-mail.tap).
+[Get the tape](tapes/the-night-mail.tap).
 
 ## Look
 

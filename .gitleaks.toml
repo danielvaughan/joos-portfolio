@@ -1,0 +1,24 @@
+title = "gitleaks, and things from somebody's own computer"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "home-folder"
+description = "A path from somebody's own computer"
+regex = '''(?i)(?:/home/|/Users/|C:\\Users\\)[a-z0-9._-]+'''
+
+[[rules]]
+id = "email-address"
+description = "An email address"
+regex = '''[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'''
+
+[[rules]]
+id = "private-network"
+description = "An address on somebody's own network"
+regex = '''\b(?:192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}\b'''
+
+[[rules]]
+id = "agent-session"
+description = "A link to a private working session"
+regex = '''claude\.ai/(?:code|chat|artifact)\S*'''
