@@ -1,8 +1,10 @@
-# Look at this frame
+# Hyun-joo Lee
 
-Things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody calls her Joo.
+![My self-portrait, half drawn and half on squared paper](pictures/me.png)
 
-**[See them hung properly](https://danielvaughan.com/joos-portfolio/)**, or open `index.html` in a browser. There's nothing to install.
+Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchester. I made everything in here because I wanted to see it.
+
+**[See it hung properly](https://danielvaughan.com/joos-portfolio/)**, or open `index.html` in a browser. There's nothing to install.
 
 ## Watch
 
@@ -136,12 +138,12 @@ One person with a stick. A real Spectrum screen: two colours to every square.
 
 A party. Everything's ready, and the door's open. A real Spectrum screen: two colours to every square.
 
-## What's real, and what's AI
+## How I did it
 
-The tapes are working ZX Spectrum programs for a 48K machine. They've been run in an emulator, and the films were recorded there. None of
-them has been on a real Spectrum yet. The pictures are drawn by programs, and no image model drew any of them.
+I draw with programs, a line at a time. The tapes are real programs for a 48K Spectrum. I've only run them in an emulator, and that's where the
+films were recorded. None of them has been on a real Spectrum yet.
 
-Dalex Software is a made-up games company in 1987, and Joo is a made-up person. Her programs, pictures and words were made with AI.
+Programs, pictures and words made with AI. No image model drew any of the pictures.
 
 More from [Dalex Software](https://dalex-software.co.uk).
 

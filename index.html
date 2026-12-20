@@ -1,33 +1,49 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Look at this frame: Hyun-joo Lee</title>
-<meta name="description" content="Things by Hyun-joo Lee, sprite artist at Dalex Software: ZX Spectrum games, a wordless picture book, a cartoon, and drawings made in code.">
+<title>Hyun-joo Lee</title>
+<meta name="description" content="I'm Joo. I draw the sprites at Dalex Software. These are my games, my films and my drawings.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 1'%3E%3Cpath fill='%2300cdcd' d='M0 0h2v1H0z'/%3E%3C/svg%3E">
 <style>
-:root{--ink:#111;--paper:#fff;--cyan:#00cdcd;--soft:#555}
+@font-face{font-family:"Joo's Squares";src:url(pictures/joos-letters.ttf);font-display:swap}
+/* --c is one square. My picture's 72 squares across and 96 down, and the paper carries on from it. */
+:root{--c:8px;--l:4;--ink:#1d1817;--paper:#fbf7ea;--turq:#0fa0b8;--deep:#0a6c7f;--denim:#2b4670;--soft:#57504a;--fine:#d3e4e4;--bold:#8fbcc4}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
-header{background:var(--cyan);padding:clamp(28px,6vw,80px) clamp(18px,5vw,72px) clamp(24px,4vw,52px)}
-h1{font-size:clamp(46px,11vw,150px);line-height:.92;letter-spacing:-.03em;margin:0 0 .28em;font-weight:700;max-width:9ch}
-header p{max-width:34em;margin:0 0 .5em;font-size:clamp(19px,2vw,24px)}header b{font-weight:700}
-nav{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:22px}a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}nav a{font-weight:700;font-size:20px;padding:6px 0}
-a:focus-visible,video:focus-visible{outline:4px solid #cd00cd;outline-offset:4px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Joo's Squares","Trebuchet MS",sans-serif;font-weight:400;-webkit-font-smoothing:none;margin:0}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:2px}a:focus-visible,video:focus-visible{outline:4px solid #cd00cd;outline-offset:4px}
+header{position:relative;height:calc(96*var(--c));overflow:hidden}
+#me{position:absolute;left:calc(var(--l)*var(--c));top:0;width:calc(72*var(--c));height:calc(96*var(--c));display:block}
+#paper{position:absolute;left:calc((var(--l) + 38)*var(--c));right:0;top:0;bottom:0;--x:calc(-38*var(--c));background:linear-gradient(90deg,var(--bold) 1px,transparent 1px) var(--x) 0/calc(8*var(--c)) 100%,linear-gradient(var(--bold) 1px,transparent 1px) 0 0/100% calc(8*var(--c)),linear-gradient(90deg,var(--fine) 1px,transparent 1px) var(--x) 0/var(--c) 100%,linear-gradient(var(--fine) 1px,transparent 1px) 0 0/100% var(--c)}
+#hello{position:absolute;left:calc((var(--l) + 80)*var(--c));top:calc(16*var(--c));width:calc(62*var(--c))}
+h1{font-size:calc(10*var(--c));line-height:calc(12*var(--c));color:var(--ink);white-space:nowrap}
+#words{margin-top:calc(4*var(--c));margin-left:calc(-2*var(--c));width:calc(56*var(--c));background:var(--paper);padding:calc(2*var(--c));box-shadow:0 0 0 1px var(--bold);font-size:20px}
+#words p{margin:0 0 .7em}#words p:last-of-type{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:calc(2*var(--c));margin:calc(4*var(--c)) 0 0 calc(-2*var(--c))}nav a{font:20px/1 "Joo's Squares",sans-serif;text-decoration:none;background:var(--ink);color:var(--paper);padding:14px 16px 12px}nav a:hover{background:var(--deep)}
+.knit{height:120px;background:var(--turq) url(pictures/knitting.png) 0 0/384px 120px repeat-x}
 main{max-width:1320px;margin:0 auto;padding:0 clamp(18px,5vw,72px)}
-section{padding:clamp(44px,7vw,92px) 0 0}h2{font-size:clamp(34px,5vw,62px);line-height:1;letter-spacing:-.02em;margin:0 0 .7em}
+section{padding:clamp(44px,7vw,92px) 0 0}h2{font-size:clamp(50px,7vw,80px);line-height:1;margin:0 0 .5em;color:var(--deep)}
 .wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,5vw,68px) clamp(22px,4vw,56px);align-items:start}
 figure{margin:0}figure.wide{grid-column:1/-1}figure.tall{grid-row:span 2}#whereve-you-been .telly{max-width:860px;margin:0 auto}
 .telly{padding:clamp(12px,2.4vw,32px);line-height:0}.telly img,.telly video{width:100%;height:auto;display:block;image-rendering:pixelated}
 #saint-monday img,#whereve-you-been img,#just-the-cup img,#which-ways-up img,#only-cats img,#you-can-walk-round-it img,#cat-and-owl img{image-rendering:auto}
 iframe{border:0;width:100%;display:block;height:calc(75cqw + 84px)}.telly{container-type:inline-size}
-figcaption{padding-top:14px;max-width:36em}h3{font-size:26px;line-height:1.15;margin:0 0 4px}figcaption p{margin:0 0 6px}.small{font-size:16px;color:var(--soft)}.go{display:flex;flex-wrap:wrap;gap:2px 22px}.go a{padding:8px 0}.small a{color:var(--ink);font-weight:700;white-space:nowrap}
-footer{margin-top:clamp(56px,8vw,110px);background:#000;color:#fff;padding:clamp(32px,5vw,64px) clamp(18px,5vw,72px)}footer div{max-width:1176px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 56px}footer h2{font-size:26px;letter-spacing:0;margin:0 0 8px}footer p{margin:0 0 10px;font-size:17px}
-@media(max-width:720px){.wall{grid-template-columns:minmax(0,1fr)}figure.tall{grid-row:auto}}
+figcaption{padding-top:16px;max-width:36em}h3{font-size:30px;line-height:1.15;margin:0 0 8px}figcaption p{margin:0 0 6px}.small{font-size:16px;color:var(--soft)}.go{display:flex;flex-wrap:wrap;gap:2px 22px}.go a{padding:8px 0}.small a{color:var(--ink);font-weight:700;white-space:nowrap}
+#end{margin-top:clamp(56px,8vw,110px)}footer{background:var(--denim);color:#fff;padding:clamp(18px,2.4vw,30px)}footer>div{border:2px dashed #e9b43a;padding:clamp(20px,4vw,48px)}.cols{max-width:1176px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 56px}footer h2{font-size:30px;margin:0 0 12px;color:#ffd23c}footer p{margin:0 0 10px;font-size:17px}.by{max-width:1176px;margin:26px auto 0;font-size:15px}
+@media(min-width:1600px){:root{--l:28}}
+@media(max-width:1180px){:root{--c:6px}#words{font-size:17px}nav a{font-size:20px;padding:13px 12px 11px}}
+@media(max-width:940px){:root{--c:5px}header{height:auto;padding-bottom:28px}#me{position:relative;left:0;margin:0 auto}#paper{left:calc(50% + 2*var(--c))}#hello{position:relative;left:auto;top:auto;width:auto;max-width:calc(72*var(--c));margin:calc(4*var(--c)) auto 0}#words,nav{width:auto;margin-left:0}#words{font-size:18px}}
+@media(max-width:370px){:root{--c:4px}}
+@media(max-width:720px){.wall{grid-template-columns:minmax(0,1fr)}figure.tall{grid-row:auto}h3{font-size:26px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
-<header><h1>Look at this frame.</h1>
-<p>I'm <b>Hyun-joo Lee</b>. Everybody calls me Joo. I draw the sprites at Dalex Software.</p>
-<p>These are things I made because I wanted to see them.</p>
-<nav aria-label="On this page"><a href="#watch">Watch</a><a href="#play">Play</a><a href="#look">Look</a><a href="#real">What's real</a></nav></header>
+<header><div id="paper"></div><img id="me" src="pictures/me.png" width="1152" height="1536" alt="My self-portrait. The left half's a drawing: long black hair with a middle parting, brown eyes, a smile, a gold stud and a denim jacket over a turquoise top. The right half's the same face on squared paper, one colour to a square, with one dark square on the cheek. The bottom corner isn't coloured in yet.">
+<div id="hello"><h1>Hyun-joo Lee</h1>
+<div id="words"><p>Everybody calls me <b>Joo</b>. I'm the sprite artist at Dalex Software, in Manchester.</p>
+<p>I used to draw knitting patterns. It's the same job. It's all squares, only now they move.</p>
+<p>That's me. I've not finished colouring in. The stray pixel on my cheek's supposed to be there.</p>
+<p>I made everything on here because I wanted to see it. Have a look.</p></div>
+<nav aria-label="On this page"><a href="#watch">Watch</a><a href="#play">Play</a><a href="#look">Look</a><a href="#how">How</a></nav></div></header>
+<div class="knit" role="img" aria-label="A strip of knitting with a black cat, a moth, a cup of tea and a dandelion in it, over and over"></div>
 <main>
 <section id="watch"><h2>Watch</h2><div class="wall"><figure class="watch wide" id="bed-twelve"><div class="telly" style="background:#ffff00"><video controls preload="none" playsinline poster="pictures/bed-twelve.png" width="768" height="576" aria-label="A hospital ward drawn in black on green and white. In the front bed, on yellow, there&#x27;s a doll sitting up with a big label tied on that says 12" src="films/bed-twelve.mp4"></video></div><figcaption><h3>Bed twelve</h3><p>A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it.</p><p class="small">Twelve pages and a cover in 48K. Any key on the right turns over, and any key on the left turns back.</p><p class="small go"><a href="play/tape.html?bed-twelve" data-run="bed-twelve">Run it on a Spectrum</a> <a href="tapes/bed-twelve.tap" download>Get the tape</a></p></figcaption></figure>
 <figure class="watch " id="somebody-has-to-go-first"><div class="telly" style="background:#000000"><video controls preload="none" playsinline poster="pictures/somebody-has-to-go-first.png" width="1280" height="960" aria-label="Five round frogs in a pond at night under a big yellow moon. The four green ones are looking sideways at the yellow one in the middle" src="films/somebody-has-to-go-first.mp4"></video></div><figcaption><h3>Somebody has to go first</h3><p>Five frogs in a pond, and nobody wants to be the one who starts. It&#x27;s nearly all done with eyes.</p><p class="small">A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.</p><p class="small go"><a href="play/tape.html?somebody-has-to-go-first" data-run="somebody-has-to-go-first">Run it on a Spectrum</a> <a href="tapes/somebody-has-to-go-first.tap" download>Get the tape</a></p></figcaption></figure>
@@ -48,11 +64,12 @@ footer{margin-top:clamp(56px,8vw,110px);background:#000;color:#fff;padding:clamp
 <figure class="look " id="the-lorry-waits"><div class="telly" style="background:#000000"><img src="pictures/the-lorry-waits.png" width="768" height="576" alt="A huge blue lorry fills the top of the screen. In front of it, small and yellow, is a lollipop lady with one arm out and a round sign that says STOP. Children in all different colours are crossing, holding hands" loading="lazy"></div><figcaption><h3>The lorry waits</h3><p>One person with a stick.</p><p class="small">A real Spectrum screen: two colours to every square.</p></figcaption></figure>
 <figure class="look " id="i-shall-expect-you"><div class="telly" style="background:#0000cd"><img src="pictures/i-shall-expect-you.png" width="768" height="576" alt="A dark blue room with nobody in it. There are five bright balloons, a clock that says twelve, and a table with a white cloth and seven full glasses. The door&#x27;s open and yellow light&#x27;s coming in across the floor" loading="lazy"></div><figcaption><h3>I shall expect you</h3><p>A party. Everything&#x27;s ready, and the door&#x27;s open.</p><p class="small">A real Spectrum screen: two colours to every square.</p></figcaption></figure></div></section>
 </main>
-<footer id="real"><div>
-<section style="padding:0"><h2>What's real</h2><p>The tapes are working ZX Spectrum programs for a 48K machine. They've been run in an emulator, and the films were recorded there. None of them has been on a real Spectrum yet.</p><p>The pictures are drawn by programs. No image model drew any of them.</p></section>
-<section style="padding:0"><h2>What's AI</h2><p>Dalex Software is a made-up games company in 1987, and Joo is a made-up person. Her programs, pictures and words were made with AI.</p></section>
-<section style="padding:0"><h2>The tapes</h2><p>They all play on this page, in <a href="jsspeccy/README.md">JSSpeccy 3</a> by Matt Westcott, which is free software (<a href="jsspeccy/COPYING">GPL-3.0</a>). Or take a .tap file away and open it in any Spectrum emulator as a 48K machine.</p><p><a href="https://dalex-software.co.uk">More from Dalex Software</a></p></section>
-</div></footer><script>
+<div class="knit" id="end" role="presentation"></div>
+<footer id="how"><div><div class="cols">
+<div><h2>How I did it</h2><p>I draw with programs, a line at a time. If a picture says it's got 66,000 hairs, I've drawn 66,000 lines.</p><p>The squares on this page are mine, and the letters, and the knitting. The letters are seven squares high and every upright's two squares wide, so they've got some weight.</p></div>
+<div><h2>The tapes</h2><p>They're real programs for a 48K Spectrum. They all play on this page, in <a href="jsspeccy/README.md">JSSpeccy 3</a> by Matt Westcott, which is free software (<a href="jsspeccy/COPYING">GPL-3.0</a>). Or take a .tap file away and open it in any Spectrum emulator.</p><p>I've only run them in an emulator. None of them's been on a real Spectrum yet.</p></div>
+<div><h2>Where I work</h2><p><a href="https://dalex-software.co.uk">Dalex Software</a>. Everybody's games are there, not only mine.</p></div>
+</div><p class="by">Programs, pictures and words made with AI. No image model drew any of the pictures.</p></div></footer><script>
 // a frame tells us how tall it is, and "Run it on a Spectrum" swaps the film for the tape
 addEventListener('message',e=>{if(e.origin!==location.origin||!e.data||!(e.data.tall>0))return;for(const f of document.querySelectorAll('iframe'))if(f.contentWindow===e.source)f.style.height=Math.min(e.data.tall,3000)+'px'});
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-run]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const t=a.closest('figure').querySelector('.telly'),v=t.querySelector('video');if(v){v.pause();const f=document.createElement('iframe');f.src=a.getAttribute('href');f.title=a.closest('figure').querySelector('h3').textContent+', running on a Spectrum';v.replaceWith(f);f.focus();a.remove()}t.scrollIntoView({block:'center'})});
