@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### The snow was birds
+
+![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
+
+Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
+
+[See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
+
 ### He's in the wool
 
 ![On the left, one long thread laid out in lines, with bits of brown, yellow, blue and cream on it. On the right, the same thread knitted up, and it's a brown cat with yellow eyes and a blue collar](pictures/in-the-wool.png)
