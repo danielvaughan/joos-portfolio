@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come back</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#0d2b3e;color:#f3f8fa;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}#say{min-height:68px;padding:10px 14px 4px;margin:0}#b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 12px}button{font:inherit;font-weight:700;min-height:50px;min-width:0;border:0;padding:4px 2px;background:#fff;color:#0d2b3e;cursor:pointer}#go{grid-column:1/-1;background:#ffd35c}button:focus-visible{outline:4px solid #ff8ad0;outline-offset:2px}@media(max-width:330px){#b{gap:5px;padding:8px}button,#say{font-size:16px}}</style></head><body><div id="w">
+<canvas id="c" width="900" height="540" role="img" aria-label="A pond at night with a Christmas tree drawn on the water"></canvas><p id="say" aria-live="polite"></p>
+<div id="b"><button id="go" type="button">Let go</button><button id="tree" type="button">Tree</button><button id="cat" type="button">Cat</button><button id="rub" type="button">Rub out</button></div></div>
+<script>
+// A pond with a bank all round it. The sum for water goes the same both ways, so turning it round is only swapping "now" and "just before".
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),W=225,H=135,N=W*H,o=document.createElement('canvas');o.width=W;o.height=H;const og=o.getContext('2d'),im=og.createImageData(W,H);
+let a=new Float64Array(N),b=new Float64Array(N),z=new Float64Array(N),first=new Float64Array(N),mode='draw',n=0,far=0,raf=0,seen=true,gain=1,down=null,poked=0,last=0;const K=.2,MAX=2600;
+function step(){for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i++){const v=b[i],l=x?b[i-1]:v,r=x<W-1?b[i+1]:v,u=y?b[i-W]:v,d=y<H-1?b[i+W]:v;z[i]=2*v-a[i]+K*(l+r+u+d-4*v)}const t=a;a=b;b=z;z=t}
+function turn(){const t=a;a=b;b=t}
+const dot=(x,y,r,h,top)=>{for(let j=Math.max(0,y-9|0);j<Math.min(H,y+10);j++)for(let i=Math.max(0,x-9|0);i<Math.min(W,x+10);i++){const k=h*Math.exp(-((i-x)**2+(j-y)**2)/(r*r)),q=j*W+i;if(top){b[q]=Math.max(b[q],k);a[q]=b[q]}else{b[q]+=k;a[q]+=k}}};
+const line=(x,y,X,Y)=>{const m=Math.max(1,Math.ceil(Math.hypot(X-x,Y-y)));for(let i=0;i<=m;i++)dot(x+(X-x)*i/m,y+(Y-y)*i/m,1.9,1,true)},path=p=>{for(let i=1;i<p.length;i++)line(...p[i-1],...p[i])};
+const arc=(x,y,r,s,f,q=1)=>{const p=[];for(let i=0;i<=40;i++){const t=s+(f-s)*i/40;p.push([x+Math.cos(t)*r,y+Math.sin(t)*r*q])}path(p)};
+function tree(){const x=112;path([[x,20],[x-18,46],[x-9,46],[x-31,74],[x-15,74],[x-45,106],[x-6,106],[x-6,120],[x+6,120],[x+6,106],[x+45,106],[x+15,74],[x+31,74],[x+9,46],[x+18,46],[x,20]]);for(const[i,j]of[[-8,62],[10,68],[-19,94],[2,88],[21,96]])arc(x+i,j,3,0,6.3);path([[x-9,14],[x+9,14]]);path([[x,5],[x,20]])}
+function cat(){const x=112,y=74;arc(x,y,42,-.72,Math.PI+.72,.86);path([[x-31.6,y-23.8],[x-36,y-58],[x-12,y-36],[x+12,y-36],[x+36,y-58],[x+31.6,y-23.8]]);arc(x-16,y-6,6,0,6.3);arc(x+16,y-6,6,0,6.3);path([[x-4,y+8],[x+4,y+8],[x,y+13],[x-4,y+8]]);arc(x-6,y+14,6,0,Math.PI);arc(x+6,y+14,6,0,Math.PI);for(const s of[-1,1])for(const j of[4,14])path([[x+s*24,y+j],[x+s*62,y+j*2.2-12]])}
+function draw(){let m=0;for(let i=0;i<N;i+=3)m+=b[i]*b[i];const w=1/Math.max(.16,3.2*Math.sqrt(m/(N/3)));gain=mode==='draw'?1:gain+(w-gain)*.08;const d=im.data;for(let y=0,i=0,k=0;y<H;y++)for(let x=0;x<W;x++,i++){const v=b[i],s=(v-(x?b[i-1]:v))+(v-(y?b[i-W]:v)),h=Math.tanh(v*gain*.95),l=Math.tanh(s*gain*1.1),e=1-.35*Math.hypot(x/W-.5,y/H-.5);d[k++]=cl((24+h*(h>0?205:20)+l*38)*e);d[k++]=cl((88+h*(h>0?150:62)+l*44)*e);d[k++]=cl((120+h*(h>0?122:68)+l*40)*e);d[k++]=255}og.putImageData(im,0,0);g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';g.drawImage(o,0,0,900,540)}
+const cl=v=>v<0?0:v>255?255:v;
+const SAY={draw:'Draw on the water if you like. Then let go of it.',out:'There it goes. You can poke it.',full:'Well, that\'s gone everywhere. Turn it round.',back:'Coming back. Don\'t poke it. (You can poke it.)',home:'There it is.',poked:'There it is. And there\'s you, poking it.'};
+function say(k){$('say').textContent=SAY[k];$('go').textContent=k==='out'||k==='full'?'Turn round':k==='back'?'Other way':'Let go'}
+function fresh(f){a.fill(0);b.fill(0);f&&f();mode='draw';n=0;poked=0;gain=1;say('draw');draw()}
+function go(){if(mode==='draw'||mode==='home'){if(mode==='draw'){first.set(b);a.set(b)}n=0;poked=0;mode='out';say('out')}else if(mode==='out'||mode==='full'){turn();mode='back';say('back')}else{turn();mode='out';say('out')}wake()}
+function run(k){for(;k--&&(mode==='out'||mode==='back');){if(mode==='back'&&n<=1){if(n){step();n=0}mode='home';say(poked?'poked':'home');break}step();n+=mode==='out'?1:-1;if(n>=MAX){mode='full';say('full')}}}
+function tick(t){raf=0;if(!last)last=t;const k=Math.min(4,Math.round((t-last)/16.7*2.2));if(k){last=t;run(k);draw()}if((mode==='out'||mode==='back')&&seen&&!document.hidden)raf=requestAnimationFrame(tick);else{let q=0;const f=()=>{draw();if(q++<22&&mode!=='out'&&mode!=='back')requestAnimationFrame(f)};f()}}
+function wake(){if(!raf&&(mode==='out'||mode==='back')){last=0;raf=requestAnimationFrame(tick)}}
+const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+c.onpointerdown=e=>{const p=at(e);if(mode==='home'||mode==='full')return;if(mode==='draw'){c.setPointerCapture(e.pointerId);down=p;line(...p,...p);draw()}else{dot(...p,3,.9);if(mode==='back')poked++}};c.onpointermove=e=>{if(!down||mode!=='draw')return;const p=at(e);line(...down,...p);down=p;draw()};c.onpointerup=c.onpointercancel=()=>down=null;
+$('go').onclick=go;$('tree').onclick=()=>fresh(tree);$('cat').onclick=()=>fresh(cat);$('rub').onclick=()=>fresh();
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)wake()}).observe(c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});fresh(tree);
+</script></body></html>

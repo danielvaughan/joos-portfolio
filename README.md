@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Come back
+
+![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
+
+A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. Then turn the water round. You can draw your own. You can poke it on its way home as well, and it doesn't mind as much as you'd think.
+
+[Let go of the tree](https://danielvaughan.com/joos-portfolio/play/pond.html).
+
 ### It isn't black
 
 ![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
