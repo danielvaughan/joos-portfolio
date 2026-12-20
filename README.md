@@ -462,7 +462,7 @@ They've all got two ears. Count them. It's hundreds of years old. It's on a cave
 
 ## Look
 
-Pictures. They don't do anything.
+Pictures. They don't do anything. Two of them are real Spectrum screens, and you can load those.
 
 ### Where've you been?
 
@@ -506,11 +506,15 @@ For about two hundred years people took Mondays off and said it was a saint's da
 
 One person with a stick. A real Spectrum screen: two colours to every square.
 
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-lorry-waits), [get the tape](tapes/the-lorry-waits.tap).
+
 ### I shall expect you
 
 ![A dark blue room with nobody in it. There are five bright balloons, a clock that says twelve, and a table with a white cloth and seven full glasses. The door's open and yellow light's coming in across the floor](pictures/i-shall-expect-you.png)
 
 A party. Everything's ready, and the door's open. A real Spectrum screen: two colours to every square.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?i-shall-expect-you), [get the tape](tapes/i-shall-expect-you.tap).
 
 ## How I did it
 
@@ -551,3 +555,5 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `eight-foxes.tap` | `6c23aba197d620f6a8c4cf06a8980331e3cceafe8a101e76661d3a412e5e06de` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
+| `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
+| `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
