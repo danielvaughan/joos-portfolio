@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Your arm isn't long enough
+
+![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
+
+A page that gets smaller all the way down, and a lump of glass to read it with. Push it about. There's somebody under it. People had lumps of glass like this before they had spectacles. Make it rounder and the words get bigger, and bendier.
+
+[Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
+
 ### A penny lick
 
 ![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
