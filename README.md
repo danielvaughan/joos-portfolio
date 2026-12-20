@@ -138,6 +138,20 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Shall I eat it?
+
+![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)
+
+An apple only goes red where the sun gets to it. So if you stick a bit of paper on one while it's still on the tree, you get a picture. They really did this near Paris. They stuck them on with snail slime, and they grew one with the Tsar's face on and gave it to him.
+
+### There's something in there
+
+![Knitting in blues and creams. A dark blue cat with cream eyes and whiskers is sitting on a windowsill at night, with stars and a moon](pictures/something-in-there.png)
+
+I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
+
+[See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
+
 ### Eight blues
 
 ![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left to nearly as blue as the bottom on the right](pictures/eight-blues.png)
