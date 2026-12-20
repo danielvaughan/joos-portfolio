@@ -40,6 +40,14 @@ A whole playground, and everybody's doing something. Ring the bell if you want. 
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dinner-time), [watch it](films/dinner-time.mp4), [get the tape](tapes/dinner-time.tap).
 
+### What's on?
+
+![Three rows of people at the cinema, all gasping at once. A child's got her hands over her eyes, and somebody's leaning round a big pink hat](pictures/whats-on.png)
+
+Eighteen people at the cinema, and you're the screen. You can't see the film. You can only see what it does to them. It lasts just under a minute. Somebody sleeps through most of it. When it's finished you can turn round.
+
+[Start the film](https://danielvaughan.com/joos-portfolio/play/whats-on.html).
+
 ## Play
 
 ### Yellow and Cyan
