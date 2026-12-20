@@ -74,6 +74,14 @@ You're in the sorting van, in the dark, and the train won't wait. Swing the bag 
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Eighty miles
+
+![The inside of a carriage. A tortoise is leaning out of a wooden box of earth on the seat with her mouth open, hissing, and fields are going past the window](pictures/eighty-miles.png)
+
+In March 1780 somebody dug a tortoise up, put her in a box and took her home in a carriage. She'd been asleep. It's true. Gilbert White wrote it down. He said she hissed.
+
+[Go with her](https://danielvaughan.com/joos-portfolio/play/eighty-miles.html).
+
 ### Nobody's up yet
 
 ![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
