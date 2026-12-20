@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shut your eyes at him</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#2b1418;color:#fff;font:17px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%;height:auto}
+#row{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:10px 16px 14px;max-width:960px;margin:auto;min-height:96px}
+#say{margin:0;font-weight:700}
+button{font:inherit;font-weight:700;min-height:64px;min-width:132px;padding:0 16px;border:0;background:#f2d23c;color:#2a1c22;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+button.down{background:#fff}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+</style>
+<svg id="s" viewBox="0 0 960 560" role="img" aria-label="A dark brown cat with yellow-green eyes, sitting on a red rug on the other side of the room, looking at you.">
+<rect width="960" height="560" fill="#e9b872"/><path d="M0 250H960V262H0z" fill="#f7e3b5"/><path d="M0 262H960V560H0z" fill="#8a4f2c"/><path d="M0 300H960M0 350H960M0 420H960M0 505H960" stroke="#74401f" stroke-width="4"/><path d="M250 290H710L860 520H100z" fill="#b8322c"/><path d="M268 304H692L822 504H138z" fill="none" stroke="#f2d23c" stroke-width="7"/><path d="M290 320H670L782 488H178z" fill="none" stroke="#7d1d1c" stroke-width="5"/>
+<path d="M62 0V214H250V0" fill="#8fb9c4"/><path d="M62 0V214H250V0M156 0V214M62 96H250" fill="none" stroke="#fff6dc" stroke-width="12"/>
+<g id="c"></g><g id="lids"></g></svg>
+<div id="row"><p id="say" role="status">That's Percy. Shut your eyes at him, slowly.</p><button id="b" type="button">Shut my eyes</button></div>
+<script>
+// Hold the button and your eyes shut. He shuts his back, but yours are shut, so all you ever see is him opening them.
+const $=i=>document.getElementById(i),N=x=>x.toFixed(1),mix=(a,b,q)=>a+(b-a)*q,cl=x=>x<0?0:x>1?1:x,ease=x=>(x=cl(x))*x*(3-2*x);
+const AT=[[470,372,.5],[500,410,.72],[455,470,1.02],[490,565,1.5]],stop={on:0};
+let held=0,lid=0,shut=0,at=0,next=0,his=1,hisHold=0,look=0,idle=0,t=0,last=0,lap=0,counted=0,ac=null,purr=null;
+function eye(x,o){o=cl(o);return o<.1?`<path d="M${x-19} -214q19 11 38 0" fill="none" stroke="#8d7470" stroke-width="4" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="-216" rx="20" ry="${N(19*o)}" fill="#d8dc7c" stroke="#120b0c" stroke-width="4"/><ellipse cx="${N(x+look*9)}" cy="-216" rx="6.5" ry="${N(15*o)}" fill="#120b0c"/><circle cx="${N(x+look*9+3)}" cy="${N(-216-7*o)}" r="${N(3.2*o)}" fill="#fff"/><path d="M${x-21} -216Q${x} ${N(-216-25*o)} ${x+21} -216V-240H${x-21}z" fill="#33211f" opacity="${o>.9?0:1}"/>`}
+function cat(X,Y,k){const b=Math.sin(t*1.7)*1.5,tl=Math.sin(t*.9)*6;return`<g transform="translate(${N(X)} ${N(Y)}) scale(${k})"><ellipse cy="2" rx="104" ry="13" fill="#5d1716" opacity=".55"/><g stroke="#120b0c" stroke-width="5" stroke-linejoin="round"><path d="M-58 0C-92-40-66-120-44-150H44C66-120 92-40 58 0z" fill="#33211f" transform="translate(0 ${N(-b*.4)})"/><path d="M50-18C116-24 110 ${N(8+tl*.4)} 52 4C20 8-30 8-62 2" fill="none" stroke-width="25" stroke-linecap="round"/><path d="M50-18C116-24 110 ${N(8+tl*.4)} 52 4C20 8-30 8-62 2" fill="none" stroke="#3d2826" stroke-width="16" stroke-linecap="round"/><path d="M-34-8Q-38-84-26-120H26Q38-84 34-8Q18 4 0-6Q-18 4-34-8z" fill="#3d2826"/><path d="M0-8V-82" fill="none" stroke-width="4"/>
+ <g transform="translate(0 ${N(b)}) rotate(${N(look*5)} 0 -160)"><path d="M-64-232L-74-318Q-40-306-22-272zM64-232L74-318Q40-306 22-272z" fill="#33211f"/><path d="M-58-246L-63-298Q-44-290-34-268zM58-246L63-298Q44-290 34-268z" fill="#7a4c46" stroke="none"/><path d="M0-284C48-284 74-250 70-212C66-172 34-156 0-156S-66-172-70-212C-74-250-48-284 0-284z" fill="#33211f"/>${eye(-31,his)}${eye(31,his)}<path d="M-9-193H9L0-183z" fill="#8d5a55" stroke-width="3"/><path d="M0-183V-176M0-176Q-10-166-20-174M0-176Q10-166 20-174" fill="none" stroke-width="4" stroke-linecap="round"/></g></g><g transform="translate(0 ${N(b)}) rotate(${N(look*5)} 0 -160)" stroke="#a08d86" stroke-width="2.4" stroke-linecap="round"><path d="M-26-182L-92-192M-26-177L-94-174M26-182L92-192M26-177L94-174"/></g></g>`}
+function knee(){const b=Math.sin(t*1.5)*3;return`<g stroke="#120b0c" stroke-width="6" stroke-linejoin="round"><path d="M170 570C180 430 250 372 340 370C430 372 474 430 482 570z" fill="#5a82ba"/><path d="M478 570C486 430 530 372 620 370C710 372 780 430 790 570z" fill="#5a82ba"/><path d="M300 520C280 ${N(400-b)} 380 ${N(330-b)} 500 ${N(332-b)}C640 ${N(334-b)} 720 ${N(410-b)} 704 520Q600 580 480 572Q340 570 300 520z" fill="#33211f"/><path d="M690 480C700 560 560 566 440 548" fill="none" stroke-width="42" stroke-linecap="round"/><path d="M690 480C700 560 560 566 440 548" fill="none" stroke="#3d2826" stroke-width="31" stroke-linecap="round"/><path d="M312 ${N(418-b*.4)}L292 ${N(346-b*.4)}Q330 350 350 384zM420 ${N(408-b*.4)}L446 ${N(344-b*.4)}Q404 342 384 378z" fill="#33211f"/><path d="M312 ${N(402-b*.4)}L305 ${N(362-b*.4)}Q324 368 334 386zM420 ${N(394-b*.4)}L432 ${N(360-b*.4)}Q412 360 400 380z" fill="#7a4c46" stroke="none"/><ellipse cx="366" cy="${N(446-b*.4)}" rx="74" ry="66" fill="#33211f"/></g><g transform="translate(0 ${N(-b*.4)})" fill="none" stroke-linecap="round"><path d="M318 446q18 12 36 0M380 446q18 12 36 0" stroke="#a08d86" stroke-width="5"/><path d="M358 466H376L367 475z" fill="#8d5a55" stroke="#120b0c" stroke-width="3"/><path d="M367 476V482M367 482Q357 491 348 484M367 482Q377 491 386 484" stroke="#120b0c" stroke-width="4"/><path d="M340 478L276 472M340 483L278 492M394 478L458 472M394 483L456 492" stroke="#a08d86" stroke-width="2.6"/></g>`}
+function draw(){$("c").innerHTML=lap?knee():cat(...AT[at]);const q=ease(lid),u=mix(-70,330,q),d=mix(630,300,q),L="#4a1f22";
+  $("lids").innerHTML=lid<=0?"":`<path d="M-20-20H980V${N(u-90*(1-q)-20)}Q480 ${N(u+70+40*q)} -20 ${N(u-90*(1-q)-20)}z" fill="${L}"/><path d="M-20 580H980V${N(d+60*(1-q)-20)}Q480 ${N(d-40+60*q)} -20 ${N(d+60*(1-q)-20)}z" fill="${L}"/>${q>.9?`<g opacity="${N((q-.9)*10)}"><path d="M-20 310Q480 440 980 310" fill="none" stroke="#2b1418" stroke-width="7"/>${[...Array(17)].map((_,i)=>{const x=40+i*55,y=312+Math.sin(Math.PI*(x+20)/1000)*64;return`<path d="M${x} ${N(y)}q${N((x-480)*.03)} 22 ${N((x-480)*.07)} 34" stroke="#2b1418" stroke-width="6" fill="none" stroke-linecap="round"/>`}).join("")}</g>`:""}`}
+const say=m=>{if($("say").textContent!==m)$("say").textContent=m};
+function sound(on){if(!on){if(purr){purr.g.gain.setTargetAtTime(0,ac.currentTime,.2);const p=purr;setTimeout(()=>p.s.stop(),900);purr=null}return}if(!ac||purr)return;const n=ac.sampleRate*4,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);let v=0;for(let i=0;i<n;i++){const z=i/ac.sampleRate,br=Math.sin(Math.PI*(z%2)/2),p=Math.pow(.5+.5*Math.sin(2*Math.PI*(z%2<1?25:23)*z),6);v+=((Math.random()*2-1)-v)*.09;d[i]=v*p*br*2.2}const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bf;s.loop=true;g.gain.value=0;g.gain.setTargetAtTime(.5,ac.currentTime,.6);s.connect(g).connect(ac.destination);s.start();purr={s,g}}
+function press(on){if(on&&lap&&lid<=0){lap=0;at=0;next=0;his=1;sound(0);$("b").textContent="Shut my eyes";say("He's over there again.");idle=0;return}if(on&&!ac){try{ac=new(window.AudioContext||webkitAudioContext)()}catch(e){}}held=on;if(on){shut=0;counted=0}$("b").classList.toggle("down",!!on)}
+function step(dt){t+=dt;const was=lid;lid=cl(lid+(held?dt/.75:-dt/1.05));idle=held||lid>0?0:idle+dt;
+  if(lid>=1){shut+=dt;if(shut>.5&&!counted){counted=1;his=0;hisHold=1.25;look=0;if(next<4)next++;if(next===4){lap=1;sound(1)}else at=next}}
+  else if(was>0&&lid<=0){if(!counted){say(lap?"":"Slower than that.")}else{say(lap?"Oh.":["","He's nearer.","I never see him do it.","Once more."][at]);if(lap){$("b").textContent="Put him back"}}}
+  if(!lap&&his<1&&lid<.45){if(hisHold>0)hisHold-=dt;else his=cl(his+dt/1.5)}
+  const away=!lap&&idle>9&&his>=1;look+=((away?1:0)-look)*Math.min(1,dt*4);if(away&&idle>10)say("It's rude to stare.")}
+const b=$("b");b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(1)};b.onpointerup=b.onpointercancel=()=>press(0);b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press(1)}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();press(0)}};b.onblur=()=>press(0);b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail&&!e.pointerType){press(1);if(held)setTimeout(()=>press(0),1600)}};
+function loop(m){const dt=Math.min(.05,(m-last)/1000||0);last=m;if(!stop.on){step(dt);draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+</script>
+</html>

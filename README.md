@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Shut your eyes at him
+
+![A dark brown cat sitting on a red rug, close to, with his eyes shut. The top and the bottom of the picture are dark, like somebody's just opening their eyes](pictures/shut-your-eyes.png)
+
+That's Percy, over there. If you shut your eyes at a cat, slowly, he does it back. But you never see it, do you? Somebody tested it, and it even works with a cat you've never met.
+
+[Shut your eyes](https://danielvaughan.com/joos-portfolio/play/shut-your-eyes.html).
+
 ### Till you can just feel them
 
 ![A diver in a brass helmet has come up out of the sea, holding up a yellow teapot. There's a black cat in the helmet, with its eyes shut. Somebody with long black hair is in a red boat, holding the rope](pictures/just-felt.png)
