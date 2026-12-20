@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): What colour is it now?, Weave a sum, Add up the water
-- [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, Eight blues, Feet this way, Nobody's up yet
+- [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -287,6 +287,14 @@ Children who made lace weren't allowed to look up until they'd put all their pin
 I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
 
 [See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
+
+### There's something in there, by Christmas
+
+![Blue knitting with snow on the rooftops of a terrace and on the top of a mill chimney at night, snow falling, and a big empty blue sky](pictures/by-christmas.png)
+
+The same blue knitting, but this one doesn't take five years. A bit of it goes pale every morning in December, and it's done on Christmas Eve. I'm not saying what it is. It goes by the date where you are, and it won't show you tomorrow. There's a slider to look back. Real dye won't keep to a calendar like that, so this one's pretend.
+
+[See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
 
 ### Eight blues
 
