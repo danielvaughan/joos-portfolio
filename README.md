@@ -6,7 +6,19 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 **[See it hung properly](https://danielvaughan.com/joos-portfolio/)**, or open `index.html` in a browser. There's nothing to install.
 
+## What's here
+
+- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
+- [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
+- [Show off](#show-off): What colour is it now?, Weave a sum, Add up the water
+- [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, Eight blues, Feet this way, Nobody's up yet
+- [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
+- [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
+- [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
+
 ## Watch
+
+Little films. Put the sound on.
 
 ### Bed twelve
 
@@ -58,6 +70,8 @@ You get a partridge every day, in the song. That's twelve. And they don't like h
 
 ## Play
 
+Spectrum games. They play here, and there are buttons if you've got a phone.
+
 ### Yellow and Cyan
 
 ![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
@@ -81,30 +95,6 @@ It's a smog. You're the conductor, and you've got to walk in front of the bus wi
 You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. Play it before you watch somebody else's go.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
-
-### What colour is it now?
-
-![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
-
-A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes and get somebody to tell you it. A Spectrum only has two colours in each little square. This has two on every line of every square, because it changes them while the telly's looking the other way.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?what-colour-is-it-now), [get the tape](tapes/what-colour-is-it-now.tap).
-
-### Weave a sum
-
-![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
-
-x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the wind. The whole cloth gets drawn again fifty times a second, which is as fast as a telly goes. Ada Dietz thought of weaving sums, in the 1940s.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?weave-a-sum), [get the tape](tapes/weave-a-sum.tap).
-
-### Add up the water
-
-![A Christmas tree with a cross on the top, floating on a blue pond, all made of small white dots](pictures/add-up-the-water.png)
-
-A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts every dot to see if they all came home. There's 2,816 dots and it adds up half of them every time. There isn't any going backwards in the program. It only does the same step twice.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?add-up-the-water), [get the tape](tapes/add-up-the-water.tap).
 
 ### The night mail
 
@@ -170,13 +160,37 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
 
-## Look
+## Show off
 
-### Where've you been?
+A Spectrum, doing things I didn't think it could.
 
-![A big pale furry moth flat against a dark kitchen window, seen from indoors, under a red checked curtain. It looks straight out with round black eyes, and its chest is covered in yellow, orange, white, purple and green pollen](pictures/whereve-you-been.png)
+### What colour is it now?
 
-People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
+![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
+
+A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes and get somebody to tell you it. A Spectrum only has two colours in each little square. This has two on every line of every square, because it changes them while the telly's looking the other way.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?what-colour-is-it-now), [get the tape](tapes/what-colour-is-it-now.tap).
+
+### Weave a sum
+
+![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
+
+x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the wind. The whole cloth gets drawn again fifty times a second, which is as fast as a telly goes. Ada Dietz thought of weaving sums, in the 1940s.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?weave-a-sum), [get the tape](tapes/weave-a-sum.tap).
+
+### Add up the water
+
+![A Christmas tree with a cross on the top, floating on a blue pond, all made of small white dots](pictures/add-up-the-water.png)
+
+A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts every dot to see if they all came home. There's 2,816 dots and it adds up half of them every time. There isn't any going backwards in the program. It only does the same step twice.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?add-up-the-water), [get the tape](tapes/add-up-the-water.tap).
+
+## Try it
+
+How things work. Push them and see.
 
 ### Lazy soap
 
@@ -185,12 +199,6 @@ People wanted to know where moths go all night, so they looked at their tongues.
 Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
 
 [Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
-
-### Eight perfect shuffles
-
-![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again](pictures/eight-shuffles.png)
-
-Fifty-two threads, and each one's a card. If you shuffle a pack perfectly, eight times, this is where they all go. I didn't put the colours back at the bottom. They did. The first card and the last one never move at all.
 
 ### Stir the cat
 
@@ -216,38 +224,6 @@ Shut your eyes. What's there? Here's what some other people said. The last one's
 
 [See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
 
-### Don't stop
-
-![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
-
-Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
-
-[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
-
-### It doesn't stop
-
-![A ring of cream paper with a dark red pattern going round it. Bells are turning into Christmas trees, and there are little white birds in the gaps between the trees](pictures/paper-chain.png)
-
-It's a paper chain. Everything on it turns into the next thing, and it ends up where it started. Give it a push. Hearts, bells, trees, birds, stars, snowballs. The idea's M. C. Escher's, he did one nearly seven metres long.
-
-[See it go round](https://danielvaughan.com/joos-portfolio/play/paper-chain.html).
-
-### The snow was birds
-
-![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
-
-Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
-
-[See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
-
-### He's in the wool
-
-![On the left, one long thread laid out in lines, with bits of brown, yellow, blue and cream on it. On the right, the same thread knitted up, and it's a brown cat with yellow eyes and a blue collar](pictures/in-the-wool.png)
-
-It's one long thread with bits of colour on. Change how many stitches you knit in a row. There's a cat in there, if you get the number right. 1,840 stitches, and it's the same wool every time. I used to do jumper patterns for a living and I never thought of it.
-
-[Find the cat](https://danielvaughan.com/joos-portfolio/play/in-the-wool.html).
-
 ### One candle
 
 ![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
@@ -272,14 +248,6 @@ Two ice creams. They look the same, and there's half as much in one of them. You
 
 [Be the ice cream man](https://danielvaughan.com/joos-portfolio/play/penny-lick.html).
 
-### Say it on a bobbin
-
-![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
-
-Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
-
-[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
-
 ### Eating the ship
 
 ![A wooden plank full of long winding tunnels, with pink and cream shipworms asleep at the ends of them, each with a little white shell on its head](pictures/eating-the-ship.png)
@@ -288,11 +256,13 @@ It's a plank with shipworms in. They never go through each other's walls. Let so
 
 [Let some in](https://danielvaughan.com/joos-portfolio/play/eating-the-ship.html).
 
-### Christmas floor
+### Say it on a bobbin
 
-![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
+![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
 
-The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
+Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
+
+[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
 
 ### One tick of cat
 
@@ -302,22 +272,6 @@ It's only squares. They've got one rule, and nobody's telling them what to do. T
 
 [Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
 
-### Everybody at the pictures
-
-![Six animals in red cinema seats, all in glasses with one blue lens and one green. The mantis is on a pile of cushions and she's grabbing at a fly that's blue on one side and green on the other](pictures/at-the-pictures.png)
-
-Somebody made 3D glasses for a praying mantis, and stuck them on with beeswax. She tried to catch the film. You're the fly. Move about, and go near the mantis. Then go and see the toad.
-
-[Be the fly](https://danielvaughan.com/joos-portfolio/play/at-the-pictures.html).
-
-### There's no cat
-
-![Wallpaper with rows of mice and flowers on a pale yellow ground](pictures/theres-no-cat.png)
-
-It's only mouse wallpaper. Look straight through it, at something a long way behind, and wait. It works, somebody's seen him! Not everybody's eyes can do it, so there's a slider as well. It lays the wallpaper on top of itself, and whatever matches goes black.
-
-[Look through it](https://danielvaughan.com/joos-portfolio/play/theres-no-cat.html).
-
 ### Nineteen, then look up
 
 ![A fox sitting in the snow outside a window, and underneath it a lace pillow with the first few rows done. There are two ears in the lace](pictures/nineteen-pins.png)
@@ -325,12 +279,6 @@ It's only mouse wallpaper. Look straight through it, at something a long way beh
 Children who made lace weren't allowed to look up until they'd put all their pins in. So you do nineteen, and you get one look out of the window. Tap for one, or hold it down. It's 494 pins and it plays a tune. If you looked up too soon, everybody sang at you.
 
 [Put a pin in](https://danielvaughan.com/joos-portfolio/play/nineteen-pins.html).
-
-### Shall I eat it?
-
-![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)
-
-An apple only goes red where the sun gets to it. So if you stick a bit of paper on one while it's still on the tree, you get a picture. They really did this near Paris. They stuck them on with snail slime, and they grew one with the Tsar's face on and gave it to him.
 
 ### There's something in there
 
@@ -347,6 +295,42 @@ I've knitted you something. It looks plain, but it's eight different blues, and 
 I knitted this, and it went in the window on the twentieth of December. They're all the same blue. Come back in a fortnight. Real ones are for measuring sunshine, and each one takes about twice as long to fade as the one before. If you can't wait, there's a slider.
 
 [See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
+
+### Feet this way
+
+![A fish tank with twelve shrimps and a big red magnet held over the top. Most of them are swimming upside down with their feet up towards it, and one isn't](pictures/feet-this-way.png)
+
+A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
+
+[Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
+
+### Nobody's up yet
+
+![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
+
+It's a garden and it knows what time it is where you are. If they're all shut, come back later. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June.
+
+[See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
+
+## Meet somebody
+
+There's somebody in all of these, and they know you're there.
+
+### Don't stop
+
+![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
+
+Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
+
+[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
+
+### Everybody at the pictures
+
+![Six animals in red cinema seats, all in glasses with one blue lens and one green. The mantis is on a pile of cushions and she's grabbing at a fly that's blue on one side and green on the other](pictures/at-the-pictures.png)
+
+Somebody made 3D glasses for a praying mantis, and stuck them on with beeswax. She tried to catch the film. You're the fly. Move about, and go near the mantis. Then go and see the toad.
+
+[Be the fly](https://danielvaughan.com/joos-portfolio/play/at-the-pictures.html).
 
 ### Shut your eyes at him
 
@@ -404,51 +388,59 @@ In March 1780 somebody dug a tortoise up, put her in a box and took her home in 
 
 [Go with her](https://danielvaughan.com/joos-portfolio/play/eighty-miles.html).
 
-### Nobody's up yet
+## Patterns
 
-![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
+Shapes that fit, and threads that cross.
 
-It's a garden and it knows what time it is where you are. If they're all shut, come back later. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June.
+### Eight perfect shuffles
 
-[See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
+![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again](pictures/eight-shuffles.png)
+
+Fifty-two threads, and each one's a card. If you shuffle a pack perfectly, eight times, this is where they all go. I didn't put the colours back at the bottom. They did. The first card and the last one never move at all.
+
+### It doesn't stop
+
+![A ring of cream paper with a dark red pattern going round it. Bells are turning into Christmas trees, and there are little white birds in the gaps between the trees](pictures/paper-chain.png)
+
+It's a paper chain. Everything on it turns into the next thing, and it ends up where it started. Give it a push. Hearts, bells, trees, birds, stars, snowballs. The idea's M. C. Escher's, he did one nearly seven metres long.
+
+[See it go round](https://danielvaughan.com/joos-portfolio/play/paper-chain.html).
+
+### The snow was birds
+
+![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
+
+Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
+
+[See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
+
+### Christmas floor
+
+![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
+
+The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
+
+### He's in the wool
+
+![On the left, one long thread laid out in lines, with bits of brown, yellow, blue and cream on it. On the right, the same thread knitted up, and it's a brown cat with yellow eyes and a blue collar](pictures/in-the-wool.png)
+
+It's one long thread with bits of colour on. Change how many stitches you knit in a row. There's a cat in there, if you get the number right. 1,840 stitches, and it's the same wool every time. I used to do jumper patterns for a living and I never thought of it.
+
+[Find the cat](https://danielvaughan.com/joos-portfolio/play/in-the-wool.html).
+
+### There's no cat
+
+![Wallpaper with rows of mice and flowers on a pale yellow ground](pictures/theres-no-cat.png)
+
+It's only mouse wallpaper. Look straight through it, at something a long way behind, and wait. It works, somebody's seen him! Not everybody's eyes can do it, so there's a slider as well. It lays the wallpaper on top of itself, and whatever matches goes black.
+
+[Look through it](https://danielvaughan.com/joos-portfolio/play/theres-no-cat.html).
 
 ### You can walk round it
 
 ![A floor of flying squirrels seen from above, brown, blue-grey, ginger and cream, with nothing in between. They meet nose to nose in fours, all big black eyes, and their tails curl up together in fours like water going down a plughole](pictures/you-can-walk-round-it.png)
 
 A floor with no right way up, whichever door you come in by. They were going to be mice. Then somebody said "sugar glider", and the shape was right and I was wrong. One shape. Turn it a quarter round and not a dot of the outlines moves.
-
-### Feet this way
-
-![A fish tank with twelve shrimps and a big red magnet held over the top. Most of them are swimming upside down with their feet up towards it, and one isn't](pictures/feet-this-way.png)
-
-A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
-
-[Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
-
-### A year of Manchester, so far
-
-![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
-
-Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from ERA5, through Open-Meteo.
-
-### Just the cup
-
-![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
-
-Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
-
-### Which way's up?
-
-![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)
-
-Moths don't love the lamp. They keep their backs to the sky so they know which way's up, and they think the lamp's the sky. Sixty made-up moths, seven seconds, with the shutter open. There's nothing in the program about going to the lamp.
-
-### The feast of Saint Monday
-
-![A stained glass window of an old man with a white beard, a gold halo and his eyes shut. He's in a chair with a mug in his hand and a black cat asleep on his lap, and his toes are coming out of his socks](pictures/saint-monday.png)
-
-For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Drawn in code, every bit of glass.
 
 ### Only cats
 
@@ -467,6 +459,46 @@ The cat's shoulders are the bottom of the owl, and the owl's wings are the side 
 ![Three yellow hares on black running round in a ring. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
 
 They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. These are mine, in squares.
+
+## Look
+
+Pictures. They don't do anything.
+
+### Where've you been?
+
+![A big pale furry moth flat against a dark kitchen window, seen from indoors, under a red checked curtain. It looks straight out with round black eyes, and its chest is covered in yellow, orange, white, purple and green pollen](pictures/whereve-you-been.png)
+
+People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
+
+### A year of Manchester, so far
+
+![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
+
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from ERA5, through Open-Meteo.
+
+### Shall I eat it?
+
+![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)
+
+An apple only goes red where the sun gets to it. So if you stick a bit of paper on one while it's still on the tree, you get a picture. They really did this near Paris. They stuck them on with snail slime, and they grew one with the Tsar's face on and gave it to him.
+
+### Just the cup
+
+![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
+
+Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
+
+### Which way's up?
+
+![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)
+
+Moths don't love the lamp. They keep their backs to the sky so they know which way's up, and they think the lamp's the sky. Sixty made-up moths, seven seconds, with the shutter open. There's nothing in the program about going to the lamp.
+
+### The feast of Saint Monday
+
+![A stained glass window of an old man with a white beard, a gold halo and his eyes shut. He's in a chair with a mug in his hand and a black cat asleep on his lap, and his toes are coming out of his socks](pictures/saint-monday.png)
+
+For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Drawn in code, every bit of glass.
 
 ### The lorry waits
 
