@@ -1,6 +1,6 @@
 # Look at this frame
 
-Twelve things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody calls her Joo.
+Things by **Hyun-joo Lee**, who draws the sprites at Dalex Software. Everybody calls her Joo.
 
 **[See them hung properly](https://danielvaughan.com/joos-portfolio/)**, or open `index.html` in a browser. There's nothing to install.
 
@@ -65,6 +65,12 @@ You're in the sorting van, in the dark, and the train won't wait. Swing the bag 
 [Get the tape](tapes/the-night-mail.tap).
 
 ## Look
+
+### You can walk round it
+
+![A floor of flying squirrels seen from above, brown, blue-grey, ginger and cream, with nothing in between. They meet nose to nose in fours, all big black eyes, and their tails curl up together in fours like water going down a plughole](pictures/you-can-walk-round-it.png)
+
+A floor with no right way up, whichever door you come in by. They were going to be mice. Then somebody said "sugar glider", and the shape was right and I was wrong. One shape. Turn it a quarter round and not a dot of the outlines moves.
 
 ### The feast of Saint Monday
 
