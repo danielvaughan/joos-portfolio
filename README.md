@@ -86,6 +86,14 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 A floor with no right way up, whichever door you come in by. They were going to be mice. Then somebody said "sugar glider", and the shape was right and I was wrong. One shape. Turn it a quarter round and not a dot of the outlines moves.
 
+### Feet this way
+
+![A fish tank with twelve shrimps and a big red magnet held over the top. Most of them are swimming upside down with their feet up towards it, and one isn't](pictures/feet-this-way.png)
+
+A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
+
+[Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
+
 ### Which way's up?
 
 ![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)

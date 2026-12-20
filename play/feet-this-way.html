@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feet this way</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#12343b;color:#f3f7ee;font:17px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+canvas{display:block;width:100%;height:auto;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+#below{padding:12px 16px 16px;max-width:960px;margin:auto}
+#how{margin:0;font-weight:700}#say{min-height:1.4em;margin:0 0 10px}
+#row{display:flex;gap:12px;flex-wrap:wrap}
+button{font:inherit;min-height:44px;padding:0 16px;border:2px solid #f3f7ee;border-radius:6px;background:none;color:inherit;cursor:pointer}
+button:hover{background:#f3f7ee;color:#12343b}
+:focus-visible{outline:3px solid #ffd23c;outline-offset:2px}
+</style>
+<canvas id="c" width="1920" height="1200" tabindex="0" role="img" aria-label="A tank of twelve shrimps and a horseshoe magnet. Move the magnet with the arrow keys. The shrimps turn their feet towards it."></canvas>
+<div id="below">
+<p id="how">Drag the magnet about.</p><p id="say" aria-live="polite"></p>
+<div id="row"><button id="roof" type="button">Hold it over the top</button><button id="under" type="button">Hold it underneath</button><button id="off" type="button">Take it away</button></div>
+</div>
+<script>
+// A shrimp keeps some grains in a little bag in its head, and whichever way the grains fall, that's down.
+// These have had iron filings instead of sand, so a magnet pulls the grains as well, and the shrimp does what its head tells it.
+// What I made up: how strong the magnet is, how far it reaches, how fast they swim and how quickly they roll. One of them's still got its sand.
+const c=document.getElementById("c"),g=c.getContext("2d"),$=i=>document.getElementById(i),W=960,H=600;
+const T={x:70,y:88,w:820,h:430},still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let seed=5;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,R=(a,b)=>a+(b-a)*rnd();
+const M={x:150,y:560,on:1,tx:150,ty:560,mine:0};
+const S=[];for(let i=0;i<12;i++)S.push({x:T.x+110+(i%4)*205+R(-35,35),y:T.y+75+(i/4|0)*115+R(-22,22),a:0,w:0,d:rnd()<.5?-1:1,f:0,s:R(.72,1.06),v:R(20,34),p:R(0,9),sand:i===6,hue:R(0,1)});
+for(const s of S)s.f=s.d;S.sort((a,b)=>a.s-b.s);
+const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function step(dt,t){
+  if(!M.mine&&!still){const k=t*.00033-.6;M.tx=W/2+Math.cos(k+2.5)*390;M.ty=H/2-6+Math.sin(k+2.5)*262}
+  const q=1-Math.exp(-dt*9);M.x+=(M.tx-M.x)*q;M.y+=(M.ty-M.y)*q;
+  for(const s of S){
+    let vx=0,vy=1;
+    if(M.on&&!s.sand){const dx=M.x-s.x,dy=M.y-s.y,r=Math.hypot(dx,dy)||1,k=16/(1+(r/250)**3);vx+=dx/r*k;vy+=dy/r*k}
+    const want=Math.atan2(-vx,vy),e=wrap(want-s.a);
+    s.w+=(e*14-s.w*5.5)*dt;s.a=wrap(s.a+s.w*dt);
+    const ca=Math.cos(s.a),sa=Math.sin(s.a);let hx=ca*s.d,hy=sa*s.d,v=s.v*(1+.35*Math.sin(t*.0011+s.p));
+    const m=62*s.s;
+    if((s.x<T.x+m&&hx<-.2)||(s.x>T.x+T.w-m&&hx>.2)||(s.y<T.y+m*.8&&hy<-.2)||(s.y>T.y+T.h-m*.8-14&&hy>.2)){if(t>(s.no||0)){s.d*=-1;s.no=t+1400}}
+    s.f+=(s.d-s.f)*(1-Math.exp(-dt*5));
+    s.x+=hx*v*dt;s.y+=hy*v*dt;
+    for(const o of S)if(o!==s){const dx=s.x-o.x,dy=s.y-o.y,r=Math.hypot(dx,dy)||1;if(r<150){s.x+=dx/r*(150-r)*dt*.55;s.y+=dy/r*(150-r)*dt*.55}}
+    s.x=Math.max(T.x+m*.8,Math.min(T.x+T.w-m*.8,s.x));s.y=Math.max(T.y+m*.62,Math.min(T.y+T.h-m*.55-14,s.y));
+  }
+}
+function shrimp(s,t){
+  g.save();g.translate(s.x,s.y);g.rotate(s.a);g.scale(s.s*(Math.abs(s.f)<.12?.12*Math.sign(s.f||1):s.f),s.s);
+  const b=s.hue,body=`rgba(${232-b*26|0},${158+b*34|0},${118+b*30|0},.9)`,dark="#8f3d2e",pale="rgba(255,226,196,.75)",k=t*.012+s.p;g.lineCap="round";g.lineJoin="round";
+  // whiskers
+  g.strokeStyle="#d98a68";g.lineWidth=1.3;for(const[q,l]of[[-1,86],[.35,78]]){g.beginPath();g.moveTo(44,-9);g.bezierCurveTo(66,-26+q*6,50,-44+q*14+Math.sin(k*.3)*3,44-l,-34+q*9+Math.sin(k*.25)*4);g.stroke()}
+  // swimming legs, going like the clappers
+  g.strokeStyle="#c9745a";g.lineWidth=4;for(let i=0;i<5;i++){const x=-2-i*9,y=10+(i>2?(i-2)*2.4:0),w=Math.sin(k*(still?0:1)-i*.85)*7;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x-2,y+8,x-5+w,y+14);g.stroke()}
+  // walking legs, with stripy socks
+  for(let i=0;i<5;i++){const x=34-i*7.5,kx=x+7-i*1.4,fx=x+10-i*4.4+Math.sin(k*.22+i)*1.5;g.strokeStyle=dark;g.lineWidth=2.3;g.beginPath();g.moveTo(x,9);g.lineTo(kx,20);g.lineTo(fx,32);g.stroke();g.strokeStyle="#ffd23c";g.beginPath();g.moveTo(kx,20);g.lineTo(kx+(fx-kx)*.35,24.2);g.stroke()}
+  // tail fan
+  g.fillStyle=body;g.strokeStyle=dark;g.lineWidth=1.4;for(const r of[.95,.55,.18]){g.save();g.translate(-56,9);g.rotate(r);g.beginPath();g.ellipse(-13,0,14,5,0,0,7);g.fill();g.stroke();g.restore()}
+  // six bits of back end, each tucked under the one in front
+  for(let i=5;i>=0;i--){const x=-2-i*9.4,y=-1+i*i*.36,h=13-i*1.35;g.fillStyle=body;g.beginPath();g.ellipse(x,y,9.2,h,.1+i*.09,0,7);g.fill();g.strokeStyle=dark;g.lineWidth=1.5;g.beginPath();g.ellipse(x,y,9.2,h,.1+i*.09,1.9,4.5);g.stroke()}
+  // the front
+  g.fillStyle=body;g.beginPath();g.moveTo(0,12);g.bezierCurveTo(-5,-6,4,-15,22,-14);g.quadraticCurveTo(36,-13,60,-19);g.quadraticCurveTo(50,-8,46,-5);g.quadraticCurveTo(44,8,26,12);g.closePath();g.fill();g.strokeStyle=dark;g.lineWidth=1.6;g.stroke();
+  g.lineWidth=1.3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(7+i*8,-10);g.quadraticCurveTo(3+i*8,0,9+i*8,8);g.stroke()}
+  g.beginPath();for(let i=0;i<5;i++){g.moveTo(36+i*4.4,-14.6-i*.9);g.lineTo(38+i*4.4,-18-i*.9)}g.stroke();
+  g.strokeStyle=pale;g.lineWidth=2;g.beginPath();g.moveTo(6,-8);g.quadraticCurveTo(16,-12,28,-11);g.stroke();
+  // eye on a stalk
+  g.strokeStyle=dark;g.lineWidth=3;g.beginPath();g.moveTo(40,-7);g.lineTo(46,-10);g.stroke();g.fillStyle="#17130f";g.beginPath();g.arc(48,-10.5,4.8,0,7);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(49.4,-12.2,1.5,0,7);g.fill();
+  g.restore();
+}
+// gravel, the black bits are filings
+const G=[];for(let i=0;i<900;i++){const u=rnd();G.push([T.x+rnd()*T.w,T.y+T.h-u*u*18-1,R(1.2,3.1),rnd()<.12?"#c9b58a":["#22272b","#30363b","#171a1d","#3d444a"][rnd()*4|0]])}
+const B=[];for(let i=0;i<16;i++)B.push([R(0,1),R(0,1),R(1.6,4),R(16,34)]);
+function magnet(){if(!M.on)return;g.save();g.translate(M.x,M.y);g.rotate(Math.atan2(H/2-40-M.y,W/2-M.x)-Math.PI/2);
+  const u=(w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap="butt";g.beginPath();g.moveTo(-24,30);g.lineTo(-24,0);g.arc(0,0,24,Math.PI,0);g.lineTo(24,30);g.stroke()};
+  u(25,"#5d0f12");u(20,"#d8232a");g.strokeStyle="rgba(255,255,255,.4)";g.lineWidth=4;g.beginPath();g.arc(0,0,28,Math.PI*1.08,Math.PI*1.6);g.stroke();
+  for(const x of[-24,24]){g.fillStyle="#59636a";g.fillRect(x-12.5,18,25,17);g.fillStyle="#dfe6e8";g.fillRect(x-10,18,20,14.5)}g.restore()}
+function draw(t){
+  g.setTransform(2,0,0,2,0,0);g.fillStyle="#12343b";g.fillRect(0,0,W,H);
+  let l=g.createLinearGradient(0,T.y,0,T.y+T.h);l.addColorStop(0,"#8fd0cf");l.addColorStop(.5,"#4fa3a8");l.addColorStop(1,"#2b7480");g.fillStyle=l;g.fillRect(T.x,T.y,T.w,T.h);
+  g.save();g.beginPath();g.rect(T.x,T.y,T.w,T.h);g.clip();g.fillStyle="rgba(255,255,255,.07)";for(const x of[130,330,590]){g.beginPath();g.moveTo(x,T.y);g.lineTo(x+70,T.y);g.lineTo(x-30,T.y+T.h);g.lineTo(x-130,T.y+T.h);g.fill()}
+  // weed
+  for(let i=0;i<9;i++){const x=[110,126,143,470,486,806,824,842,858][i],h=[170,230,130,110,150,190,255,160,100][i];g.strokeStyle=["#2f7a4a","#3f9158","#28683f"][i%3];g.lineWidth=9;g.lineCap="round";g.beginPath();g.moveTo(x,T.y+T.h);g.bezierCurveTo(x-16,T.y+T.h-h*.4,x+20+Math.sin(t*.0007+i)*8,T.y+T.h-h*.6,x+Math.sin(t*.0008+i)*14,T.y+T.h-h);g.stroke()}
+  g.strokeStyle="rgba(255,255,255,.5)";g.lineWidth=1.2;for(const b of B){const y=T.y+T.h-((b[1]*T.h+(still?0:t*.001*b[3]))%T.h);g.beginPath();g.arc(T.x+b[0]*T.w+Math.sin(y*.05)*4,y,b[2],0,7);g.stroke()}
+  for(const s of S)shrimp(s,t);
+  g.fillStyle="#1c2023";g.fillRect(T.x,T.y+T.h-11,T.w,11);for(const p of G){g.fillStyle=p[3];g.beginPath();g.arc(p[0],p[1],p[2],0,7);g.fill()}
+  g.restore();
+  g.strokeStyle="rgba(255,255,255,.85)";g.lineWidth=2.5;g.beginPath();g.moveTo(T.x+2,T.y+3);g.lineTo(T.x+T.w-2,T.y+3);g.stroke();
+  g.strokeStyle="#cfe6e4";g.lineWidth=6;g.beginPath();g.moveTo(T.x-3,T.y-26);g.lineTo(T.x-3,T.y+T.h+3);g.lineTo(T.x+T.w+3,T.y+T.h+3);g.lineTo(T.x+T.w+3,T.y-26);g.stroke();
+  magnet();
+}
+const N=["Nobody","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","All twelve"];let said="",when=0;
+function tell(t){if(t<when)return;const up=S.filter(s=>Math.abs(s.a)>2).length,side=S.filter(s=>Math.abs(s.a)>.6).length-up,be=n=>`${N[n]} of them ${n===1?"is":"are"}`;
+  const w=up?`${be(up)} upside down, and ${up===1?"it feels":"they feel"} fine.`:side?`${N[side]} of them ${side===1?"thinks":"think"} down's over there.`:"They've all got their feet down.";if(w!==said){$("say").textContent=said=w;when=t+900}}
+let last=0,off=+(new URLSearchParams(location.search).get("at")||0);
+function frame(n){const t=n+off,dt=Math.min(.04,(n-last)/1000||0);last=n;step(dt,t);draw(t);tell(t);requestAnimationFrame(frame)}
+const to=(x,y)=>{M.mine=1;M.on=1;M.tx=Math.max(30,Math.min(W-30,x));M.ty=Math.max(34,Math.min(H-34,y))};
+const at=e=>{const r=c.getBoundingClientRect();to((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)};
+c.addEventListener("pointerdown",e=>{c.setPointerCapture(e.pointerId);at(e)});c.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)at(e)});
+c.addEventListener("keydown",e=>{const d={ArrowLeft:[-40,0],ArrowRight:[40,0],ArrowUp:[0,-40],ArrowDown:[0,40]}[e.key];if(d){e.preventDefault();to(M.tx+d[0],M.ty+d[1])}});
+$("roof").onclick=()=>to(W/2,46);$("under").onclick=()=>to(W/2,562);$("off").onclick=()=>{M.mine=1;M.on=0};
+if(still){M.x=M.tx=W/2;M.y=M.ty=46}
+requestAnimationFrame(frame);
+</script>
+</html>
