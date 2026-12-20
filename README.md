@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Nineteen, then look up
+
+![A fox sitting in the snow outside a window, and underneath it a lace pillow with the first few rows done. There are two ears in the lace](pictures/nineteen-pins.png)
+
+Children who made lace weren't allowed to look up until they'd put all their pins in. So you do nineteen, and you get one look out of the window. Tap for one, or hold it down. It's 494 pins and it plays a tune. If you looked up too soon, everybody sang at you.
+
+[Put a pin in](https://danielvaughan.com/joos-portfolio/play/nineteen-pins.html).
+
 ### Shall I eat it?
 
 ![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)

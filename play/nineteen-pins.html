@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nineteen, then look up</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16202f;color:#f6ecd6;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+#row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 16px 14px}#say{margin:0;flex:1 1 190px;min-height:2.7em;display:flex;align-items:center}
+button{font:inherit;font-weight:700;min-height:56px;min-width:150px;padding:0 18px;border:0;background:#f2c14e;color:#1d1817;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button:active{background:#ffdb83}button:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style></head><body>
+<canvas id="c" width="960" height="560" role="img" aria-label="A lace pillow with a piece of lace being made on it, and a window you only see when you look up"></canvas>
+<div id="row"><p id="say" aria-live="polite"></p><button id="b" type="button">Put a pin in</button></div>
+<script>
+// Nineteen pins with your head down, and then you can look up. 26 rows of 19.
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),N=19,R=26,ALL=N*R,DX=26,DY=13,X0=227,Y0=44,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const px=(r,k)=>X0+(k+(r%2)/2)*DX,py=r=>Y0+r*DY,rnd=(a,b)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s)},mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t)),rgb=a=>`rgb(${a})`;
+let n=0,up=0,want=0,look=0,held=false,next=0,ac,wob=[];
+// his head, about two across. The lace is made from the same one.
+function poly(q,p,x,y,s){q.beginPath();p.forEach(([a,b],i)=>q[i?'lineTo':'moveTo'](x+a*s,y+b*s));q.closePath();q.fill()}
+const both=f=>{f(1);f(-1)},F=p=>(s=>p.map(([a,b])=>[a*s,b]));
+function head(q,x,y,s,C){
+  q.fillStyle=C.fur;both(m=>poly(q,F([[.18,-.42],[.62,-.98],[.82,-.92],[.8,-.1]])(m),x,y,s));poly(q,[[-.8,-.28],[-.4,-.5],[.4,-.5],[.8,-.28],[.9,.12],[.34,.56],[.12,.92],[-.12,.92],[-.34,.56],[-.9,.12]],x,y,s);
+  q.fillStyle=C.ear;both(m=>poly(q,F([[.42,-.5],[.64,-.8],[.68,-.38]])(m),x,y,s));
+  q.fillStyle=C.pale;both(m=>poly(q,F([[.9,.12],[.46,.16],[.2,.42],[.12,.74],[.2,.8],[.34,.56]])(m),x,y,s));
+  q.fillStyle=C.eye;both(m=>{q.beginPath();q.ellipse(x+m*.38*s,y-.08*s,.13*s,.1*s,m*.35,0,7);q.fill()});
+  if(C.pup){q.fillStyle=C.pup;both(m=>{q.beginPath();q.ellipse(x+m*.37*s,y-.08*s,.045*s,.09*s,0,0,7);q.fill()})}
+  q.fillStyle=C.nose;q.beginPath();q.ellipse(x,y+.84*s,.14*s,.1*s,0,0,7);q.fill()}
+const REAL={fur:'#c9642c',ear:'#3a2420',pale:'#f4e7d2',eye:'#f0b93a',pup:'#1c1412',nose:'#1c1412'};
+const mk=document.createElement('canvas');mk.width=520;mk.height=380;{const q=mk.getContext('2d',{willReadFrequently:true});head(q,260,180,164,{fur:'#f00',ear:'#000',pale:'#000',eye:'#000',nose:'#f00'});var md=q.getImageData(0,0,520,380).data}
+const cloth=(x,y)=>{const a=Math.round(x-480+260),b=Math.round(y-Y0+10);return a>=0&&b>=0&&a<520&&b<380&&md[(b*520+a)*4]>120};
+// the lace: two threads twisted together along every side, and the cloth bits woven solid
+const lc=document.createElement('canvas');lc.width=1920;lc.height=1120;const L=lc.getContext('2d');L.scale(2,2);
+function twist(q,x1,y1,x2,y2){for(const s of[1,-1]){q.beginPath();for(let i=0;i<=8;i++){const t=i/8,w=Math.sin(t*Math.PI*2)*1.5*s,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy);q[i?'lineTo':'moveTo'](x1+dx*t-dy/l*w,y1+dy*t+dx/l*w)}q.stroke()}}
+function stitch(i){const r=i/N|0,k=i%N,x=px(r,k),y=py(r);L.strokeStyle='#f7efdc';L.lineWidth=.95;L.lineCap='round';
+  if(r){for(const m of[-1,1]){const a=x+m*DX/2;if(a>X0-1&&a<X0+(N-.4)*DX)twist(L,x,y,a,y-DY)}
+    const cy=y-DY;if(cloth(x,cy)){L.save();L.beginPath();L.moveTo(x,y);L.lineTo(x-DX/2,cy);L.lineTo(x,cy-DY);L.lineTo(x+DX/2,cy);L.closePath();L.fillStyle='rgba(247,239,220,.42)';L.fill();L.lineWidth=1.15;for(let j=1;j<6;j++){const t=j/6;L.beginPath();L.moveTo(x-DX/2*t,y-DY*t);L.lineTo(x+DX/2*(1-t),cy-DY*t);L.stroke();L.beginPath();L.moveTo(x+DX/2*t,y-DY*t);L.lineTo(x-DX/2*(1-t),cy-DY*t);L.stroke()}L.restore()}}
+  if(k===0||k===N-1){const m=k?1:-1;L.lineWidth=1.3;L.beginPath();L.arc(x+m*5,y,5,0,7);L.stroke()}}
+let drawn=0;function lace(){if(n<drawn){L.clearRect(0,0,960,560);drawn=0}while(drawn<n)stitch(drawn++)}
+// down here
+function pillow(){
+  const day=light();g.fillStyle=rgb(mix([24,32,50],[58,78,104],day));g.fillRect(0,0,960,560);g.fillStyle=rgb(mix([36,58,92],[52,88,132],day));g.beginPath();g.ellipse(480,262,440,330,0,0,7);g.fill();g.strokeStyle='rgba(255,255,255,.10)';g.lineWidth=3;g.beginPath();g.ellipse(480,262,424,314,0,0,7);g.stroke();
+  g.fillStyle=rgb(mix([24,40,66],[34,60,96],day));g.fillRect(X0-22,-10,N*DX+32,460);
+  g.fillStyle='rgba(255,255,255,.2)';for(let r=0;r<R;r++)for(let k=0;k<N;k++){g.beginPath();g.arc(px(r,k),py(r),1.1,0,7);g.fill()}
+  const r=Math.min(R-1,n/N|0),k=n<ALL?n%N:N;
+  g.lineWidth=.9;g.strokeStyle='rgba(247,239,220,.8)';                                            // threads, down to the bobbins
+  for(let i=0;i<=N;i++){const row=i<k||n>=ALL?r:r-1,x=row<0?px(0,Math.min(i,N-1)):px(row,Math.min(i,N-1)),y=row<0?py(0):py(row),b=bob(i);for(const s of[-1,1]){g.beginPath();g.moveTo(x,y);g.lineTo(b.x+s*5,b.y);g.stroke()}}
+  g.drawImage(lc,0,0,960,560);
+  for(let i=Math.max(0,n-N*3);i<n;i++){const x=px(i/N|0,i%N),y=py(i/N|0);g.fillStyle='rgba(8,14,26,.35)';g.beginPath();g.arc(x+2,y+2.4,3.6,0,7);g.fill();g.fillStyle='#e9b43a';g.beginPath();g.arc(x,y,3.6,0,7);g.fill();g.fillStyle='#fff3c4';g.beginPath();g.arc(x-1.1,y-1.2,1.2,0,7);g.fill()}
+  for(let i=0;i<=N;i++)for(const s of[-1,1]){const b=bob(i),a=b.x+s*5,w=['#b98552','#8f5d35','#d9b98a','#ece0c6'][(i*2+(s>0))%4];g.fillStyle=w;g.beginPath();g.roundRect(a-3.2,b.y,6.4,17,3);g.fill();g.beginPath();g.roundRect(a-2.2,b.y+15,4.4,46,2);g.fill();g.fillStyle='rgba(60,30,10,.4)';for(let j=0;j<3;j++)g.fillRect(a-2.2,b.y+26+j*9+(i%3)*2,4.4,1.6);g.fillStyle=['#0fa0b8','#c8413b','#e9b43a','#fff','#3f7d4c'][(i+(s>0)*2)%5];g.beginPath();g.arc(a,b.y+65,4.2,0,7);g.fill()}
+}
+const bob=i=>{const j=wob[i]||0;return{x:100+i*40+Math.sin(j*9)*j*7,y:462+Math.abs(i-9.5)*-2.2-j*12}};
+// up there. Dark, then light, then dark again, because it's a long day.
+const rows=()=>n/N|0,light=()=>Math.max(0,Math.sin(Math.min(1,n/ALL)*Math.PI))**.6;
+function win(){
+  const t=light(),q=rows(),night=1-t;const s=g.createLinearGradient(0,40,0,330);s.addColorStop(0,rgb(mix([16,24,52],[138,184,214],t)));s.addColorStop(1,rgb(mix([58,62,104],[246,224,196],t)));g.fillStyle=s;g.fillRect(0,0,960,560);
+  g.fillStyle=`rgba(255,255,255,${night})`;for(let i=0;i<46;i++){g.beginPath();g.arc(rnd(i,1)*960,rnd(i,2)*230,1+rnd(i,3)*1.3,0,7);g.fill()}
+  const a=n/ALL*Math.PI;g.fillStyle=t>.35?'#fff6da':'#f4ecd2';g.beginPath();g.arc(820-680*(n/ALL),250-Math.sin(a)*160,t>.35?26:20,0,7);g.fill();
+  const hill=(y,h,k,w)=>{g.fillStyle=rgb(mix(k,w,t));g.beginPath();g.moveTo(0,560);for(let x=0;x<=960;x+=16)g.lineTo(x,y+Math.sin(x/150+y)*h+Math.sin(x/67)*h*.3);g.lineTo(960,560);g.fill()};
+  hill(270,14,[52,58,96],[206,220,232]);g.strokeStyle=rgb(mix([24,26,50],[92,84,92],t));for(let i=0;i<9;i++){const x=70+i*108+rnd(i,7)*40,y=290;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-38);g.stroke();g.lineWidth=1.8;for(let j=0;j<7;j++){const b=-Math.PI/2+(j-3)*.33;g.beginPath();g.moveTo(x,y-26);g.lineTo(x+Math.cos(b)*30,y-26+Math.sin(b)*32);g.stroke()}}
+  hill(330,10,[70,78,118],[230,238,244]);hill(400,8,[92,100,142],[248,250,252]);
+  if(q>0)fox(q,t);
+  // the window, and a candle when it's dark
+  g.fillStyle=rgb(mix([44,34,40],[196,172,140],t));const B=(x,y,w,h)=>g.fillRect(x,y,w,h);B(0,0,960,26);B(0,0,60,560);B(900,0,60,560);B(0,506,960,54);B(474,0,12,506);B(0,236,960,10);g.fillStyle=rgb(mix([62,48,52],[222,202,172],t));B(40,500,880,12);
+  const k=Math.max(0,1-t*2.2);if(k){const f=1+(still?0:Math.sin(performance.now()/130)*.05),o=g.createRadialGradient(120,440,4,120,440,210*f);o.addColorStop(0,`rgba(255,206,110,${.65*k})`);o.addColorStop(1,'rgba(255,190,90,0)');g.fillStyle=o;g.fillRect(0,200,400,360)}
+  g.fillStyle='#efe6d2';g.fillRect(111,456,18,46);g.fillStyle='#8a6a3a';g.fillRect(98,500,44,8);if(k){g.fillStyle='#ffd873';g.beginPath();g.ellipse(120,443,5,12,0,0,7);g.fill()}
+}
+function fox(q,t){const u=Math.min(1,(q-1)/(R-1)),e=u*u,s=7+e*135,x=690+Math.sin(q*2.1)*110*(1-u)*(1-u*.4),y=300+e*62,dim=k=>rgb(mix(k,[40,46,92],.34*Math.max(0,1-t*2)*(1-e*.75))),H=Object.fromEntries(Object.entries(REAL).map(([k,v])=>[k,dim([1,3,5].map(i=>parseInt(v.slice(i,i+2),16)))]));                     // he's nearer every time, and he's never moving
+  for(let i=1;i<q;i++){const v=(i-1)/(R-1),w=v*v;g.fillStyle='rgba(70,90,130,.35)';const fx=690+Math.sin(i*2.1)*110*(1-v)*(1-v*.4),fy=300+w*62+(7+w*135)*2.1;if(fy<500)for(const m of[-1,1]){g.beginPath();g.ellipse(fx+m*(2+w*18),fy,1.6+w*12,1+w*6,0,0,7);g.fill()}}
+  g.fillStyle='rgba(50,70,110,.3)';g.beginPath();g.ellipse(x+s*.2,y+s*2.1,s*1.3,s*.22,0,0,7);g.fill();
+  g.fillStyle=H.fur;g.beginPath();g.ellipse(x+s*1.05,y+s*1.75,s*.95,s*.3,-.25,0,7);g.fill();g.fillStyle=H.pale;g.beginPath();g.ellipse(x+s*1.82,y+s*1.53,s*.26,s*.18,-.25,0,7);g.fill();
+  g.fillStyle=H.fur;poly(g,[[-.4,.4],[.4,.4],[.72,1.6],[.66,2.1],[-.66,2.1],[-.72,1.6]],x,y,s);g.fillStyle=H.pale;poly(g,[[-.28,.5],[.28,.5],[.2,1.5],[0,1.75],[-.2,1.5]],x,y,s);g.fillStyle=H.ear;both(m=>poly(g,F([[.12,1.7],[.42,1.6],[.44,2.12],[.1,2.12]])(m),x,y,s));head(g,x,y,s,H)}
+let text='';function say(t){if(t!==text)$('say').textContent=text=t}
+function words(){const q=rows(),l=N-n%N;if(want)return q>=R?'Oh! It was you.':q===1?'Snow. And something, a long way off.':q===2?'Was that there before?':q<7?'He isn\'t moving.':q<13?'He\'s a fox. He isn\'t moving.':q<19?'He\'s nearer. You never see him do it.':q<24?'He\'s in the garden.':'He\'s at the window.';
+  if(n>=ALL)return 'It was him all along.';return n===0?'Nineteen pins, and then you can look up. Tap, or hold it down.':l===1?'One more.':l===N?'Head down. Nineteen.':l+' to go.'}
+const TUNE=[62,65,69,67,65,64,62,60,62,65,67,69,72,69,67,65,64,60,62];
+function pluck(m,v=.13){if(!ac)return;const t=ac.currentTime,o=ac.createOscillator(),p=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.value=p.frequency.value=440*2**((m-69)/12);p.frequency.value*=2;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.006);a.gain.exponentialRampToValueAtTime(.0005,t+.55);const h=ac.createGain();h.gain.value=.25;o.connect(a);p.connect(h).connect(a);a.connect(ac.destination);o.start(t);p.start(t);o.stop(t+.6);p.stop(t+.6)}
+function pin(now){if(want||up>.02)return;if(n>=ALL)return;const i=n%N;n++;wob[i]=1;wob[i+1]=.7;pluck(TUNE[i]);if(n%N===0){want=1;look=now+(n>=ALL?5200:1700);if(n>=ALL)held=false}}
+function press(){if(!ac)try{ac=new(window.AudioContext||webkitAudioContext)()}catch(e){}if(n>=ALL&&!want&&up<.02){n=0;wob=[];return}held=true;next=performance.now()+330;pin(performance.now())}
+const b=$('b');b.onpointerdown=e=>{e.preventDefault();b.focus({preventScroll:true});try{b.setPointerCapture(e.pointerId)}catch(_){}press()};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>held=false;b.oncontextmenu=e=>e.preventDefault();
+b.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat)press()}};b.onkeyup=()=>held=false;b.onblur=()=>held=false;b.onclick=e=>{if(e.detail===0&&!held){press();held=false}};
+let frozen=false,last=0;function paint(){lace();const u=up*up*(3-2*up);g.save();g.translate(0,Math.round(u*560));if(u<1)pillow();g.translate(0,-560);if(u>0)win();g.restore();say(words());const w=n>=ALL&&!want?'Make another':'Put a pin in';if(b.textContent!==w)b.textContent=w}
+function tick(now){const d=Math.min(.05,(now-last)/1000||0);last=now;if(!frozen){if(held&&now>next&&!want&&up<.02){pin(now);next=now+105}if(want&&now>look)want=0;up=still?want:Math.max(0,Math.min(1,up+(want?d:-d)/.34));wob=wob.map(v=>Math.max(0,v-d*3.4));paint()}requestAnimationFrame(tick)}
+window.show=(k,u)=>{frozen=true;n=k;up=want=u;wob=[];text='';paint()};requestAnimationFrame(tick);
+</script></body></html>
