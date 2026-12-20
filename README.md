@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### It doesn't stop
+
+![A ring of cream paper with a dark red pattern going round it. Bells are turning into Christmas trees, and there are little white birds in the gaps between the trees](pictures/paper-chain.png)
+
+It's a paper chain. Everything on it turns into the next thing, and it ends up where it started. Give it a push. Hearts, bells, trees, birds, stars, snowballs. The idea's M. C. Escher's, he did one nearly seven metres long.
+
+[See it go round](https://danielvaughan.com/joos-portfolio/play/paper-chain.html).
+
 ### The snow was birds
 
 ![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
