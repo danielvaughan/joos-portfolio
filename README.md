@@ -138,6 +138,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### There's no cat
+
+![Wallpaper with rows of mice and flowers on a pale yellow ground](pictures/theres-no-cat.png)
+
+It's only mouse wallpaper. Look straight through it, at something a long way behind, and wait. Not everybody's eyes can do it, so there's a slider as well. It lays the wallpaper on top of itself, and whatever matches goes black.
+
+[Look through it](https://danielvaughan.com/joos-portfolio/play/theres-no-cat.html).
+
 ### Nineteen, then look up
 
 ![A fox sitting in the snow outside a window, and underneath it a lace pillow with the first few rows done. There are two ears in the lace](pictures/nineteen-pins.png)
