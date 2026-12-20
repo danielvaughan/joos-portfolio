@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### He's in the wool
+
+![On the left, one long thread laid out in lines, with bits of brown, yellow, blue and cream on it. On the right, the same thread knitted up, and it's a brown cat with yellow eyes and a blue collar](pictures/in-the-wool.png)
+
+It's one long thread with bits of colour on. Change how many stitches you knit in a row. There's a cat in there, if you get the number right. 1,840 stitches, and it's the same wool every time. I used to do jumper patterns for a living and I never thought of it.
+
+[Find the cat](https://danielvaughan.com/joos-portfolio/play/in-the-wool.html).
+
 ### One candle
 
 ![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
