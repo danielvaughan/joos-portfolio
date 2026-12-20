@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>They don't go up trees</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#16324a;color:#fff6e2;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto}#row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:12px 16px 14px}#say{margin:0;flex:1 1 190px;min-height:4.1em;display:flex;align-items:center}button{font:inherit;font-weight:700;min-height:56px;min-width:150px;padding:0 18px;border:0;background:#f2c14e;color:#1d1817;cursor:pointer}button:focus-visible{outline:4px solid #fff;outline-offset:3px}</style></head><body>
+<canvas id="c" width="1440" height="960" role="img" aria-label="A snowy hill with a partridge up a pear tree. He's holding on"></canvas><div id="row"><p id="say" aria-live="polite"></p><button id="b" type="button"></button></div>
+<script>
+// In the song you get a partridge every single day. That's twelve of them, and none of them want to be up there.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;g.scale(2,2);
+const AT=[[360,456,1.34],[640,396,.92],[82,392,.92],[520,404,.92],[200,402,.92],[592,300,.64],[132,298,.64],[468,296,.6],[252,296,.6],[668,232,.46],[52,230,.46],[305,226,.42]],H=96,CUT=24;
+const DAY=['On the first day of Christmas, somebody sent a partridge. In a tree.','And another one. (And two doves. The doves are fine.)','You get one every day. That\'s how the song goes.','Four. Nobody\'s asked them.','Five gold rings, and nobody\'s looked at them.','Six geese, on the floor, very happy.','Seven swans. Also not up a tree.','Eight. It\'s getting full.','Nine ladies dancing. You can feel it all the way up.','Ten lords a-LEAPING.','Eleven pipers. He\'s shut his eyes.','Twelve drummers drumming. Twelve partridges holding on.'];
+let d,saw,k,cut,busy,T,now=0,last=0,frozen=false;
+function start(){T=AT.map((a,i)=>({i,x:a[0],y:a[1],s:a[2],h:H,drop:0,vis:0,down:0,cuts:0,go:-1}));d=1;saw=0;k=0;busy=0;T[0].vis=1;words()}
+const E=(x,y,a,b,c,r=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,r,0,7);g.fill()},P=(c,...q)=>{g.fillStyle=c;g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.fill()},Lw=(c,w,...q)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap=g.lineJoin='round';g.beginPath();q.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()};
+function pear(x,y,r=0){g.save();g.translate(x,y);g.rotate(r);E(0,3,6.4,7,'#d8c23a');E(0,-4,3.7,5.5,'#d8c23a');E(-2,2,1.8,3,'#f0e27c');Lw('#5b3a22',1.6,[0,-9],[1.5,-13]);g.restore()}
+function bird(o){const{fear,look,lx=0,ly=0,hold,shut,happy,saw:sw}=o;
+  P('#7a4a2c',[14,10],[38,20],[34,28],[10,24]);E(0,6,25,24,'#9a9a94');                                        // tail, and a good round grey one
+  for(const m of[-1,1]){E(m*20,8,9,16,'#8a6a4a',m*.15);for(let j=0;j<4;j++)Lw('#b5522c',2.4,[m*13.5,0+j*6],[m*25,-1+j*6])}
+  g.fillStyle='#8c3f22';g.beginPath();g.moveTo(-12,25);g.quadraticCurveTo(-13,9,0,9);g.quadraticCurveTo(13,9,12,25);g.quadraticCurveTo(6,18,0,18);g.quadraticCurveTo(-6,18,-12,25);g.fill();   // they've really got a horseshoe on
+  E(0,-18,16.5,15.5,'#7d7468');E(0,-13.5,13.5,12,'#d9803a');E(0,-29,9,4.5,'#5d4a3a');
+  for(const m of[-1,1]){if(shut)Lw('#241a18',2.2,[m*7-4,-18],[m*7,-15.5],[m*7+4,-18]);else{const r=happy?4.6:4.6+fear*1.8;E(m*7,-18,r,r+.4,'#fffaf0');E(m*7+lx*2.2,-18+ly*2.2,happy?2.6:2.1,happy?2.8:2.2,'#17100f')}if(!happy)Lw('#4a372c',2,[m*3.5,-25-fear*2],[m*11,-22.5-fear])}
+  P('#8f9a8c',[-4,-12],[4,-12],[0,-5]);if(!happy&&fear>.5&&!shut)Lw('#17100f',1.2,[-3,-9.4],[3,-9.4]);
+  if(hold)for(const m of[-1,1]){E(m*24,12,7,13,'#6e4a30',m*-.5);for(let j=-1;j<2;j++)Lw('#6e4a30',4,[m*24+j*4,20],[m*24+j*5,28])}
+  if(happy)for(const m of[-1,1])Lw('#c9793a',3,[m*7,28],[m*7,36],[m*7+m*5,37])}
+function tree(t){const s=t.s;if(t.vis<=0)return;const v=still?1:1-Math.pow(1-Math.min(1,t.vis),3),up=(1-v)*-520;g.save();g.translate(t.x,t.y+up);g.scale(s,s);
+  E(0,2,62,9,'rgba(40,74,110,.28)');const h=t.h-t.drop,shake=still?0:Math.sin(now*34+t.i)*(d>8&&!t.down?.9:.35);
+  P('#6f4a2e',[-12,2],[-9,-h-16],[9,-h-16],[12,2]);Lw('#543420',2,[-3,-4],[-2,-h]);for(let i=0;i<t.cuts;i++){const a=70+i*25+(i%2)*4;if(t.i===0||1){E(a,-6,12,9,'#6f4a2e');E(a,-6,9.5,9,'#dfb98a');E(a,-6,5.5,5.2,'#c99a68');E(a,-6,2,2,'#a87848')}}
+  g.translate(0,-h);for(const[x,y,r]of[[-38,-34,30],[38,-34,30],[-24,-70,30],[24,-70,30],[0,-92,26],[0,-46,40]])E(x,y+3,r,r*.92,'#1d4b35');for(const[x,y,r]of[[-38,-38,27],[38,-38,27],[-24,-73,27],[24,-73,27],[0,-95,23],[0,-50,38]])E(x,y,r,r*.9,'#34754c');for(const[x,y,r]of[[-44,-48,11],[26,-86,10],[-18,-92,9],[46,-50,8]])E(x,y,r,r*.6,'#4f9663');E(0,-115,17,5,'#f4f9ff');E(-40,-64,14,4.5,'#f4f9ff');E(41,-63,14,4.5,'#f4f9ff');
+  pear(-46,-26,.1);pear(47,-24,-.1);pear(-30,-80,.12);pear(31,-78,-.1);pear(0,-97);
+  Lw('#543420',8,[-52,-9],[0,-5],[52,-10]);
+  if(t.down<1){const lookT=T[d-1],nw=lookT&&lookT!==t&&lookT.vis<1.6&&!saw;let lx=0,ly=1;if(nw){lx=Math.sign(lookT.x-t.x);ly=-.2}const own=t.i===0&&saw;g.save();g.translate(shake*(own?.2:1),-36);bird({fear:own?.2:1,lx:own?0:lx,ly:own?.8:ly,hold:!own,shut:!saw&&d===11&&!nw});
+    if((t.i===0&&saw)||t.go>=0){const q=t.cutting?Math.sin(now*22)*11:0;Lw('#6e4a30',12,[22,12],[33,26],[q+28,44]);g.translate(q+4,46);P('#b5382c',[14,-9],[30,-11],[32,3],[18,4]);E(24,-3,4,3.4,'#6e4a30');P('#8fa3b0',[15,-7],[-34,-3],[-34,2],[15,4]);for(let j=0;j<9;j++)P('#8fa3b0',[-33+j*5.2,2],[-28+j*5.2,2.6],[-30.4+j*5.2,7])}g.restore()}
+  g.restore();
+}
+const ROW=[6,7,4,8,3,9,2,10,1,11,0,5];                                                                      // who stands where, so nobody has to go far
+function stood(t){const n=t.down-1,all=T.every(q=>q.down>=1),s0=t.s,w=Math.min(1,n/.5);if(all&&n>.5)t.walk=Math.min(1,(t.walk||0)+t.dt*.55);const u=t.walk||0,e=u*u*(3-2*u),x0=t.x-72*s0*w*(t.x<100?-1:1),y0=t.y-34*s0,s1=.82,x=x0+(44+ROW[t.i]*57.5-x0)*e,s=s0+(s1-s0)*e,y=y0+(436-y0)*e-(still?0:Math.abs(Math.sin(u>0?u*16:Math.min(n,1.5)*7))*9*s*(u>0?(u<1?1:0):n<1.5?1:0));
+  E(x,y0+(436-y0)*e+38*s,22*s,5*s,'rgba(40,74,110,.3)');g.save();g.translate(x,y);g.scale(s,s);bird({happy:1,fear:0,lx:u>=1?0:Math.sign(360-x),ly:.1});g.restore()}
+function paint(){const G=g.createLinearGradient(0,0,0,300);G.addColorStop(0,'#1d4666');G.addColorStop(1,'#e8a988');g.fillStyle=G;g.fillRect(0,0,720,480);E(606,66,26,26,'#fff1cf');E(120,330,420,150,'#c8dcec');E(600,340,420,155,'#d8e7f3');E(360,520,640,190,'#eef6fc');g.fillStyle='#eef6fc';g.fillRect(0,420,720,60);
+  if(!still)for(let i=0;i<40;i++)E((i*97.3+Math.sin(now*.6+i)*14+720)%720,(i*53.7+now*(14+i%5*4))%480,1.5+i%3*.5,1.5+i%3*.5,'rgba(255,255,255,.8)');for(const t of[...T].sort((a,b)=>a.y-b.y))tree(t);for(const t of[...T].sort((a,b)=>a.y-b.y))if(t.down>=1)stood(t)}
+let txt='';function words(){let s,b;const allDown=T.every(t=>t.walk>=1);if(d<12){s=DAY[d-1];b='Next day'}else if(!saw){s=DAY[11];b='Hang on'}else if(T[0].cuts<3){s=['Hang on. He used to be a boy, and he invented something. He invented the SAW.','It\'s working. Carry on.','Nearly. Don\'t look down. Oh, you can now.'][T[0].cuts];b='Saw a bit off'}else if(T[1].go<0){s='He\'s down! And now they all want a go.';b='Pass it on'}else{s=allDown?'Twelve partridges. None of them up a tree.':'Mind your heads!';b='From the top'}if(s!==txt){$('say').textContent=txt=s}if($('b').textContent!==b)$('b').textContent=b}
+$('b').onclick=()=>{if(busy>0)return;if(d<12){d++;T[d-1].vis=.01}else if(!saw)saw=1;else if(T[0].cuts<3&&!T[0].cutting){T[0].cutting=.001;busy=1}else if(T[1].go<0)T.forEach((t,i)=>{if(i)t.go=.01+(i-1)*.28});else if(T[1].go>=0)start();words()};
+function step(dt){now+=dt;busy=Math.max(0,busy-dt);for(const t of T){t.dt=dt;if(t.vis>0)t.vis+=dt*1.5;if(t.go>0)t.go=Math.max(1e-6,t.go-dt);if(t.go>0&&t.go<1e-5&&t.cuts<3&&!t.cutting)t.cutting=.001;if(t.cutting){t.cutting+=dt;if(t.cutting>(t.i?.4:.75)){t.cutting=0;t.cuts++}}const want=t.cuts*CUT+(t.cuts===3?16:0);t.drop+=(want-t.drop)*(1-Math.exp(-dt*16));if(t.cuts===3)t.down=Math.min(9,t.down+dt*2)}words();paint()}
+function tick(m){const dt=Math.min(.05,(m-last)/1000||0);last=m;if(!frozen)step(dt);requestAnimationFrame(tick)}
+window.run=s=>{frozen=true;for(let i=0;i<s*30;i++)step(1/30)};start();requestAnimationFrame(tick);
+</script></body></html>

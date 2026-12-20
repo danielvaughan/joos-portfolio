@@ -48,6 +48,14 @@ Eighteen people at the cinema, and you're the screen. You can't see the film. Yo
 
 [Start the film](https://danielvaughan.com/joos-portfolio/play/whats-on.html).
 
+### They don't go up trees
+
+![A snowy hill with twelve pear trees. There's a worried partridge up every one, and the one at the front's reached down and is sawing through his own trunk](pictures/partridge.png)
+
+You get a partridge every day, in the song. That's twelve. And they don't like heights. Perdix invented the saw, and then he got turned into a partridge. It's in Ovid. The rest of it's me.
+
+[Start at the first day](https://danielvaughan.com/joos-portfolio/play/partridge.html).
+
 ## Play
 
 ### Yellow and Cyan
