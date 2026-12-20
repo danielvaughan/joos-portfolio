@@ -162,6 +162,12 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Eight perfect shuffles
+
+![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again](pictures/eight-shuffles.png)
+
+Fifty-two threads, and each one's a card. If you shuffle a pack perfectly, eight times, this is where they all go. I didn't put the colours back at the bottom. They did. The first card and the last one never move at all.
+
 ### Stir the cat
 
 ![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
