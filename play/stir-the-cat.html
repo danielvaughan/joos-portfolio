@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stir the cat</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#20344f;color:#fff;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:540px;margin:auto}canvas{display:block;width:100%;height:auto;image-rendering:pixelated}#say{min-height:68px;padding:10px 14px 4px;margin:0}#b{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:4px 12px 12px}#b>.two{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-height:50px;min-width:0;border:0;padding:4px 2px;background:#fff;color:#20344f;cursor:pointer}#go,#on{background:#ffd35c}.s[aria-pressed=true]{background:#0FA0B8;color:#fff;outline:3px solid #fff;outline-offset:-6px}button:focus-visible{outline:4px solid #ff8ad0;outline-offset:2px}@media(max-width:330px){#b{gap:5px;padding:8px}button,#say{font-size:15px}}</style></head><body><div id="w">
+<canvas id="c" width="576" height="576" role="img"></canvas><p id="say" aria-live="polite"></p>
+<div id="b"><div class="two"><button id="go" type="button">Stir it once</button><button id="on" type="button">Keep stirring</button></div></div></div>
+<script>
+// Slide every column up by how far along it is. Then slide every row along by how far up it is. Whatever falls off comes back on the other side. Nothing's ever lost, it's only moved.
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),SIZES=[144,145,149],P=document.createElement('canvas'),p=P.getContext('2d'),Q=document.createElement('canvas'),q=Q.getContext('2d');
+let N,home,now,n=0,busy=false,on=false,seen=true,raf=0,t0=0;
+function cat(N){const o=document.createElement('canvas');o.width=o.height=576;const x=o.getContext('2d'),f=(s,...a)=>{x.fillStyle=s;x.beginPath();a[0](x);x.fill()},E=(s,X,Y,w,h,r=0)=>f(s,k=>k.ellipse(X,Y,w,h,r,0,7)),poly=(s,...v)=>f(s,k=>{v.forEach(([a,b],i)=>i?k.lineTo(a,b):k.moveTo(a,b))});
+x.fillStyle='#0FA0B8';x.fillRect(0,0,576,576);E('#f4f8fa',288,600,420,110);
+f('#e0862f',k=>{k.moveTo(150,576);k.bezierCurveTo(140,430,200,380,288,380);k.bezierCurveTo(376,380,436,430,426,576)});f('#f6d6a4',k=>{k.moveTo(225,576);k.bezierCurveTo(225,470,250,440,288,440);k.bezierCurveTo(326,440,351,470,351,576)});
+poly('#e0862f',[120,250],[112,92],[250,170]);poly('#e0862f',[456,250],[464,92],[326,170]);poly('#f3aaa0',[142,214],[138,130],[214,172]);poly('#f3aaa0',[434,214],[438,130],[362,172]);
+E('#e0862f',288,270,178,142);E('#f6d6a4',288,330,92,68);for(const s of[-1,1]){E('#fff',288+s*78,262,38,42);E('#7fbf5a',288+s*78,264,32,37);E('#15131a',288+s*78,268,15,30);E('#fff',288+s*78-8,250,8,8);poly('#b9601b',[288+s*178,290],[288+s*128,300],[288+s*174,312]);poly('#b9601b',[288+s*170,326],[288+s*122,330],[288+s*160,346]);}
+poly('#b9601b',[288,232],[272,190],[304,190]);poly('#e2707a',[270,306],[306,306],[288,326]);x.strokeStyle='#5a2c12';x.lineWidth=7;x.lineCap='round';x.beginPath();x.moveTo(288,326);x.lineTo(288,340);x.arc(268,340,20,0,Math.PI*.9);x.moveTo(328,340);x.arc(308,340,20,0,Math.PI);x.stroke();
+f('#d22f3a',k=>{k.moveTo(162,176);k.bezierCurveTo(176,60,250,28,330,40);k.bezierCurveTo(390,50,410,120,414,176)});x.fillStyle='#fff';x.beginPath();x.roundRect(146,150,284,46,23);x.fill();E('#fff',330,34,32,32);
+f('#d22f3a',k=>{k.roundRect(176,386,224,44,22)});f('#d22f3a',k=>{k.roundRect(330,400,46,118,10)});x.fillStyle='#fff';x.fillRect(330,474,46,16);
+const z=document.createElement('canvas');z.width=z.height=N;const y=z.getContext('2d');y.imageSmoothingQuality='high';y.drawImage(o,0,0,N,N);return new Uint32Array(y.getImageData(0,0,N,N).data.buffer)}
+const m=a=>((a%N)+N)%N;                                             // y counts up from the bottom, the way Arnold had it
+function stir(a){const b=new Uint32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const Y=(x+y)%N,X=(x+Y)%N;b[(N-1-Y)*N+X]=a[(N-1-y)*N+x]}return b}
+function lean(a){const b=new Uint32Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)b[(N-1-(x+y)%N)*N+x]=a[(N-1-y)*N+x];return b}
+const put=(a,k)=>k.putImageData(new ImageData(new Uint8ClampedArray(a.buffer.slice(0)),N,N),0,0);
+function show(){put(now,p);g.imageSmoothingEnabled=false;g.drawImage(P,0,0,576,576)}
+const same=(a,b)=>a.every((v,i)=>v===b[i]),ease=k=>k*k*(3-2*k);
+function frame(t){raf=0;if(!t0)t0=t;const T=on?760:1500,k=Math.min(1,(t-t0)/T),s=576/N;g.imageSmoothingEnabled=false;
+ if(k<.5){const d=Math.round(ease(k*2)*N*8)/(N*8);for(let x=0;x<N;x++){const up=x*d*s;for(const o of[0,576])g.drawImage(P,x,0,1,N,x*s,o-up,s+.5,576)}}
+ else{const d=ease(k*2-1);for(let y=0;y<N;y++){const a=y*d*s,Y=N-1-y;for(const o of[0,576])g.drawImage(Q,0,Y,N,1,a-o,Y*s,576,s+.5)}}
+ if(k>=1){now=stir(now);n++;busy=false;show();tell();if(on)begin()}else if(seen&&!document.hidden)raf=requestAnimationFrame(frame);else{t0-=0}}
+function begin(){if(busy)return;busy=true;put(now,p);put(lean(now),q);t0=0;if(!raf)raf=requestAnimationFrame(frame)}
+const goes=k=>k===1?'One stir.':k+' stirs.';
+function tell(){if(same(now,home)){if(n){on=false;$('say').textContent=`There he is! All of him. It took ${n}.`}else $('say').textContent=`He's ${N} dots wide and ${N} dots high. Where do they all go?`}else if(upside()){on=false;$('say').textContent=goes(n)+' Oh! He\'s upside down.'}else $('say').textContent=goes(n)+(n===1?' Sorry, cat.':n===5?' You can\'t hurt him.':n>40&&N>144?' He\'s in there somewhere.':'');c.setAttribute('aria-label',same(now,home)?'A ginger cat in a red bobble hat':'The cat, all stirred up');$('on').textContent=on?'Stop':'Keep stirring'}
+function upside(){for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(now[(N-1-m(-y))*N+m(-x)]!==home[(N-1-y)*N+x])return false;return true}
+function size(k){N=k;P.width=P.height=Q.width=Q.height=N;home=cat(N);now=home.slice();n=0;on=busy=false;if(raf)cancelAnimationFrame(raf);raf=0;document.querySelectorAll('.s').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===N));show();tell()}
+SIZES.forEach(k=>{const b=document.createElement('button');b.type='button';b.className='s';b.dataset.n=k;b.textContent=k+' wide';b.onclick=()=>size(k);$('b').append(b)});
+$('go').onclick=()=>{on=false;$('on').textContent='Keep stirring';begin()};$('on').onclick=()=>{on=!on;$('on').textContent=on?'Stop':'Keep stirring';if(on)begin()};
+const wake=()=>{if(busy&&!raf){t0=0;raf=requestAnimationFrame(frame)}};new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen)wake()}).observe(c);document.addEventListener('visibilitychange',()=>{if(!document.hidden)wake()});size(144);
+</script></body></html>

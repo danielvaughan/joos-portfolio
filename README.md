@@ -162,6 +162,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Stir the cat
+
+![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
+
+Stir him till you can't see him. Then don't stop. And then try it with the cat one dot wider. Nothing's thrown away. Every dot of him is always in there, it's only been moved. 149's worth waiting for.
+
+[Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
+
 ### Come back
 
 ![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
