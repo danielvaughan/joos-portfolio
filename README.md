@@ -74,6 +74,14 @@ You're in the sorting van, in the dark, and the train won't wait. Swing the bag 
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Never sneeze
+
+![A marsh at sunrise. Somebody in a white sheet with a net over their face is kneeling, with wide eyes. The crane puppet on their own arm has turned round and is glaring at them. A fluffy ginger chick is wide awake](pictures/never-sneeze.png)
+
+It thinks that's its mum. So you can't ever talk, and you can't ever sneeze. You've got a feather. People who bring up whooping cranes really do dress like this, more or less. I made up the wellies.
+
+[Tickle them](https://danielvaughan.com/joos-portfolio/play/never-sneeze.html).
+
 ### Who are you looking at?
 
 ![Twelve things on coloured squares: a coconut, a front door, a cassette, a coat hook, a car, a washing machine, two taps, a radio, a house, a bowling ball, a satchel and a socket. Most of them seem to be looking at you](pictures/turn-them-over.png)

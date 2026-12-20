@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never sneeze</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#22332f;color:#fff6e4;font:17px/1.4 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
+svg{display:block;width:100%;height:auto;touch-action:none;cursor:none}
+#below{padding:12px 16px;max-width:960px;margin:auto;display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap}
+#say{margin:0;font-weight:700;flex:1 0 130px}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;background:#ffd23c;color:#1d1817;cursor:pointer}
+:focus-visible{outline:4px solid #fff;outline-offset:2px}
+</style>
+<svg id="s" viewBox="0 0 960 640" role="img" aria-label="A marsh, early. Somebody in a white sheet with a net over their face is kneeling down. One arm's inside a puppet of a crane's head and neck, and a fluffy ginger chick is asleep against it. There's a feather you can move about.">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#f6d9b4"/><stop offset="1" stop-color="#f4ecd6"/></linearGradient>
+<pattern id="net" width="34" height="30" patternUnits="userSpaceOnUse"><rect width="34" height="30" fill="#6f7a52"/><path d="M2 6q9-8 15 1t10 5-9 8-16-4z" fill="#4a5538"/><path d="M20 20q8-4 12 2t-8 7z" fill="#98a06c"/><path d="M0 0L34 30M34 0L0 30" stroke="#3a432c" stroke-width="1.2" opacity=".6"/></pattern></defs>
+<rect width="960" height="640" fill="url(#sky)"/><circle cx="150" cy="150" r="46" fill="#fff6dc"/>
+<path d="M0 330Q240 300 480 326T960 312V640H0z" fill="#b9c3a0"/><path d="M0 372Q300 352 560 372T960 360V470H0z" fill="#a8c8cf"/><path d="M90 392h150M330 410h110M760 396h130M30 436h90" stroke="#d8e8ea" stroke-width="5" stroke-linecap="round"/>
+<g id="reeds"></g><path d="M0 462Q240 438 500 456T960 448V640H0z" fill="#7d8f55"/><g id="grass"></g>
+<g id="body" stroke="#2b2a33" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ <g><path d="M566 588Q540 584 526 600Q520 618 540 620H640V590z" fill="#3f6b3a"/><path d="M700 596Q676 592 660 606Q654 622 674 624H776V596z" fill="#3f6b3a"/><path d="M536 613H630M670 617H766" stroke="#24401f"/></g>
+ <g id="robe"><path d="M560 600C580 470 590 400 628 330C650 290 770 290 800 340C850 420 880 520 896 600Q730 628 560 600z" fill="#fbfaf4"/><path d="M660 600Q668 500 690 430M760 606Q770 500 752 420M832 600Q826 520 800 450" fill="none" stroke="#c9cbd0" stroke-width="6"/><path d="M722 480H812V560Q768 572 722 560z" fill="#f1efe6" stroke-dasharray="11 8" stroke-width="4"/><rect x="738" y="444" width="58" height="50" rx="5" fill="#34506a" stroke-width="4"/><circle cx="756" cy="466" r="8" fill="#fbfaf4" stroke-width="3"/><circle cx="779" cy="466" r="8" fill="#fbfaf4" stroke-width="3"/></g>
+ <g id="hood"><path d="M604 250C590 130 700 84 768 136C830 184 826 300 806 350Q720 384 634 346C616 322 608 290 604 250z" fill="#fbfaf4"/><path d="M786 190Q806 240 792 318" fill="none" stroke="#c9cbd0" stroke-width="6"/>
+  <path id="veil" fill="url(#net)"/><path d="M706 344Q716 372 708 400M724 342Q742 368 738 392" fill="none" stroke="#2b2a33" stroke-width="4"/><circle cx="708" cy="404" r="7" fill="#ffd23c" stroke-width="3"/><circle cx="738" cy="396" r="7" fill="#ffd23c" stroke-width="3"/><path d="M640 160Q700 130 760 168" fill="none" stroke="#c9cbd0" stroke-dasharray="10 8" stroke-width="4"/><g id="eyes"></g><path id="nose" d="" fill="#8b9463"/></g>
+ <path id="arm" d="M650 372C600 372 560 400 536 440C560 470 600 480 634 470C666 450 690 420 694 400z" fill="#fbfaf4"/>
+</g>
+<g id="mum" stroke-linecap="round" stroke-linejoin="round"><path id="n1" fill="none" stroke="#2b2a33" stroke-width="58"/><path id="n2" fill="none" stroke="#fbfaf4" stroke-width="48"/>
+ <g id="head"><g id="low"><path d="M332 296L246 366L330 322z" fill="#b59a5a" stroke="#2b2a33" stroke-width="4"/></g><path d="M346 262L238 352L340 318z" fill="#d9bd74" stroke="#2b2a33" stroke-width="4"/><path d="M330 284C336 236 386 222 414 248C434 270 420 312 388 324C360 332 326 322 330 284z" fill="#fbfaf4" stroke="#2b2a33" stroke-width="5"/><path d="M336 266C344 236 378 226 402 238Q372 248 358 270z" fill="#c8342e"/><path d="M328 290Q346 286 356 300L332 318z" fill="#2b2a33"/><circle cx="372" cy="276" r="9" fill="#f4c430" stroke="#2b2a33" stroke-width="3"/><circle cx="371" cy="277" r="4" fill="#2b2a33"/></g></g>
+<g id="chick"></g>
+<g id="spray" fill="#fff" opacity="0"></g>
+<g id="feather" pointer-events="none"><g transform="rotate(-38)"><path d="M2 -14C-20-24-25-40-22-62L-12-58L-22-72C-20-104-10-126 8-142C20-124 24-104 22-80L11-70L22-66C22-40 16-24 2-14z" fill="#fff" stroke="#2b2a33" stroke-width="3.5" stroke-linejoin="round"/><path d="M-17-100C-12-120-4-132 8-142C17-128 22-114 23-98Q2-108-17-100z" fill="#2b2a33"/><path d="M-1 34C2 0 2-60 6-122" fill="none" stroke="#8a8d96" stroke-width="4" stroke-linecap="round"/><path d="M-1 34L1-12" stroke="#2b2a33" stroke-width="5" stroke-linecap="round"/><path d="M-15-40l14 9M-15-84l15 9M17-46l-13 9M18-90l-13 9" stroke="#b9bcc4" stroke-width="2.5"/></g></g>
+</svg>
+<div id="below"><p id="say" aria-live="polite"></p><button id="go" type="button">Tickle</button></div>
+<script>
+// People who bring up whooping cranes wear a sheet, and a net over their face, and a puppet on one arm. They must never speak or sneeze.
+// itch goes from 0 to 1. I made up how ticklish they are.
+const $=i=>document.getElementById(i),S=$("s");let seed=5;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+let itch=0,F={x:200,y:210},to={x:200,y:210},boo=-99,awake=0,t=0,last=0,auto=0,wind=0,n=0;const N={x:612,y:232};
+const reeds=[...Array(34)].map(()=>({x:R()*960,h:60+R()*80,b:470-R()*30,k:R()*6,c:["#8a7a45","#a08d50","#6f6a3a"][R()*3|0]})),grass=[...Array(70)].map(()=>({x:R()*960,y:500+R()*130,h:12+R()*20}));
+$("grass").innerHTML=grass.map(g=>`<path d="M${g.x} ${g.y}q-3-${g.h/2} 4-${g.h}M${g.x+5} ${g.y}q3-${g.h/2} 9-${g.h*.8}" fill="none" stroke="#5f7140" stroke-width="3" stroke-linecap="round"/>`).join("");
+const fluff=[...Array(230)].map(()=>{const a=R()*6.283,q=Math.sqrt(R());return{a,q,l:.6+R()*.7,h:R()<.34}});
+$("spray").innerHTML=[...Array(16)].map(()=>`<circle cx="${590-R()*190}" cy="${190+R()*120}" r="${3+R()*5}"/>`).join("");
+const cl=x=>Math.max(0,Math.min(1,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
+function chick(w,jump){const up=w,br=Math.sin(t*1.7)*(1-w)*2.5,bx=330,by=520-jump,hx=mix(438,352,up),hy=mix(452,404,up)-jump+br,st=1+w*.9,C=["#c98747","#dba463","#b87238"];let o=`<ellipse cx="336" cy="588" rx="104" ry="12" fill="#5f7140"/>`;
+  if(jump>2||w>.5)o+=`<path d="M306 ${575-jump}V586M352 ${575-jump}V586" stroke="#8a5a34" stroke-width="9" stroke-linecap="round"/>`;
+  const ball=(x,y,rx,ry,h)=>{let s=`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#cf9150"/>`;["#b87238","#e2b077","#f0cfa2"].forEach((c,k)=>{s+=`<path d="${fluff.filter((f,i)=>f.h===h&&i%3===k).map(f=>{const u=Math.cos(f.a),v=Math.sin(f.a),l=14*f.l*st;return`M${(x+u*rx*f.q).toFixed(1)} ${(y+v*ry*f.q).toFixed(1)}l${(u*l).toFixed(1)} ${(v*l+(1-w)*5).toFixed(1)}`}).join("")}" stroke="${c}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`});return s};
+  o+=ball(bx,by+br*.4,88,62,false);o+=`<path d="M${mix(392,340,up)} ${by-34}Q${mix(420,346,up)} ${by-58} ${hx} ${hy}" stroke="#cf9150" stroke-width="44" stroke-linecap="round" fill="none"/>`;o+=ball(hx,hy,40,36,true);
+  // asleep he's leaning on her with his eyes shut. awake he's looking at you
+  const a=w>.5;if(a)o+=`<path d="M${hx-15} ${hy+8}L${hx} ${hy+37}L${hx+15} ${hy+8}z" fill="#e4713a" stroke="#8c3a17" stroke-width="3.5" stroke-linejoin="round"/><circle cx="${hx-23}" cy="${hy-4}" r="12" fill="#1d1c2c"/><circle cx="${hx+23}" cy="${hy-4}" r="12" fill="#1d1c2c"/><circle cx="${hx-27}" cy="${hy-8}" r="4" fill="#fff"/><circle cx="${hx+19}" cy="${hy-8}" r="4" fill="#fff"/>`;
+  else o+=`<path d="M${hx-24} ${hy+2}L${hx-54} ${hy+24}L${hx-20} ${hy+20}z" fill="#e4713a" stroke="#8c3a17" stroke-width="3.5" stroke-linejoin="round"/><path d="M${hx-18} ${hy-3}q10 9 21 1" fill="none" stroke="#4a2c12" stroke-width="4.5" stroke-linecap="round"/>`;
+  $("chick").innerHTML=o}
+function draw(){const q=t-boo,go=q>=0&&q<.5?1-sm(.1,.5,q):0,hold=q>=0&&q<4.6,full=hold?0:sm(0,1,itch),sh=full>.55?Math.sin(t*46)*(full-.55)*7:0;
+  const tip=full*9-go*21,sw=1+full*.085-go*.07;
+  $("robe").setAttribute("transform",`translate(${sh} 600) scale(${1+full*.07} ${sw}) translate(0 -600)`);const up=(sw-1)*270;
+  $("hood").setAttribute("transform",`translate(${sh-go*26} ${-up}) rotate(${tip} 716 350)`);$("arm").setAttribute("transform",`translate(${sh*.4} ${-up*.35})`);
+  const pf=full*10+go*62;$("veil").setAttribute("d",`M612 196C640 176 690 176 716 194C726 240 718 300 690 342Q650 350 ${628-go*54} ${330-go*34}C${610-pf} ${300-go*20} ${600-pf} 240 612 196z`);
+  // only the eyes show. they do all of it
+  let e="";const shut=go>0||full>.86,wide=hold&&!go,wet=full>.5;for(const x of[634,680]){const y=222;if(shut)e+=`<path d="M${x-13} ${y-8}L${x+10} ${y}L${x-13} ${y+8}" fill="none" stroke="#1d1817" stroke-width="5"/>`;else{const ry=wide?14:13-full*7;e+=`<ellipse cx="${x}" cy="${y}" rx="${wide?14:13}" ry="${ry}" fill="#fff" stroke="#1d1817" stroke-width="4"/><circle cx="${x-(wide?5:clampx(x))}" cy="${y+(wide?4:full*-2)}" r="5.5" fill="#1d1817" stroke="none"/>`}
+    e+=`<path d="M${x-14} ${y-24-full*9-(wide?9:0)}Q${x} ${y-32-full*13-(wide?10:0)} ${x+14} ${y-(x<650?22:26)-full*2-(wide?9:0)}" fill="none" stroke="#1d1817" stroke-width="5"/>`}
+  if(wet&&!hold)e+=`<path d="M692 236q9 13 0 18q-9-5 0-18z" fill="#bfe4ee" stroke="#1d1817" stroke-width="2.5"/>`;$("eyes").innerHTML=e;
+  $("nose").setAttribute("d",`M618 ${244-full*4}C${604-full*9} ${250-full*8} ${598-full*10} ${268-full*9} 612 272Q624 274 628 262`);
+  // afterwards she turns round and has a look at who did it
+  const look=q>1.5&&q<4.1?sm(1.5,2.2,q)*(1-sm(3.5,4.1,q)):0;$("mum").setAttribute("transform",`translate(${-go*20+sh*.3} ${-full*5})`);
+  const nk=`M566 446C500 440 ${500+look*6} ${300+look*14} ${mix(446,458,look)} ${mix(262,300,look)}C${mix(416,448,look)} ${mix(242,290,look)} ${mix(390,444,look)} ${mix(248,286,look)} ${mix(372,440,look)} ${mix(270,284,look)}`;$("n1").setAttribute("d",nk);$("n2").setAttribute("d",nk);
+  $("head").setAttribute("transform",`translate(${look*56} ${-look*18+go*8}) translate(380 280) scale(${1-2*sm(.4,.6,look)} 1) rotate(${look*8+go*14}) translate(-380 -280)`);$("low").setAttribute("transform",`rotate(${-go*16} 340 300)`);
+  const w=q>.12&&q<5.6?1-sm(4.9,5.6,q):0,j=q>.1&&q<.62?Math.sin((q-.1)/.52*Math.PI)*64:0;chick(w,j);
+  $("spray").setAttribute("opacity",go);$("spray").setAttribute("transform",`translate(${-(1-go)*70} 0)`);
+  const bl=go*38;$("reeds").innerHTML=reeds.map(r=>{const d=Math.sin(t*1.1+r.k)*4-bl*(r.x<640?1:.2);return`<path d="M${r.x} ${r.b}Q${r.x} ${r.b-r.h*.6} ${r.x+d} ${r.b-r.h}" fill="none" stroke="${r.c}" stroke-width="5" stroke-linecap="round"/><path d="M${r.x+d*.75} ${r.b-r.h*.86}L${r.x+d*1.1} ${r.b-r.h*1.1}" stroke="#5c3d20" stroke-width="10" stroke-linecap="round"/>`}).join("");
+  $("feather").setAttribute("transform",`translate(${F.x-go*60} ${F.y+go*20+Math.sin(t*2.3)*3}) rotate(${near()?Math.sin(t*15)*9:Math.sin(t*1.4)*5})`);
+  const m=go>0?"TCHOO!":hold?(q<1.5?"…":q<4.1?"It wasn't her.":"Shhh."):q<6.4?"Back to sleep.":full>.8?"Aaaah… aaah…":full>.4?"Don't. Don't you dare.":full>.08?"Oh no.":n?"He's gone off again.":"He's only just gone off.";if($("say").textContent!==m)$("say").textContent=m}
+const clampx=x=>Math.max(-5,Math.min(6,(x-F.x)/40)),near=()=>Math.hypot(F.x-N.x,F.y-N.y)<74;
+function step(dt){t+=dt;const q=t-boo;if(auto>0){auto-=dt;to={x:N.x-8,y:N.y+14};if(auto<=0)to={x:200,y:210}}F.x+=(to.x-F.x)*Math.min(1,dt*9);F.y+=(to.y-F.y)*Math.min(1,dt*9);
+  if(q>5.6||q<0)itch=cl(itch+(near()?dt*.42:-dt*.55));if(itch>=1){itch=0;boo=t;n++;auto=0;if(!held)to={x:200,y:210}}draw()}
+let held=0;function at(e){const r=S.getBoundingClientRect();to={x:(e.clientX-r.left)/r.width*960,y:(e.clientY-r.top)/r.height*640};held=1;auto=0}
+S.addEventListener("pointerdown",at);S.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"||e.buttons)at(e)});S.addEventListener("pointerleave",()=>{held=0;to={x:200,y:210}});S.addEventListener("pointerup",e=>{if(e.pointerType!=="mouse"){held=0;to={x:200,y:210}}});
+$("go").onclick=()=>{auto=3.4};
+let stopped=0;function loop(k){const dt=Math.min(.05,(k-last)/1000||0);last=k;if(!stopped)step(dt);requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+</script>
+</html>
