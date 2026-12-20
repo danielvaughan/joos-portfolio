@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### One candle
+
+![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
+
+Three people making lace in the dark, and they've only got one candle. Move the bottles of water till they can all see. There's one left over for the cat. Lacemakers really did this. The water doesn't make any light, it pinches it from either side of you.
+
+[Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
+
 ### Your arm isn't long enough
 
 ![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
