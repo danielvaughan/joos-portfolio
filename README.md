@@ -86,6 +86,12 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 A floor with no right way up, whichever door you come in by. They were going to be mice. Then somebody said "sugar glider", and the shape was right and I was wrong. One shape. Turn it a quarter round and not a dot of the outlines moves.
 
+### Which way's up?
+
+![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)
+
+Moths don't love the lamp. They keep their backs to the sky so they know which way's up, and they think the lamp's the sky. Sixty made-up moths, seven seconds, with the shutter open. There's nothing in the program about going to the lamp.
+
 ### The feast of Saint Monday
 
 ![A stained glass window of an old man with a white beard, a gold halo and his eyes shut. He's in a chair with a mug in his hand and a black cat asleep on his lap, and his toes are coming out of his socks](pictures/saint-monday.png)
