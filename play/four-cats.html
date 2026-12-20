@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Don't stop</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#20344f;color:#fff;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}canvas{display:block;width:100%;height:auto;cursor:pointer}#b{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:10px 12px 12px}button{font:inherit;font-weight:700;min-height:50px;min-width:0;border:0;padding:4px 2px;background:#fff;color:#20344f;cursor:pointer}button[aria-pressed=true]{background:#ffd23f}#all{grid-column:1/-1}#all:disabled{opacity:.45;cursor:default}button:focus-visible{outline:4px solid #ff8ad0;outline-offset:2px}@media(max-width:330px){#b{gap:5px;padding:8px}button{font-size:15px}}p{margin:0;padding:10px 14px 0;min-height:60px}</style></head><body><div id="w">
+<canvas id="c" width="1200" height="690" role="img" aria-label="Four cats sat on a snowy wall at night: a dark brown one, a ginger one, a grey stripy one and a little white one. There's a small hole at the bottom of the wall."></canvas><p id="say" aria-live="polite">Give one of them a poke.</p>
+<div id="b"><button type="button">Brown</button><button type="button">Ginger</button><button type="button">Stripy</button><button type="button">Little</button><button type="button" id="all" disabled>All stop!</button></div></div>
+<script>
+// Three Blind Mice, the way people sing it now. [note, how many eighths]. Four lots of 24. Each cat comes in at the start of a lot, so they're always on a different one.
+const T=[[['E',3],['D',3],['C',6],['E',3],['D',3],['C',6]],[['G',3],['F',2],['F',1],['E',6],['G',3],['F',2],['F',1],['E',5],['G',1]],
+[['c',2],['c',1],['B',1],['A',1],['B',1],['c',2],['G',1],['G',2],['G',1],['c',1],['c',1],['c',1],['B',1],['A',1],['B',1],['c',2],['G',1],['G',2],['G',1]],
+[['c',1],['c',1],['c',1],['B',1],['A',1],['B',1],['c',1],['G',1],['G',1],['G',2],['F',1],['E',3],['D',3],['C',6]]],SEMI={C:0,D:2,E:4,F:5,G:7,A:9,B:11,c:12},E8=.2,LOT=24;
+const $=i=>document.getElementById(i),c=$('c'),g=c.getContext('2d'),B=[...document.querySelectorAll('#b button:not(#all)')],W=1200,H=690,TOP=372;
+const CATS=[{x:210,k:1.05,o:-12,f:'#3a2722',d:'#271815',b:'#4c342d',eye:'#d9dc7a'},{x:470,k:1,o:0,f:'#dd7f31',d:'#b65c1b',b:'#f5c38f',eye:'#8fd16a'},{x:725,k:1.02,o:0,f:'#a3afbb',d:'#66727f',b:'#dfe5ea',eye:'#f2c14b',stripes:1},{x:960,k:.72,o:12,f:'#f6f1e6',d:'#d5cbbb',b:'#fff',eye:'#7cc4ee'}].map((a,i)=>({...a,i,on:false,want:false,lot:0,note:null,open:0,shut:0}));
+let t0=0,lot=-1,running=false,stopAll=false,ac=null,bus=null,ended=-9,seen=true,raf=0,bits=[],clock=()=>performance.now()/1000,mouse=0,first=true;
+const say=s=>{if($('say').textContent!==s)$('say').textContent=s};
+function sound(){if(!ac){try{ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createGain();bus.gain.value=.5;const q=ac.createDynamicsCompressor();bus.connect(q);q.connect(ac.destination)}catch(e){ac=null}}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+// a mew: a buzz, through two filters that open and shut again like a mouth
+function mew(cat,n,at,len){if(!ac)return;const t=Math.max(ac.currentTime+.005,ac.currentTime+at-clock()),f=261.63*2**((SEMI[n]+cat.o)/12),o=ac.createOscillator(),v=ac.createGain(),e=Math.min(len*.94,len-.02),V=[.34,.2,.2,.12][cat.i];o.type='sawtooth';o.frequency.setValueAtTime(f*.94,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);o.frequency.setValueAtTime(f,t+e*.8);o.frequency.exponentialRampToValueAtTime(f*.985,t+e);
+ const w=ac.createOscillator(),wg=ac.createGain();w.frequency.value=5.4;wg.gain.setValueAtTime(0,t);wg.gain.linearRampToValueAtTime(len>.5?f*.008:0,t+Math.min(.5,e));w.connect(wg);wg.connect(o.frequency);
+ for(const[a,b,q,k]of[[500,1000,3,1],[2300,1300,5,.55]]){const l=ac.createBiquadFilter(),m=ac.createGain();l.type='bandpass';l.Q.value=q;m.gain.value=k;l.frequency.setValueAtTime(a,t);l.frequency.linearRampToValueAtTime(b,t+Math.min(.14,e*.5));l.frequency.linearRampToValueAtTime(a*1.1,t+e);o.connect(l);l.connect(m);m.connect(v)}
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(V,t+.035);v.gain.setValueAtTime(V,t+Math.max(.04,e*.7));v.gain.linearRampToValueAtTime(0,t+e);v.connect(bus);o.start(t);w.start(t);o.stop(t+e+.03);w.stop(t+e+.03)}
+const singing=()=>CATS.filter(a=>a.on).length;
+// every time a lot begins: who comes in, who's got to the end and wants to go
+function next(at){lot++;for(const a of CATS){if(a.on){a.lot=(a.lot+1)%4;if(a.lot===0&&!a.want)a.on=false}else if(a.want){a.on=true;a.lot=0}
+  if(a.on){let p=0;a.q=T[a.lot].map(([n,l])=>{const r={n,p,l,at:at+p*E8};p+=l;return r})}}
+ if(!singing()){finish(at);return}words()}
+function finish(at){running=false;ended=at;stopAll=false;for(const a of CATS){a.on=a.want=false;a.q=[];a.note=null}words();first=false}
+function words(){const n=singing();B.forEach((b,i)=>b.setAttribute('aria-pressed',CATS[i].want));$('all').disabled=!n||stopAll;
+ if(!running){say(first&&ended<0?'Give one of them a poke.':'Oh. They\'ve stopped.')}
+ else if(stopAll)say('Wait for it.');
+ else if(n===1&&!CATS.some(a=>a.want))say('There\'s only one left. Go on, then.');
+ else if(CATS.some(a=>a.on&&!a.want))say('You can\'t just stop. You\'ve got to get to the end.');
+ else if(CATS.some(a=>a.want&&!a.on))say('Wait for it. Then come in.');
+ else say(n===1?'It wants somebody else. Poke another one.':n===2?'That\'s two.':n===3?'Three!':'That\'s everybody. Now how do you stop?')}
+function poke(i){sound();const a=CATS[i],now=clock();if(stopAll)return;a.want=!a.want;if(!running&&a.want){running=true;t0=now+.12;lot=-1;ended=-9;next(t0)}words();wake()}
+B.forEach((b,i)=>b.onclick=()=>poke(i));$('all').onclick=()=>{if(running&&singing()){stopAll=true;words()}};
+c.onclick=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(y>TOP+60)return;const a=CATS.reduce((m,q)=>Math.abs(q.x-x)<Math.abs(m.x-x)?q:m);if(Math.abs(a.x-x)<130)poke(a.i)};
+function step(now){if(!running)return;const at=t0+lot*LOT*E8,end=at+LOT*E8;
+ for(const a of CATS){if(!a.on)continue;while(a.q.length&&a.q[0].at<now+.09){const n=a.q.shift();let len=n.l*E8;
+   if(stopAll&&a.hold)continue;   // they're holding on to the last one
+   if(stopAll&&n.p+n.l>=LOT-1&&n.l>=2){len=end-n.at+1.9;a.hold=true}
+   a.note={...n,len};mew(a,n.n,n.at,len)}}
+ if(now>=end-.004){if(CATS.some(a=>a.hold)){for(const a of CATS){a.holdTill=end+1.9;a.keep=a.hold;a.hold=false}const at2=end+1.9;running=false;pend=at2}else next(end)}}
+let pend=0;
+// drawing
+const P=(...q)=>{g.beginPath();q.forEach((p,i)=>i?p.length===6?g.bezierCurveTo(...p):g.lineTo(...p):g.moveTo(...p));g.closePath();g.fill()};
+const back=document.createElement('canvas');back.width=W;back.height=H;{const b=back.getContext('2d'),R=(s=>()=>(s=(s*16807)%2147483647)/2147483647)(77);const q=b.createLinearGradient(0,0,0,TOP);q.addColorStop(0,'#20344f');q.addColorStop(1,'#5f82a8');b.fillStyle=q;b.fillRect(0,0,W,H);b.fillStyle='#fff6d8';b.beginPath();b.arc(1010,104,58,0,7);b.fill();b.fillStyle='#fff';for(let i=0;i<46;i++){b.globalAlpha=.35+R()*.6;b.fillRect(R()*W|0,R()*230|0,3,3)}b.globalAlpha=1;
+ // roofs over the back
+ b.fillStyle='#2b415e';for(let i=0;i<7;i++){const x=i*190-40;b.beginPath();b.moveTo(x,TOP);b.lineTo(x,276);b.lineTo(x+95,214);b.lineTo(x+190,276);b.lineTo(x+190,TOP);b.fill();b.fillRect(x+128,196,26,60);b.fillStyle='#eef4fa';b.beginPath();b.moveTo(x-4,281);b.lineTo(x+95,214);b.lineTo(x+194,281);b.lineTo(x+194,270);b.lineTo(x+95,203);b.lineTo(x-4,270);b.fill();if(i%3===1){b.fillStyle='#ffd97a';b.fillRect(x+74,290,42,40);b.fillStyle='#2b415e';b.fillRect(x+93,290,4,40);b.fillRect(x+74,308,42,4)}b.fillStyle='#2b415e'}
+ b.fillStyle='#5b2d2a';b.fillRect(0,TOP,W,H);const BR=['#9b4b3b','#a65542','#8d4236','#b0604a','#954839'];for(let y=0;y<7;y++)for(let x=-1;x<14;x++){b.fillStyle=BR[R()*5|0];b.fillRect(x*96+(y%2)*48+3,TOP+14+y*38+3,90,32)}
+ b.fillStyle='#f7fbff';b.beginPath();b.moveTo(0,TOP+24);for(let x=0;x<=W;x+=30)b.quadraticCurveTo(x+15,TOP+20+R()*20,x+30,TOP+18+R()*8);b.lineTo(W,TOP-8);b.lineTo(0,TOP-8);b.fill();b.fillStyle='#e9f1f8';b.beginPath();b.moveTo(0,640);for(let x=0;x<=W;x+=60)b.quadraticCurveTo(x+30,632+R()*12,x+60,640);b.lineTo(W,H);b.lineTo(0,H);b.fill();b.fillStyle='#1c0f10';b.beginPath();b.moveTo(1062,644);b.lineTo(1062,602);b.arc(1096,602,34,Math.PI,0);b.lineTo(1130,644);b.fill()}
+function cat(a,now){const beat=a.on||a.keep?Math.sin((now-t0)/E8/6*Math.PI*2+a.i)*5:0,k=a.k;g.save();g.translate(a.x,TOP+6);g.scale(k,k);
+ g.strokeStyle=a.d;g.lineWidth=25;g.lineCap='round';g.beginPath();const sw=a.on?Math.sin((now-t0)/E8/3*Math.PI+a.i)*14:0;g.moveTo(58,-22);g.bezierCurveTo(108,-10,92,70,96+sw,118);g.stroke();
+ g.fillStyle=a.f;P([-78,2],[-84,-70,-46,-128,0,-128],[46,-128,84,-70,78,2]);g.fillStyle=a.b;P([-34,0],[-42,-50,-24,-104,0,-104],[24,-104,42,-50,34,0]);
+ if(a.stripes){g.strokeStyle=a.d;g.lineWidth=9;for(const s of[-1,1])for(const y of[-30,-54,-78]){g.beginPath();g.moveTo(s*76,y);g.quadraticCurveTo(s*62,y+7,s*48,y+2);g.stroke()}}
+ g.fillStyle=a.f;for(const s of[-1,1]){g.beginPath();g.ellipse(s*24,-4,23,14,0,0,7);g.fill()}g.strokeStyle=a.d;g.lineWidth=3;for(const s of[-1,1])for(const d of[-7,5]){g.beginPath();g.moveTo(s*24+d,0);g.lineTo(s*24+d,8);g.stroke()}
+ g.translate(beat,-158-a.open*9);g.rotate(beat*.008);
+ for(const s of[-1,1]){g.fillStyle=a.f;P([s*66,-18],[s*62,-84],[s*16,-52]);g.fillStyle=a.i===0?'#6b4a42':'#e9a9a0';P([s*57,-30],[s*55,-68],[s*28,-48])}
+ g.fillStyle=a.f;g.beginPath();g.ellipse(0,0,74,60,0,0,7);g.fill();if(a.stripes){g.strokeStyle=a.d;g.lineWidth=8;for(const x of[-18,0,18]){g.beginPath();g.moveTo(x,-57+Math.abs(x)*.12);g.lineTo(x*.8,-36);g.stroke()}for(const s of[-1,1])for(const y of[4,20]){g.beginPath();g.moveTo(s*71,y);g.lineTo(s*52,y-2);g.stroke()}}
+ g.fillStyle=a.b;g.beginPath();g.ellipse(0,24,32,23,0,0,7);g.fill();
+ for(const s of[-1,1]){if(a.shut>.5){g.strokeStyle=a.i===0?'#c9a08e':'#2a1c1a';g.lineWidth=5;g.lineCap='round';g.beginPath();g.arc(s*31,0,14,Math.PI*1.12,Math.PI*1.88);g.stroke()}else{g.fillStyle=a.eye;g.beginPath();g.ellipse(s*31,-7,16,17,0,0,7);g.fill();g.fillStyle='#120c0b';g.beginPath();const L=look(a,now);g.ellipse(s*31+L[0],-7+L[1],6.5,11,0,0,7);g.fill();g.fillStyle='#fff';g.beginPath();g.arc(s*31+L[0]-3,-11+L[1],2.6,0,7);g.fill()}}
+ g.fillStyle=a.i===0?'#1b0f0d':'#d2736b';P([-8,9],[8,9],[0,17]);if(a.open>.04){g.fillStyle='#5a1420';g.beginPath();g.ellipse(0,29+a.open*8,6+a.open*9,3+a.open*17,0,0,7);g.fill();g.fillStyle='#e7808a';g.beginPath();g.ellipse(0,31+a.open*17,4+a.open*5,1+a.open*6,0,0,7);g.fill()}else{g.strokeStyle='#2a1c1a';if(a.i===0)g.strokeStyle='#150b0a';g.lineWidth=3;g.beginPath();g.moveTo(-12,23);g.quadraticCurveTo(-5,29,0,18);g.quadraticCurveTo(5,29,12,23);g.stroke()}
+ g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.8;for(const s of[-1,1])for(const d of[-5,2,9]){g.beginPath();g.moveTo(s*36,20+d*.5);g.lineTo(s*82,14+d*1.6);g.stroke()}g.restore()}
+// where the mice are. They only come out when there's somebody singing, because then there's somebody with their eyes shut
+const MX=[[560,0],[700,.5],[830,1]];
+function mice(now){const on=running||pend>now?1:0;return MX.map(([x,d],i)=>{let k=mouse-i*.22;k=Math.min(1,Math.max(0,k/.5));const s=now-ended;let frozen=false;if(!on&&ended>0){if(s<1.5)frozen=true}return{x:1096+(x-1096)*k,k,frozen,i,d}})}
+function look(a){const m=mouse>.1?700:a.x;return[Math.max(-7,Math.min(7,(m-a.x)/50)),mouse>.1?5:0]}
+function drawMouse(m,now){if(m.k<=.01)return;const go=m.k<.99&&!m.frozen,hop=m.frozen?0:go?Math.abs(Math.sin(now*16+m.i))*7:Math.abs(Math.sin((now-t0)/E8/3*Math.PI/1+m.i*.0))*15,leave=!running&&pend<now;g.save();g.translate(m.x,650-hop);g.scale(1.35,1.35);if(leave&&!m.frozen)g.scale(-1,1);if(!go&&!m.frozen)g.rotate(Math.sin((now-t0)/E8/6*Math.PI+m.i)*.16);
+ g.strokeStyle='#e7a29b';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(17,-5);g.bezierCurveTo(32,-2,32,-20,44,-12);g.stroke();g.fillStyle=['#8b7a70','#c9b8a6','#6d6670'][m.i];g.beginPath();g.ellipse(2,-13,18,14,0,0,7);g.fill();g.beginPath();g.ellipse(-15,-24,12,10.5,-.2,0,7);g.fill();g.beginPath();g.arc(-8,-36,7.5,0,7);g.arc(-21,-35,6.5,0,7);g.fill();g.fillStyle='#efb3ab';g.beginPath();g.arc(-8,-36,4,0,7);g.fill();g.beginPath();g.arc(-27,-23,2.6,0,7);g.fill();
+ g.strokeStyle=g.fillStyle='#1c1212';g.lineWidth=2;if(m.frozen){g.fillStyle='#fff';g.beginPath();g.arc(-17,-27,5,0,7);g.fill();g.fillStyle='#1c1212';g.beginPath();g.arc(-17,-28,2.2,0,7);g.fill()}else{g.beginPath();g.arc(-17,-25,3.5,Math.PI,0);g.stroke()}g.restore()}
+function note(b,now){const s=(now-b.t)/2.2;g.save();g.globalAlpha=Math.max(0,1-s*s);g.translate(b.x+b.dx*s+Math.sin(now*3+b.x)*5,b.y-s*150);g.scale(b.z,b.z);g.fillStyle=b.c;g.strokeStyle=b.c;g.beginPath();g.ellipse(0,0,10,7.5,-.35,0,7);g.fill();g.lineWidth=3.5;g.beginPath();g.moveTo(9,-2);g.lineTo(9,-34);if(b.l<3)g.quadraticCurveTo(22,-26,18,-14);g.stroke();g.restore()}
+function draw(now){g.drawImage(back,0,0);for(const b of bits)note(b,now);for(const a of CATS)cat(a,now);mice(now).forEach(m=>drawMouse(m,now))}
+let was=0;
+function frame(){raf=0;const now=clock(),d=Math.min(.05,now-was);was=now;step(now);if(pend&&now>=pend){const p=pend;pend=0;CATS.forEach(a=>a.keep=false);finish(p)}
+ for(const a of CATS){const n=a.note,sing=n&&now>=n.at&&now<n.at+n.len*.9;a.open+=((sing?Math.min(1,.55+SEMI[n.n]/22):0)-a.open)*Math.min(1,d*22);a.shut=a.on||a.keep||a.want?1:0;if(sing&&a.seenNote!==n.at){a.seenNote=n.at;bits.push({x:a.x+46*a.k,y:TOP-150*a.k-30,dx:10+(n.p*23)%70,t:now,z:a.k,l:n.l,c:['#ffe9a8','#ffc48a','#eaf3fb','#ffffff'][a.i]})}}
+ bits=bits.filter(b=>now-b.t<2.2);const on=running||pend>now;if(on)mouse=Math.min(1,mouse+d*.36);else if(now-ended>1.5)mouse=Math.max(0,mouse-d*.95);
+ draw(now);if(seen&&(on||bits.length||mouse>0||CATS.some(a=>a.open>.01)))wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(frame)}
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(!seen&&(running||pend)){pend=0;CATS.forEach(a=>a.keep=a.hold=false);finish(clock())}if(bus)bus.gain.value=seen?.5:0;if(seen)wake()}).observe(c);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&(running||pend)){pend=0;CATS.forEach(a=>a.keep=a.hold=false);finish(clock())}});
+was=clock();draw(was);
+</script></body></html>

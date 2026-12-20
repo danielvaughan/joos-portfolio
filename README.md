@@ -154,6 +154,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
 
+### Don't stop
+
+![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
+
+Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
+
+[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
+
 ### It doesn't stop
 
 ![A ring of cream paper with a dark red pattern going round it. Bells are turning into Christmas trees, and there are little white birds in the gaps between the trees](pictures/paper-chain.png)
