@@ -32,6 +32,14 @@ An evening primrose opening. It takes a minute and you can't hurry it. There are
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-flower), [watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
 
+### Dinner time
+
+![A school with a bell on the roof, and a yellow playground full of small black children skipping, playing leapfrog, holding hands in a ring, hopping and flying a kite. One of them's sat down with a book](pictures/dinner-time.png)
+
+A whole playground, and everybody's doing something. Ring the bell if you want. Forty-five of them. I wanted to do Bruegel's Children's Games, from 1560, only with one school and no pig's bladder.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dinner-time), [watch it](films/dinner-time.mp4), [get the tape](tapes/dinner-time.tap).
+
 ## Play
 
 ### Yellow and Cyan
@@ -65,6 +73,62 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. 1,474 bytes. Any key swings the bag out. Nothing tells you when.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
+
+### The light left on
+
+![A dark brick room at night. Somebody in a red headscarf is walking through it with a lamp, and the bricks only show where the light reaches. Over on the right there are two yellow eyes](pictures/the-light-left-on.png)
+
+It's the middle of the night and you've only got a lamp. You can't see anything it isn't pointing at. Only the bit you can see gets drawn. There's more than one thing in there, and I'm not telling you.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-light-left-on), [get the tape](tapes/the-light-left-on.tap).
+
+### One jump
+
+![A black night with a thin yellow moon and a bare branch. A yellow fox is upside down in the blue snow with only its back legs and its tail sticking out](pictures/one-jump.png)
+
+Something's ticking under the snow. A fox has got one jump. It can't jump further and it can't jump less. Stand still, or you can't hear anything over your own feet. His ears go as well, so you can play it with the sound off.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-jump), [get the tape](tapes/one-jump.tap).
+
+### The bright shell
+
+![Deep blue sea with a sandy bottom and a row of shells along it. A small white diver is a long way down, and on the sand there's a big red shellfish](pictures/the-bright-shell.png)
+
+She's only got one breath. Hold a key and she goes down, let go and she comes up. Sometimes there's a big one. The women who dive off Jeju really do it: if there's no breath left for a big one, you leave a bright shell next to it. 1,710 bytes.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-bright-shell), [get the tape](tapes/the-bright-shell.tap).
+
+### Two sticks each
+
+![Two women kneeling either side of a stone with white cloth on it, one yellow and one cyan, with a stick in each hand held up in the air](pictures/two-sticks-each.png)
+
+It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yours. Dadeumi. Two women used to beat the cloth smooth at night in Korea, all winter, and you could hear it down the street.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?two-sticks-each), [get the tape](tapes/two-sticks-each.tap).
+
+### Eight foxes
+
+![Eight fox faces in two rows, four yellow and four blue, with a number under each one. They're all a bit different. Along the bottom there's a row of small white ones](pictures/eight-foxes.png)
+
+There's a fox, and she has eight cubs, and none of them's quite right. Pick the one you like and that one has eight. Keep going till you've got somebody. The yellow ones are shy and the blue ones are daring. Richard Dawkins did it with insects, in 1986. 1,401 bytes.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?eight-foxes), [get the tape](tapes/eight-foxes.tap).
+
+### Doily
+
+![A round piece of white lace on a red cloth, full of small holes](pictures/doily.png)
+
+Somebody's sent you some lace. Any key does one more go round. If it turns into something, stop. There's only one rule: a stitch is in if an odd number of the four round it were in. Edward Fredkin worked out why it does what it does. 620 bytes.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?doily), [get the tape](tapes/doily.tap).
+
+### Until it stops
+
+![Tall stripes of green, some fat and some thin, with thin blue lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
+
+Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. You can do it with your eyes shut, or with the sound off. The stripes go wow for the same reason the strings do. 683 bytes.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
 
 ## Look
 
@@ -156,6 +220,12 @@ There isn't a floor. There's only cats. They're all exactly the same shape, and 
 
 The cat's shoulders are the bottom of the owl, and the owl's wings are the side of the cat. Two shapes out of four lines, and each line gets used twice.
 
+### Three hares, three ears
+
+![Three yellow hares on black running round in a ring. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
+
+They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. These are mine, in squares.
+
 ### The lorry waits
 
 ![A huge blue lorry fills the top of the screen. In front of it, small and yellow, is a lollipop lady with one arm out and a round sign that says STOP. Children in all different colours are crossing, holding hands](pictures/the-lorry-waits.png)
@@ -186,7 +256,15 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
+| `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-night-mail.tap` | `f2dc9fbb2299797e02c81122460f1a55bcf9e980d4a6b30f1d81cb6540cb77e6` |
+| `the-light-left-on.tap` | `1b3cbec4a7365d55c3dcf60928c4c0bc39c767352e25aedb7c6e04d3fc65857d` |
+| `one-jump.tap` | `00880b322458b2b8c326394addf753380c6442140beedcbd45d66a711ce2b92b` |
+| `the-bright-shell.tap` | `e3a06b8e269b7c0e17e6f92f009b17a3233d8e75f350cab5c8ce9d1a06144955` |
+| `two-sticks-each.tap` | `1c01e392716053fa94756956e24157716801793e91424e97510d346aa865a195` |
+| `eight-foxes.tap` | `6c23aba197d620f6a8c4cf06a8980331e3cceafe8a101e76661d3a412e5e06de` |
+| `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
+| `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
