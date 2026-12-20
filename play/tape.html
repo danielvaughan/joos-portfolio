@@ -25,13 +25,18 @@ function letGo(){for(const c of held.values())key(c,false);held.clear();for(cons
 function pause(why){if(!on())return;letGo();emu.pause();$('pause').textContent='Carry on';say(why||'Stopped.')}
 function carryOn(){if(!emu||on())return;emu.start();$('pause').textContent='Pause';say(T.say);host.focus({preventScroll:true})}
 function emulator(){return window.JSSpeccy?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='../jsspeccy/jsspeccy.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('The emulator didn\'t come.'))};document.head.append(s)})}
-async function play(){if(busy||!T)return;busy=true;say('Loading.');host.focus({preventScroll:true});letGo();
- try{if(api)api.exit();api=emu=null;host.replaceChildren();await emulator();const r=await fetch('../tapes/'+id+'.tap');if(!r.ok)throw new Error('The tape didn\'t come.');const tape=await r.arrayBuffer();
-  api=window.JSSpeccy(host,{machine:48,zoom:1,autoLoadTapes:true,autoStart:false,uiEnabled:false,sandbox:true});emu=window.__zxEmu;
-  await Promise.race([new Promise(ok=>api.onReady(ok)),new Promise((_,no)=>setTimeout(()=>no(new Error('It took too long to start.')),20000))]);
-  await emu.getFileOpener(id+'.tap')(tape);emu.setKeyboardEventRoot(host);for(const e of host.querySelectorAll('[tabindex]'))e.tabIndex=-1;
+// Everything it needs is fetched here first, so the button can count, and anything that doesn't come gets asked for again and then named.
+const label=t=>{$('cover').querySelector('span').textContent=t},J='../jsspeccy/',NEED=[J+'jsspeccy-worker.js',J+'jsspeccy-core.wasm',...['128-0','128-1','48','pentagon-0','trdos'].map(n=>J+'roms/'+n+'.rom'),J+'tapeloaders/tape_48.szx','../tapes/'+id+'.tap'];
+async function get(u){let why;for(let i=0;i<3;i++){if(i)await new Promise(ok=>setTimeout(ok,600*i));const stop=new AbortController(),t=setTimeout(()=>stop.abort(),25000);try{const r=await fetch(u,{signal:stop.signal,cache:i?'reload':'default'});if(r.ok)return await r.arrayBuffer();why=r.status}catch(e){why=e.name==='AbortError'?'too slow':'blocked, or no connection'}finally{clearTimeout(t)}}throw new Error(u.split('/').pop()+' didn\'t come ('+why+').')}
+async function play(){if(busy||!T)return;busy=true;say('Loading.');$('cover').hidden=false;label('Loading');host.focus({preventScroll:true});letGo();
+ try{if(api)api.exit();api=emu=null;host.replaceChildren();let n=0;const got=await Promise.all(NEED.map(u=>get(u).then(b=>{label('Loading '+(++n)+' of '+NEED.length);return b}))),[loader,tape]=got.slice(-2);await emulator();label('Starting');
+  api=window.JSSpeccy(host,{machine:48,zoom:1,autoLoadTapes:false,autoStart:false,uiEnabled:false,sandbox:true});emu=window.__zxEmu;
+  const a=emu.audioHandler,on1=a.start.bind(a),off1=a.stop.bind(a);a.start=()=>{try{on1()}catch(e){a.isActive=false}};a.stop=()=>{try{off1()}catch(e){}};   // no sound is better than no game
+  await Promise.race([new Promise(ok=>api.onReady(ok)),new Promise((_,no)=>{emu.worker.onerror=e=>no(new Error('The Spectrum wouldn\'t start'+(e.message?': '+e.message:'.')))}),new Promise((_,no)=>setTimeout(()=>no(new Error('It took too long to start.')),20000))]);
+  await emu.getFileOpener(id+'.tap')(tape);await emu.getFileOpener('tape_48.szx')(loader);   // the tape goes in, and then LOAD
+  emu.setKeyboardEventRoot(host);for(const e of host.querySelectorAll('[tabindex]'))e.tabIndex=-1;
   $('cover').hidden=true;$('pause').hidden=$('again').hidden=false;$('pause').textContent='Pause';emu.start();host.focus({preventScroll:true});say(T.say)}
- catch(e){if(api)api.exit();api=emu=null;$('cover').hidden=false;$('cover').querySelector('span').textContent='Try again';say(e.message)}
+ catch(e){if(api)api.exit();api=emu=null;$('cover').hidden=false;label('Try again');say(e.message)}
  busy=false}
 for(const k of['keydown','keyup','keypress'])host.addEventListener(k,e=>{
  if(e.key==='Tab'||e.key==='Escape'){e.stopPropagation();if(e.key==='Escape'&&k==='keydown'){letGo();document.activeElement.blur()}return}   // so nobody gets stuck in it
