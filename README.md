@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Ding dong, it's a dance, Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): Dez's theme, two ways, Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
+- [Spectrum tricks](#spectrum-tricks): After hours, Dez's theme, two ways, Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Can he get across?, Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): From the bridge, Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -203,6 +203,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 ## Spectrum tricks
 
 A Spectrum, doing things I didn't think it could.
+
+### After hours
+
+![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
+
+Everybody's gone home, and somebody's left the music on. Every light in the mill's a note, and Percy's in the tune. Put the sound on. It's one evening, one night and one morning, in forty-eight seconds, and then it goes round again. If you've got a real one it needs to be a 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?after-hours), [get the tape](tapes/after-hours.tap).
 
 ### Dez's theme, two ways
 
@@ -750,6 +758,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
+| `after-hours.tap` | `663408aebcabbfd0a23da7d74bd8edc9513871094eb414675f4a56b786d25e2f` |
 | `three-voices.tap` | `ad1be9ff2ff7e3b0297b665a347e930edfdd607e642be635171e7e0718f0c451` |
 | `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
 | `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
