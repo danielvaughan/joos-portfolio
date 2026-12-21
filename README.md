@@ -9,7 +9,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 ## What's here
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
-- [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
+- [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
@@ -103,6 +103,14 @@ Spectrum games. They play here, and there are buttons if you've got a phone.
 There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. 567 bytes of program.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
+
+### Whose tune is it?
+
+![A black screen saying WHOSE TUNE IS IT? in yellow, with three white drawings side by side: a cat, a teapot and a sofa, numbered 1, 2 and 3](pictures/whose-tune.png)
+
+The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot or the sofa? Put the sound on. Played back from the real player, the sofa came back right on 38 of its 40 notes, and Percy on 35 of 40. The others never fitted better than 12.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whose-tune), [get the tape](tapes/whose-tune.tap).
 
 ### Not too far ahead
 
@@ -646,6 +654,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
+| `whose-tune.tap` | `963307e440cb2954196ae46485389ccd893346a754158a123404cd6e2defe76b` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
