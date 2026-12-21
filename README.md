@@ -8,7 +8,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 ## What's here
 
-- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star
+- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
@@ -75,6 +75,22 @@ You get a partridge every day, in the song. That's twelve. And they don't like h
 Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
 
 [Watch it](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
+
+### Frère Jacques, Rousseau's way
+
+![A grey Spectrum screen with FRERE JACQUES, ROUSSEAU'S WAY at the top and, under it, the tune as a line of numbers with dots, commas, dashes and bars](pictures/rousseaus-way.png)
+
+Rousseau wanted music written in numbers on one line, like words. So I wrote a tune that way and a Spectrum played it. Put the sound on. 32 notes through the Spectrum's own beeper. I measured the sound the player made: all of them, in order, twice round.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [watch it](films/rousseaus-way.mp4), [get the tape](tapes/rousseaus-way.tap).
+
+### Dez's theme, on one speaker
+
+![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top. Under it the tune is drawn in yellow blocks, climbing and falling, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
+
+Dez's theme for Dalex After Hours, his tune and his bass at the same time, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the tune and the bass together. It took four goes; the long G comes out at 391.7 Hz and should be 392.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
 
 ## Play
 
@@ -650,5 +666,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `eight-foxes.tap` | `6c23aba197d620f6a8c4cf06a8980331e3cceafe8a101e76661d3a412e5e06de` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
+| `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
+| `one-speaker.tap` | `e54dd09ba6c18ef1a8f51707a488b453b869876088024aa434aca28860bf4286` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
