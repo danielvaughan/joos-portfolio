@@ -588,7 +588,7 @@ Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. 
 
 Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and it's a Christmas tree. There's a page to print, and it tells you where. The sums say it's exact. A computer's folded it, over and over. Nobody's folded a paper one yet, so if yours comes out wonky, it might be me.
 
-[Get the page to print](print/tree-one-snip.pdf).
+[Get the page to print](play/tree-one-snip.pdf).
 
 ### Christmas floor
 
