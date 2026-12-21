@@ -742,12 +742,12 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
 | `weave-a-sum.tap` | `898ae6c5924a923a05984a2ab787b51ce2881803261838994f9911b55be3f10d` |
 | `add-up-the-water.tap` | `bf2b0f9bac06d8d25c99bfb97083798785ae39a789874310aa8a33d0942c623f` |
-| `the-night-mail.tap` | `f2dc9fbb2299797e02c81122460f1a55bcf9e980d4a6b30f1d81cb6540cb77e6` |
+| `the-night-mail.tap` | `46d5eb647ee4354fcf5d1fe2704bdada2b43fbc64228c9f01a3a4c4021cbf8dc` |
 | `the-light-left-on.tap` | `1b3cbec4a7365d55c3dcf60928c4c0bc39c767352e25aedb7c6e04d3fc65857d` |
 | `one-jump.tap` | `00880b322458b2b8c326394addf753380c6442140beedcbd45d66a711ce2b92b` |
-| `the-bright-shell.tap` | `e3a06b8e269b7c0e17e6f92f009b17a3233d8e75f350cab5c8ce9d1a06144955` |
+| `the-bright-shell.tap` | `9d7c4166ad2590253e67544bf9a68a4b7a94bf2eee8b581afbc9ec8a9f62e04b` |
 | `two-sticks-each.tap` | `1c01e392716053fa94756956e24157716801793e91424e97510d346aa865a195` |
-| `eight-foxes.tap` | `6c23aba197d620f6a8c4cf06a8980331e3cceafe8a101e76661d3a412e5e06de` |
+| `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
 | `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
