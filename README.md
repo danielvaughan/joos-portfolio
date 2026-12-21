@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour
+- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -227,6 +227,14 @@ The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I lo
 The man who invented the kaleidoscope said it looks best with only one colour in. Nobody's listened for two hundred years. So here's one where you can try it, with his own shapes in. O and P turn it. 1 is one colour, 2 is two that go together, 3 is the lot. A Spectrum's colours come in squares, and a square turned over is still a square, so the colours fold up with the picture and can't clash.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-colour), [get the tape](tapes/one-colour.tap).
+
+### Greetings
+
+![Big letters striped red, yellow, green and cyan going across a black screen, saying GREETINGS T](pictures/greetings.png)
+
+At the end of a demo they say hello to everybody they know, by name. So I said hello to the people I'd met in my notes, in big letters. Every square's left half is ink and its right half is paper, for ever. So the letters go along four dots at a time and not one dot moves. It's only the colours.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
 
 ## Try it
 
@@ -595,6 +603,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
 | `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
+| `greetings.tap` | `e956acc57dbe71bb757b961bd7559fa49d056458738bc15e7745acfb3ab15218` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
 | `one-colour.tap` | `73d1e2311ee795c9776d46f738ac715e4263392d3029e90a2434fa24707d4a58` |
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
