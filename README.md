@@ -70,7 +70,7 @@ You get a partridge every day, in the song. That's twelve. And they don't like h
 
 ### Venus draws a star
 
-![Big orange loops like a flower, with five white dots in the middle joined into a five-pointed star](pictures/venus-draws-a-star.png)
+![Big orange loops like a flower, with five white dots in the middle where Venus came between us and the sun](pictures/venus-draws-a-star.png)
 
 Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
 

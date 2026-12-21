@@ -11,7 +11,7 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=
 canvas{display:block;width:100%;height:auto}#below{padding:6px 16px 14px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}#say{margin:0;font-size:16px;min-height:4.1em}
 button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#eef0f8;color:#0e1228;cursor:pointer}:focus-visible{outline:4px solid #ffbe6e;outline-offset:2px}</style></head><body><div id="w">
 <canvas id="c" width="640" height="640" role="img" aria-label="Venus's path round the Earth drawing itself over eight years: big orange loops making a flower, with five white dots in the middle joined into a five-pointed star"></canvas>
-<div id="below"><p id="say" aria-live="polite"></p><button id="again" type="button">From the start</button></div></div>
+<div id="below"><p id="say" aria-live="polite"></p><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input id="join" type="checkbox"> Join the white dots up</label><button id="again" type="button">From the start</button></div></div>
 <script>
 // Venus and us going round the sun on circles (0.723 and 1 times as far out, 224.7 and 365.25 days round). This is where
 // Venus is from here, day by day. Every 584 days it passes between us and the sun, and I put a white dot there. Eight years
@@ -24,12 +24,12 @@ let day=0,last=null,turn=0,round=0;
 function draw(){g.fillStyle='#0e1228';g.fillRect(0,0,640,640);
   g.strokeStyle='rgba(255,190,110,.85)';g.lineWidth=1.2;g.beginPath();for(let t=0;t<=day;t+=1){const p=xy(pos(t),turn);t?g.lineTo(...p):g.moveTo(...p)}g.stroke();
   const n=Math.floor(day/S)+1,dots=[];for(let i=0;i<n&&i*S<=day;i++)dots.push(xy(pos(i*S),turn));
-  if(dots.length>1){g.strokeStyle='#8cc8ff';g.lineWidth=2.2;g.beginPath();dots.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()}
+  if(join.checked&&dots.length>1){g.strokeStyle='#8cc8ff';g.lineWidth=2.2;g.beginPath();dots.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke()}
   g.fillStyle='#fff';for(const p of dots){g.beginPath();g.arc(p[0],p[1],5,0,7);g.fill()}
   const v=xy(pos(day),turn);g.fillStyle='#ffe2a8';g.beginPath();g.arc(v[0],v[1],4,0,7);g.fill();
   g.fillStyle='#4aa0ff';g.beginPath();g.arc(M,M,7,0,7);g.fill();g.fillStyle='#cfe2ff';g.font='15px sans-serif';g.fillText('us',M+11,M+5);
-  const y=Math.floor(day/TE),d=Math.floor(day%TE);const k=dots.length-1;say.textContent=day>=DAYS-1?"Eight years, five more times between us and the sun. It's 2.3 degrees short, so the next star's turned.":`Year ${y+1}, day ${d+1}. ${k?k+(k===1?' more time':' more times')+' between us and the sun.':(day<60?'It starts between us and the sun.':'Venus, as it looks from here.')}`}
+  const y=Math.floor(day/TE),d=Math.floor(day%TE);const k=dots.length-1;say.textContent=day>=DAYS-1?"Eight years, five more times between us and the sun. It's 2.3 degrees short, so the next time round's turned.":`Year ${y+1}, day ${d+1}. ${k?k+(k===1?' more time':' more times')+' between us and the sun.':(day<60?'It starts between us and the sun.':'Venus, as it looks from here.')}`}
 function tick(n){if(last!==null)day=Math.min(DAYS,day+(n-last)/1000*PER*1);last=n;draw();if(day<DAYS)requestAnimationFrame(tick);else setTimeout(()=>{round++;turn-=2*Math.PI*(1-357.69/360);day=0;last=null;requestAnimationFrame(tick)},6000)}
-document.getElementById('again').onclick=()=>{day=0;last=null;turn=0;round=0};
+const join=document.getElementById('join');join.onchange=()=>{if(still||day>=DAYS)draw()};document.getElementById('again').onclick=()=>{day=0;last=null;turn=0;round=0};
 if(still){day=DAYS;draw()}else requestAnimationFrame(tick);
 </script></body></html>
