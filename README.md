@@ -13,7 +13,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Spectrum tricks](#spectrum-tricks): Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Can he get across?, Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
-- [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
+- [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
 
 ## Watch
@@ -581,6 +581,14 @@ It's a paper chain. Everything on it turns into the next thing, and it ends up w
 Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
 
 [See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
+
+### A tree in one snip
+
+![On green, a piece of white paper folded up like a fan, with a pair of scissors about to cut along one straight red line. Next to it is what opens out: a white paper Christmas tree with three tiers and a trunk, with the creases still in it](pictures/tree-one-snip.png)
+
+Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and it's a Christmas tree. There's a page to print, and it tells you where. The sums say it's exact. A computer's folded it, over and over. Nobody's folded a paper one yet, so if yours comes out wonky, it might be me.
+
+[Get the page to print](print/tree-one-snip.pdf).
 
 ### Christmas floor
 
