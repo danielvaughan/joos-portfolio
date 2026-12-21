@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, The red and white ball, One colour, Greetings
+- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -211,6 +211,14 @@ A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts ev
 A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. Every square's got a FLASH bit and nobody wants FLASH, so I pinched it. If it's on, it means move me. Then a table turns it into a colour, and the next table turns it into the next one.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?move-me), [get the tape](tapes/move-me.tap).
+
+### Duck or rabbit
+
+![A grey head with two long shapes going left, over blue water with green reeds, and the same head over green grass with a red carrot](pictures/duck-or-rabbit.png)
+
+The same drawing on a Spectrum, never drawn again. Every few seconds the ground turns from water to grass, and something else turns up. The carrot's always there. In the water it's blue on blue.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?duck-or-rabbit), [get the tape](tapes/duck-or-rabbit.tap).
 
 ### The red and white ball
 
@@ -610,6 +618,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
 | `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
+| `duck-or-rabbit.tap` | `c1c97d05ba2b835832bbb37b07a3664c021cb131f37d81715a13451d43e0e92d` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
 | `greetings.tap` | `e956acc57dbe71bb757b961bd7559fa49d056458738bc15e7745acfb3ab15218` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
