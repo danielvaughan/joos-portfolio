@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The longest night</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#16203c;color:#f7ecd2;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:640px;margin:auto}canvas{display:block;width:100%;height:auto;touch-action:manipulation}
+#r{padding:6px 16px 14px}#say{margin:0 0 6px;min-height:4.1em;font-weight:700}#d{display:flex;gap:8px;align-items:center;margin-bottom:8px}input{flex:1;min-width:0;height:44px;accent-color:#f0c64a}button{font:inherit;font-weight:700;min-height:50px;border:0;background:#f0c64a;color:#1d1a14;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#d button{width:50px}#b{width:100%}button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}</style>
+<main><canvas id="c" width="1200" height="1010" role="img"></canvas><div id="r"><p id="say" aria-live="polite"></p>
+<div id="d"><button id="l" aria-label="A night earlier">−</button><input id="s" type="range" min="0" max="40" value="0"><button id="m" aria-label="A night later">+</button></div><button id="b">Pin it there</button></div></main>
+<script>
+// Manchester, a row a night from 1 December 2026 to 10 January 2027. Each is [the minute the sun sets, the minute it's up again], in minutes after noon, from sun.py. One stitch is one minute. The middle of the night's folded up, because it's the same for everybody.
+const T=[[233.87,1203.22],[233.17,1204.66],[232.53,1206.07],[231.94,1207.44],[231.41,1208.77],[230.94,1210.05],[230.53,1211.3],[230.18,1212.49],[229.88,1213.64],[229.65,1214.74],[229.49,1215.8],[229.38,1216.8],[229.34,1217.75],[229.35,1218.65],[229.43,1219.49],[229.58,1220.28],[229.78,1221.01],[230.05,1221.68],[230.38,1222.29],[230.77,1222.85],[231.22,1223.35],[231.74,1223.78],[232.31,1224.16],[232.94,1224.48],[233.64,1224.73],[234.39,1224.92],[235.2,1225.05],[236.06,1225.12],[236.98,1225.13],[237.96,1225.08],[238.99,1224.96],[240.07,1224.79],[241.2,1224.55],[242.38,1224.25],[243.6,1223.89],[244.88,1223.48],[246.2,1223.0],[247.56,1222.47],[248.97,1221.88],[250.41,1221.23],[251.89,1220.52]],NS=T.length,$=i=>document.getElementById(i),g=$("c").getContext("2d"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const E0=220,M0=1200,ZE=32,FOLD=8,ZM=32,S=14.2,H=20.6,X0=88,Y0=104,DAY="#e2b23c",NIGHT="#2c3f78",EVE="#ff8a5c",MOR="#7fe0d0",GOLD="#fff";   // the left edge starts at 3.40 in the afternoon, the right at 8 in the morning
+const at=i=>new Date(Date.UTC(2026,11,1+i)),dm=i=>at(i).getUTCDate()+" "+["Jan","Dec"][at(i).getUTCMonth()?1:0],full=i=>at(i).getUTCDate()+" "+(at(i).getUTCMonth()?"December":"January");
+const lo=T.reduce((b,t,i)=>t[0]<T[b][0]?i:b,0),hi=T.reduce((b,t,i)=>t[1]>T[b][1]?i:b,0),big=T.reduce((b,t,i)=>t[1]-t[0]>T[b][1]-T[b][0]?i:b,0);
+let step=0,eve=-1,mor=-1,row=0,cur=0,said="";
+const clock=v=>{v=Math.round(v+720)%1440;return`${(v/60|0)%12||12}.${String(v%60).padStart(2,"0")}`},say=t=>{if(t!=said)$("say").textContent=said=t};
+function vee(x,y,c){g.fillStyle=c;for(const s of[-1,1]){g.beginPath();g.moveTo(x+S/2,y+H*1.02);g.lineTo(x+S/2+s*S*.47,y+H*.5);g.lineTo(x+S/2+s*S*.47,y-H*.02);g.lineTo(x+S/2,y+H*.46);g.fill()}}
+const XE=i=>X0+(T[i][0]-E0)*S,XM=i=>X0+(ZE+FOLD+T[i][1]-M0)*S;
+function pin(x,i,c,side,t){const y=Y0+(i+.5)*H,e=side<0?46:1154;if(x!=e){g.strokeStyle="#0b1020";g.lineWidth=9;g.beginPath();g.moveTo(e,y);g.lineTo(x,y);g.stroke();g.strokeStyle=c;g.lineWidth=5;g.beginPath();g.moveTo(e,y);g.lineTo(x,y);g.stroke()}g.fillStyle=c;g.beginPath();g.arc(e,y,17,0,7);g.fill();
+ if(t){g.font="700 44px Gill Sans,Trebuchet MS,sans-serif";g.textAlign=side<0?"left":"right";g.lineWidth=12;g.lineJoin="round";g.strokeStyle="#0b1020";const tx=e-side*28,ty=y+(t[1]||-14);g.strokeText(t[0],tx,ty);g.fillText(t[0],tx,ty)}}
+function draw(){const W=(ZE+FOLD+ZM)*S;g.fillStyle="#16203c";g.fillRect(0,0,1200,1010);g.font="700 44px Gill Sans,Trebuchet MS,sans-serif";g.textAlign="left";g.fillStyle=EVE;g.fillText("Evening",X0,52);g.textAlign="right";g.fillStyle=MOR;g.fillText("Morning",X0+W,52);
+ g.strokeStyle="#4a5a8c";g.lineWidth=3;g.setLineDash([10,12]);g.strokeRect(X0,Y0,W,NS*H);g.setLineDash([]);
+ for(let i=0;i<row;i++){const y=Y0+i*H,a=Math.round(T[i][0]-E0),b=Math.round(T[i][1]-M0);for(let k=0;k<ZE;k++)vee(X0+k*S,y,k<a?DAY:NIGHT);for(let k=0;k<FOLD;k++)vee(X0+(ZE+k)*S,y,k%4<2?"#1c2a55":"#22336a");for(let k=0;k<ZM;k++)vee(X0+(ZE+FOLD+k)*S,y,k<b?NIGHT:DAY)}
+ const ny=Y0+row*H;if(step<3||row<NS){g.fillStyle="#c9b48a";g.fillRect(40,ny-7,1120,11);g.beginPath();g.arc(40,ny-1.5,15,0,7);g.fill()}
+ if(step>=3&&row==NS){g.strokeStyle="#fff";g.lineWidth=4;g.strokeRect(X0-3,Y0+cur*H-1,W+6,H+2)}
+ if(step==0)pin(X0+W*.3,cur,EVE,-1,[dm(cur),cur<2?52:-14]);else if(eve>=0&&step<3)pin(X0+W*.3,eve,EVE,-1,[dm(eve),eve<2?52:-14]);
+ if(step==1)pin(X0+W*.7,cur,MOR,1,[dm(cur+1),cur<2?52:-14]);
+ if(step>=2){const f=row==NS;pin(f?46:X0+W*.3,eve,EVE,-1);pin(f?1154:X0+W*.7,mor,MOR,1);
+  if(f){g.font="700 44px Gill Sans,Trebuchet MS,sans-serif";for(const[i,x,s,t]of[[lo,XE(lo),1,dm(lo)],[hi,XM(hi),-1,dm(hi+1)]]){const y=Y0+(i+.5)*H;g.fillStyle="#fff";g.beginPath();g.moveTo(x+s*6,y);g.lineTo(x+s*30,y-15);g.lineTo(x+s*30,y+15);g.fill();g.textAlign=s>0?"left":"right";g.lineWidth=12;g.lineJoin="round";g.strokeStyle="#16203c";g.strokeText(t,x+s*40,y+15);g.fillText(t,x+s*40,y+15)}}}
+ $("c").setAttribute("aria-label",row<NS?`A needle with ${row?row+" rows of knitting":"nothing knitted"} on it, evening on the left and morning on the right.`:`A piece of knitting, yellow at both sides and dark blue in the middle, a row for every night. The dark's furthest into the evening on ${full(lo)}, and furthest into the morning on ${full(hi+1)}.`)}
+function set(v){cur=Math.max(0,Math.min(NS-1,+v));$("s").value=cur;$("s").setAttribute("aria-valuetext",step>=3?`the night of ${full(cur)}`:full(cur+step));if(step>=3&&row==NS)tell();draw()}
+function tell(){const t=T[cur],l=Math.round(t[1])-Math.round(t[0]);say(`${full(cur)}. The sun's gone at ${clock(t[0])} and back at ${clock(t[1])}. That's ${l/60|0} hours ${l%60?l%60+" minutes":""} of night.`)}
+function ask(){say(step==0?"The longest night's 21 December. But when do the evenings start getting lighter? Put a pin in.":"And when do the mornings stop getting darker?");$("s").setAttribute("aria-label",step==0?"When the evenings start getting lighter":"When the mornings stop getting darker")}
+function reveal(){step=3;cur=big;$("s").setAttribute("aria-label","Which night");$("d").style.visibility="visible";set(big);$("b").textContent="Start again";$("b").disabled=false;
+ say(`The evenings turn round about ${full(lo)}. The mornings don't till about ${full(hi+1)}. The longest night's in between. Yours are the two dots. Slide along and look.`)}
+function knit(){step=2;$("b").disabled=true;$("d").style.visibility="hidden";say("Hang on, I'm knitting it.");if(calm){row=NS;reveal();draw();return}let t0=0;const f=t=>{t0=t0||t;row=Math.min(NS,Math.floor((t-t0)/75));if(row>=NS){reveal();draw();return}draw();requestAnimationFrame(f)};requestAnimationFrame(f)}
+$("s").oninput=e=>set(e.target.value);$("l").onclick=()=>set(cur-1);$("m").onclick=()=>set(cur+1);
+$("b").onclick=()=>{if(step==0){eve=cur;step=1;ask();set(cur)}else if(step==1){mor=cur;knit()}else if(step==3){step=0;eve=mor=-1;row=0;$("b").textContent="Pin it there";ask();set(0)}};
+ask();set(0);
+</script></html>
