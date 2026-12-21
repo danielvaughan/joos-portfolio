@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same dance</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:16px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:640px;margin:auto}
+canvas{display:block;width:100%;height:auto}#row{padding:4px 16px 12px;display:grid;gap:8px}label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:700}
+label.t{grid-template-columns:auto 1fr}input[type=range]{width:100%;accent-color:#c0462c}#say{margin:0;min-height:2.8em}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2b2420;color:#f6efe0;cursor:pointer;justify-self:start}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}</style></head><body><div id="w">
+<canvas id="c" width="640" height="350" role="img" aria-label="Twelve stick people in two rows doing the same arm dance, each one copying the person before them"></canvas>
+<div id="row"><p id="say" aria-live="polite"></p>
+<label>Careful<input id="wob" type="range" min="0" max="40" value="6" aria-label="How much each person wobbles when they copy">Wobbly</label>
+<label class="t"><input id="names" type="checkbox"> The steps have names</label>
+<button id="again" type="button">A new line of people</button></div></div>
+<script>
+// Twelve people. The first one knows the dance: eight counts, an angle for each arm on each count (0 is down by your side, 180 is straight up).
+// Everybody after copies the one before, with a wobble. With names on, whatever they do comes out as the nearest step: down, low, out, high, up.
+const c=document.getElementById('c'),g=c.getContext('2d'),say=document.getElementById('say'),wob=document.getElementById('wob'),names=document.getElementById('names');
+const D0=[[180,0],[135,45],[90,90],[45,135],[0,180],[45,135],[90,90],[135,45]],N=12,STEP=45;
+let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+let noise=[];function newLine(){noise=[...Array(N)].map(()=>D0.map(()=>[gauss(),gauss()]));work()}
+let line=[];function work(){const w=+wob.value;line=[D0];for(let i=1;i<N;i++){line.push(line[i-1].map((p,k)=>p.map((a,s)=>{let v=a+w*noise[i][k][s];if(names.checked)v=Math.round(v/STEP)*STEP;return Math.max(-20,Math.min(200,v))})))}
+  const out=line[N-1].reduce((t,p,k)=>t+Math.abs(p[0]-D0[k][0])+Math.abs(p[1]-D0[k][1]),0)/16;
+  say.textContent=out<.5?"The last one's doing exactly the first one's dance.":`The last one's out by ${Math.round(out)} degrees, on average.`}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=null,count=0;
+function man(x,y,arms,first){g.strokeStyle='#2b2420';g.lineWidth=3;g.lineCap='round';g.beginPath();g.arc(x,y-48,11,0,7);g.moveTo(x,y-37);g.lineTo(x,y+20);g.moveTo(x,y+20);g.lineTo(x-17,y+56);g.moveTo(x,y+20);g.lineTo(x+17,y+56);g.stroke();
+  g.strokeStyle=first?'#2f7d4a':'#c0462c';g.lineWidth=4;g.beginPath();for(const[s,a]of[[-1,arms[0]],[1,arms[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26);g.lineTo(x+s*38*Math.sin(r),y-26+38*Math.cos(r))}g.stroke()}
+function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,640,350);g.font='14px sans-serif';g.textAlign='center';
+  for(let i=0;i<N;i++){const x=56+(i%6)*105,y=96+Math.floor(i/6)*160;man(x,y,line[i][count],i===0);g.fillStyle='#5a4c44';g.fillText(i?String(i+1):'first',x,y+76)}
+  g.textAlign='left';g.fillStyle='#2b2420';g.font='bold 16px sans-serif';g.fillText('count '+(count+1),12,22)}
+function tick(n){if(t0===null)t0=n;const k=Math.floor((n-t0)/500)%8;if(k!==count||n===t0){count=k;draw()}requestAnimationFrame(tick)}
+wob.oninput=names.onchange=()=>{work();draw()};document.getElementById('again').onclick=()=>{newLine();draw()};
+newLine();if(still){count=2;draw()}else{draw();requestAnimationFrame(tick)}
+</script></body></html>

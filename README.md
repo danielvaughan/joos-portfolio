@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
-- [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
+- [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -391,6 +391,14 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 It's a garden and it knows what time it is where you are. If they're all shut, come back later. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June.
 
 [See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
+
+### The same dance
+
+![Twelve stick people in two rows doing an arm dance, the first one in green and the rest copying in red](pictures/the-same-dance.png)
+
+Twelve people pass a dance along, each copying the one before. Make them careful or wobbly, and see if the last one's still doing it. Slide it to Wobbly. Then give the steps names, and try it again.
+
+[Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
 
 ## Meet somebody
 
