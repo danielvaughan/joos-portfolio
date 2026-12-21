@@ -23,6 +23,8 @@ const $=i=>document.getElementById(i),id=location.search.slice(1),T=Object.hasOw
 const Sound=window.AudioContext;if(Sound)window.AudioContext=function(o){const a=new Sound(o);if(a.sampleRate<=48000)return a;a.close();return new Sound({...o,sampleRate:48000})};
 // And the picture's only small and it changes fifty times a second, so draw it without the graphics chip. Some of those leave it black.
 const ctx=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return ctx.call(this,k,k==='2d'?{...o,willReadFrequently:true}:o)};
+// Inside another page, Chrome can hand out a drawing time that's two or three seconds behind the real clock. The emulator waits for the one to pass the other before every frame, so it sat there, black. So it gets the real clock.
+const draw=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=f=>draw(()=>f(performance.now()));
 const say=t=>{$('say').textContent=t},on=()=>!!(emu&&emu.isRunning);
 const key=(code,down)=>{if(!emu)return;const e={keyCode:code,key:'',code:'',metaKey:false,repeat:false,preventDefault(){}};emu.keyboardHandler[down?'keydownHandler':'keyupHandler'](e)};
 function letGo(){for(const c of held.values())key(c,false);held.clear();for(const b of document.querySelectorAll('.down'))b.classList.remove('down')}
