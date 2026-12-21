@@ -7,15 +7,17 @@ window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
 </script>
 <style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0e4250;color:#f6f1df;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto}
-#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-rows:50px;min-height:108px;align-content:start}button{font:inherit;font-weight:700;min-width:0;border:0;background:#f6f1df;color:#12333c;cursor:pointer;touch-action:manipulation}#n{grid-column:1/3;background:#f0c64a}#m{grid-column:1/3;background:#2f6b78;color:#fff}button:focus-visible{outline:4px solid #ff8a4a;outline-offset:2px}</style></head><body>
-<main><canvas id="c" width="1200" height="700" role="img"></canvas><div id="r"><p id="say" aria-live="polite">You're on a bridge. How's he feeling?</p><div id="g"><button type="button" class="a">Happy</button><button type="button" class="a">Frightened</button><button type="button" class="a">Hungry</button><button type="button" class="a">Can't tell</button><button type="button" id="n" hidden>Stand somewhere else</button><button type="button" id="m" hidden>Let him swim</button></div></div></main>
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-rows:50px;min-height:166px;align-content:start}button{font:inherit;line-height:1.15;padding:2px 6px;font-weight:700;min-width:0;border:0;background:#f6f1df;color:#12333c;cursor:pointer;touch-action:manipulation}button[aria-pressed=true]{background:#ff9a5a}button:disabled{opacity:.55;cursor:default}#n{grid-column:1/3;background:#f0c64a}#n.two{grid-column:1}#m{grid-column:2;background:#2f6b78;color:#fff}button:focus-visible{outline:4px solid #ff8a4a;outline-offset:2px}@media(max-width:329px){#say{min-height:4.05em}}#see{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}</style></head><body>
+<main><canvas id="c" width="1200" height="700" role="img"></canvas><div id="r"><p id="say" aria-live="polite">How's he feeling?</p><p id="see" aria-live="polite"></p><div id="g"><button type="button" class="a">Happy</button><button type="button" class="a">Frightened</button><button type="button" class="a">Hungry</button><button type="button" class="a">Can't tell</button><button type="button" id="n" hidden>Look a bit further</button><button type="button" id="m" hidden>Let him swim</button></div></div></main>
 <script>
 // One river, 1200 by 700, and one fish, who only ever goes by the clock. He doesn't know about anything else in here: nothing below asks where the pike is.
-// All that changes is which corner you're looking at. All four corners have him in.
-const $=i=>document.getElementById(i),g=$('c').getContext('2d'),W=1200,H=700,VIEW=[[500,280],[220,280],[220,140],[500,140]],VW=480,
-SEEN=['An orange fish from above, darting about.','The orange fish, darting about. There\'s a long green pike, keeping still.','The orange fish, darting about. There\'s bread on the water.','The orange fish, darting about. There\'s a yellow fish as well, darting about.'],
+// All that changes is how much of it you can see. He's in it however little that is.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),W=1200,H=700,WAYS=[[470,268],[252,268],[252,141],[470,141]],LAST=6,   // it opens towards one corner first, a different one each time
+
 still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let at=0,said=[],T=0,last=0,moving=!still,asked=true;
+let at=0,z=0,way=Math.floor(Math.random()*4),now='',marks=[],T=0,last=0,moving=!still;
+// What you can see after n goes of looking further: x, y and how wide. The first is just him. Three goes gets one corner in, and three more the whole river.
+function view(n){const mix=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*k),A=[470,268,262],B=[...WAYS[way],480],C=[150,87,900];return n<=3?mix(A,B,n/3):mix(B,C,(n-3)/3)}
 const where=t=>{const q=t*2*Math.PI/9,a=q+.55*Math.sin(3*q);return[600+76*Math.sin(a)+12*Math.sin(5*q),350+44*Math.sin(2*a+.6)]};
 const pal=t=>{const q=t*2*Math.PI/7,a=q+.5*Math.sin(3*q+1);return[850+58*Math.cos(a),232+30*Math.sin(2*a)]};
 function fish(p,t,c,fin,s){const[x,y]=p(t),[x2,y2]=p(t+.02),v=Math.hypot(x2-x,y2-y)/.02,h=Math.atan2(y2-y,x2-x),w=Math.sin(t*(still?1:17))*(.12+Math.min(.42,v/500));
@@ -37,13 +39,18 @@ function bed(t){g.fillStyle='#1c6f7c';g.fillRect(0,0,W,H);for(const[x,y,r,a,c]of
  g.lineWidth=3;g.lineCap='round';g.strokeStyle='#8fd3d025';for(let i=0;i<26;i++){const y=14+i*27,x=((i*397+t*16)%(W+300))-150;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+45,y-7,x+100+(i%4)*18,y+2);g.stroke()}}
 function trail(t){g.fillStyle='#ff9a5a88';for(let i=1;i<26;i++){const[x,y]=where(t-i*.09);g.beginPath();g.arc(x,y,3.6-i*.1,0,7);g.fill()}}
 function river(t){bed(t);bread(t);pike(t);fish(pal,t,'#ffd84d','#e0a92a',1);if(!moving)trail(t);fish(where,t,'#ff7a35','#e4541e',1.12)}
-function draw(){const all=at>3;g.setTransform(1,0,0,1,0,0);if(!all){const k=W/VW,[x,y]=VIEW[at];g.setTransform(k,0,0,k,-x*k,-y*k)}else{const k=W/900;g.setTransform(k,0,0,k,-150*k,-87*k)}river(T);
- $('c').setAttribute('aria-label',all?'The whole river. The orange fish is in the middle. There\'s a pike, some bread, a yellow fish, and an empty corner.':SEEN[at])}
-const say=s=>$('say').textContent=s,keep=e=>{if(document.activeElement===document.body||document.activeElement.hidden||e)(document.querySelector('#g button:not([hidden])')).focus({preventScroll:true})};
-function ask(on){asked=on;for(const b of document.querySelectorAll('.a'))b.hidden=!on;$('n').hidden=on;$('m').hidden=on||!still;$('n').textContent=at>3?'Go round again':at==3?'Look at the whole river':'Stand somewhere else';draw()}
-for(const b of document.querySelectorAll('.a'))b.onclick=()=>{said[at]=b.textContent;ask(false);say(said[at]=='Can\'t tell'?'Can\'t tell. What would tell you?':said[at]+'. How do you know?');keep(1)};
-$('n').onclick=()=>{if(at>3){at=0;said=[];ask(true);say('You\'re on a bridge. How\'s he feeling?')}else if(++at>3){ask(false);say('He swam the same the whole time.')}else{ask(true);say('Same fish. How\'s he feeling from here?')}keep(1)};
-$('m').onclick=()=>{moving=!moving;$('m').textContent=moving?'Hold him still':'Let him swim';last=0;if(moving)requestAnimationFrame(go);else draw()};
-let live=true,up=0;function go(t){up=0;if(!moving||!live||document.hidden)return;T+=last?Math.min(.05,Math.max(0,(t-last)/1000)):0;last=t;draw();up=requestAnimationFrame(go)}
-const wake=()=>{last=0;if(!up&&moving&&live&&!document.hidden)up=requestAnimationFrame(go)};new IntersectionObserver(e=>{live=e.at(-1).isIntersecting;wake()}).observe($('c'));document.addEventListener('visibilitychange',wake);draw();wake();
+function draw(){const[x,y,w]=view(z),k=W/w;g.setTransform(k,0,0,k,-x*k,-y*k);river(T);
+ if(at==LAST&&z>LAST-.1)for(const m of marks){const[x,y,w]=view(m);g.strokeStyle='#fff6d8';g.lineWidth=4;g.strokeRect(x,y,w,w*7/12)}
+ $('c').setAttribute('aria-label',about())}
+const about=()=>{const[x,y,w]=view(at),h=w*7/12,L=[],see=(a,b,c,d)=>a<x+w&&c>x&&b<y+h&&d>y;if(see(265,415,440,530))L.push('a long green pike, keeping still');if(see(296,184,392,250))L.push('some bread on the water');if(see(765,185,935,280))L.push('a yellow fish');return'An orange fish from above, darting about'+(L.length?', and at least a bit of '+L.join(', and '):'')+'.'};
+// It asks one thing and doesn't answer back till the end. #see is for somebody who can't see the picture: what's come into it.
+const say=s=>$('say').textContent=s,AS=[...document.querySelectorAll('.a')];
+const words=()=>{const n=marks.length;return !n?'You never changed your mind.':n==1?'You changed your mind here.':'You changed your mind '+(['twice','three times','four times','five times'][n-2]||'a lot')+'.'};
+function show(){for(const b of AS){b.setAttribute('aria-pressed',b.textContent==now);b.disabled=at==LAST}$('n').hidden=!now;$('n').textContent=at==LAST?'Go round again':'Look a bit further';$('m').hidden=!(still&&now);$('n').classList.toggle('two',still);draw()}
+for(const b of AS)b.onclick=()=>{const w=b.textContent;if(now&&w!=now)marks.push(at);now=w;show()};
+$('n').onclick=()=>{if(at==LAST){first();return}at++;if(still)z=at;show();$('see').textContent=about();if(at==LAST)say(words()+' He swam the same the whole time.')};
+function first(){way=(way+1+Math.floor(Math.random()*3))%4;at=z=0;now='';marks=[];show();$('see').textContent='';say('How\'s he feeling?');if(document.activeElement!=document.body)AS[0].focus({preventScroll:true})}
+$('m').onclick=()=>{moving=!moving;$('m').textContent=moving?'Hold him still':'Let him swim';last=0;if(moving)wake();else draw()};
+let live=true,up=0;function go(t){up=0;if(!moving||!live||document.hidden)return;T+=last?Math.min(.05,Math.max(0,(t-last)/1000)):0;last=t;z+=(at-z)*.12;draw();up=requestAnimationFrame(go)}
+const wake=()=>{last=0;if(!up&&moving&&live&&!document.hidden)up=requestAnimationFrame(go)};new IntersectionObserver(e=>{live=e.at(-1).isIntersecting;wake()}).observe($('c'));document.addEventListener('visibilitychange',wake);show();wake();
 </script></body></html>

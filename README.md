@@ -480,7 +480,7 @@ There's somebody in all of these, and they know you're there.
 
 ![Looking down into a green river with stones on the bottom. A small orange fish is darting about on his own](pictures/from-the-bridge.png)
 
-There's a fish. How's he feeling? Then go and stand somewhere else, and have another look. I can't tell you if you're right. I made him, and I don't know either.
+There's a fish. How's he feeling? Then look a bit further. I can't tell you if you're right. I made him, and I don't know either.
 
 [Look at the fish](https://danielvaughan.com/joos-portfolio/play/from-the-bridge.html).
 
