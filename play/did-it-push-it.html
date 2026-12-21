@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Did it push it?</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#173a2c;color:#f4f1e6;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}
+canvas{display:block;width:100%;height:auto}#below{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:50px;font-weight:700}#say span{display:block;font-weight:400}
+#b{display:flex;flex-wrap:wrap;gap:10px}button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f4f1e6;color:#173a2c;cursor:pointer}
+button.no{background:#c9a94a}:focus-visible{outline:4px solid #ff6b4a;outline-offset:2px}</style></head><body><div id="w">
+<canvas id="c" width="900" height="300" role="img" aria-label="A green cloth with a red ball and a white ball on it. The red one rolls up to the white one and stops, and then the white one rolls away."></canvas>
+<div id="below"><p id="say" aria-live="polite"></p>
+<div id="b"><button id="yes" type="button">It pushed it</button><button id="no" class="no" type="button">They just moved</button><button id="again" type="button">Again</button></div></div></div>
+<script>
+// David Hume, 1748: all you ever see is one ball move and then the other. The push isn't something you see.
+// Albert Michotte found that if the second one goes straight away you can't help seeing a push, and if it waits
+// a fifth of a second you see two things moving. So here the white one waits a bit, and you say what you saw.
+// It finds your own number by going up when you say "pushed" and down when you don't. Nothing leaves this page.
+const $=i=>document.getElementById(i),C=$("c"),g=C.getContext("2d");
+const R=22,A0=120,MEET=450-2*R,B0=450,SPEED=0.55;           // pixels a millisecond
+let wait=0,step=160,turns=[],last=null,t0=0,phase=0,tHit=0,answered=true,n=0;
+function ball(x,col){g.fillStyle="rgba(0,0,0,.25)";g.beginPath();g.ellipse(x+4,150+R-1,R,5,0,0,7);g.fill();
+  const q=g.createRadialGradient(x-7,150-8,3,x,150,R);q.addColorStop(0,"#fff");q.addColorStop(.25,col);q.addColorStop(1,col==="#f2efe4"?"#bdb8a6":"#7a1410");
+  g.fillStyle=q;g.beginPath();g.arc(x,150+R-R,R,0,7);g.fill()}
+function cloth(){g.fillStyle="#1f6b45";g.fillRect(0,0,900,300);g.fillStyle="#5a3a1e";g.fillRect(0,0,900,24);g.fillRect(0,276,900,24);
+  for(let i=0;i<900;i+=3){g.fillStyle=`rgba(255,255,255,${.015+.015*Math.sin(i*1.7)})`;g.fillRect(i,24,1,252)}}
+function frame(now){const t=now-t0;let a=A0,b=B0;
+  if(phase===0){a=Math.min(MEET,A0+t*SPEED);if(a>=MEET){phase=1;tHit=now}}
+  else{a=MEET;const after=now-tHit-wait;b=after>0?B0+after*SPEED:B0;if(b>930){phase=2}}
+  cloth();ball(a,"#b3261e");ball(b,"#f2efe4");if(phase<2)requestAnimationFrame(frame);else{answered=false;say()}}
+function go(){phase=0;answered=true;say();requestAnimationFrame(n=>{t0=n;frame(n)})}
+const ms=w=>w===0?"straight away":`after ${Math.round(w)} thousandths of a second`;
+function say(){const s=$("say");s.innerHTML="";let a,b;
+  if(phase<2){a="Watch the white one.";b=""}
+  else if(!answered){a="Did the red one push it?";b="Say what it looked like, not what you know."}
+  else{a=last;b=""}
+  if(turns.length>=6){const lo=turns.slice(-6),m=Math.round(lo.reduce((x,y)=>x+y,0)/lo.length);b=`Your number: about ${m} thousandths of a second. Wait less than that and you see a push. More, and it's two balls moving. It's the same two balls.`}
+  s.append(a+" ",Object.assign(document.createElement("span"),{textContent:b}))}
+function answer(pushed){if(phase<2||answered)return;answered=true;n++;
+  last=pushed?`You saw a push. It went ${ms(wait)}. So it'll wait longer next time.`:`You saw two things moving. It went ${ms(wait)}. So it'll go sooner next time.`;
+  const dir=pushed?1:-1;if(turns.length===0||dir!==turns.dir){if(n>1)turns.push(wait);turns.dir=dir;step=Math.max(15,step/1.6)}
+  wait=Math.max(0,Math.min(600,wait+dir*step));say();setTimeout(go,900)}
+$("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("again").onclick=go;
+addEventListener("keydown",e=>{if(e.key==="y")answer(true);if(e.key==="n")answer(false)});
+go();
+</script></body></html>
