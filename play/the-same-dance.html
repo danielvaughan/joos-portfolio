@@ -10,7 +10,7 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=
 <style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:16px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:640px;margin:auto}
 canvas{display:block;width:100%;height:auto}#row{padding:4px 16px 12px;display:grid;gap:8px}label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:700}
 label.t{grid-template-columns:auto 1fr}input[type=range]{width:100%;accent-color:#c0462c}#say{margin:0;min-height:2.8em}h1{font-size:20px;margin:10px 16px 0}
-button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2b2420;color:#f6efe0;cursor:pointer;justify-self:start}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}</style></head><body><div id="w">
+button{font:inherit;font-weight:700;min-height:48px;padding:0 16px;border:0;border-radius:6px;background:#2b2420;color:#f6efe0;cursor:pointer;justify-self:start}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}</style></head><body><div id="w">
 <h1 id="q">Would you give the steps names?</h1><canvas id="c" width="640" height="330" role="img" aria-label="Two lines of twelve stick people doing the same arm dance, each copying the one before with the same wobbles; in the second line the steps have names. The first one's dance is drawn faintly behind the last in each line"></canvas>
 <div id="row"><p id="say" aria-live="polite"></p>
 <label>Careful<input id="wob" type="range" min="0" max="40" value="4" aria-label="How much each person wobbles when they copy">Wobbly</label>
