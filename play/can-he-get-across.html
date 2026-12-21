@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Can he get across?</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#e9dcc3;color:#2b1a18;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:640px;margin:auto}canvas{display:block;width:100%;height:auto}
+#r{padding:6px 16px 14px}#say{margin:0 0 8px;min-height:4.1em;font-weight:700}.g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-height:52px;border:0;background:#0b7486;color:#fff;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}#x{background:#a8322a;grid-column:1/3}button:focus-visible{outline:4px solid #2b1a18;outline-offset:2px}button:disabled,#x:disabled{background:#8d8171}</style>
+<main><canvas id="c" width="1200" height="1244" role="img"></canvas><div id="r"><p id="say" aria-live="polite">Every winter it freezes, tie a knot. When it doesn't, leave the string alone. Say when you think something's changed.</p>
+<div class="g"><button id="n">Next winter</button><button id="k">Keep going</button><button id="x" disabled>Something's changed</button></div></div></main>
+<script>
+// Lake Suwa in Japan, one letter a winter, 1444 to 2020 (a winter's called by the year it ends in). Y it froze, N it didn't, U nobody's note survives.
+const W="YYYYYYYYYYYYYYUYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYUYUUUUUUUUYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYNYYYYYYYYNYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYUYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYYNYYYYYYYYYYUYYYYYYYYYYYYYYYYYYYNYYYYYYYYYYYYYYYYYYYYYNYYYYYYYYYNYYNYNYYYYYYYYYYYYYYYYYYYNYYYYYYYYYYNYYYYYYYYYYYYYYYYYYYYYYNYYYYYNYYUYNYYYYYYYYYYYYYYYYYYYUYYYYYYYYYYYYYYYYYNYNYYYYYYYYNYYYYYYYYYYUNNNNYYYYYYYYYYNYYYYYYYYYNYYYYYYYYYYYYYYYYYYYYYYYYYNYYYYYYYYYYYYYYYNYYYYYYYYYYYYYYYYNYYYYYYYYYYYYNYYYYYYYYYNYYYYYYNYYYYYYYNYNYYNNNNYYYYNYNYYNYNYNNYYYNNNNYNN",Y0=1444,PER=50,$=i=>document.getElementById(i),g=$("c").getContext("2d"),COL=["#8a4b2a","#3d6b57","#b07a2a","#5b4a80","#8b2f3f","#2f6485"];
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;let n=0,timer=0,said="";
+const X=c=>78+c*95,TOP=344,GAP=13.4;
+function knot(x,y,c,w=15,h=5.6){g.fillStyle=c;g.beginPath();g.ellipse(x,y,w,h,-.18,0,7);g.fill();g.strokeStyle="#ffffff66";g.lineWidth=1.6;g.beginPath();g.moveTo(x-w*.6,y+h*.35);g.lineTo(x+w*.6,y-h*.45);g.stroke()}
+function digits(x,y,v,c){const t=v/10|0,o=v%10;for(let i=0;i<t;i++)knot(x,y+i*GAP,c);const z=y+5*GAP+14;                         // tens are single knots; ones are one long knot with that many turns, and a one's a figure of eight; nought's nothing
+ if(o==1){g.strokeStyle=c;g.lineWidth=6;for(const k of[0,17]){g.beginPath();g.ellipse(x,z+k,10,8,0,0,7);g.stroke()}}
+ else if(o){g.fillStyle=c;g.beginPath();g.roundRect(x-13,z-7,26,o*7+6,9);g.fill();g.strokeStyle="#ffffff88";g.lineWidth=2;for(let i=0;i<o;i++){g.beginPath();g.moveTo(x-11,z+i*7+3);g.lineTo(x+11,z+i*7-2);g.stroke()}}}
+function lake(s){const f=s=="Y";g.fillStyle="#cfd9dc";g.fillRect(0,0,1200,250);g.fillStyle="#8fa3ad";g.beginPath();g.moveTo(0,120);[[120,60],[250,115],[420,30],[560,105],[700,50],[860,112],[1010,40],[1200,118],[1200,250],[0,250]].forEach(p=>g.lineTo(...p));g.fill();
+ g.fillStyle="#fff";[[420,30],[1010,40],[120,60],[700,50]].forEach(([x,y])=>{g.beginPath();g.moveTo(x,y);g.lineTo(x-42,y+24);g.lineTo(x-16,y+19);g.lineTo(x,y+30);g.lineTo(x+18,y+18);g.lineTo(x+42,y+23);g.fill()});
+ g.fillStyle="#f3f1ea";g.fillRect(0,150,1200,100);g.fillStyle=f?"#dcebf0":s=="N"?"#1f5a78":"#a9a497";g.beginPath();g.ellipse(600,190,450,46,0,0,7);g.fill();
+ if(f){for(const[c,d]of[["#7aa7b8",5],["#fff",0]]){g.strokeStyle=c;g.lineWidth=9;g.lineJoin="miter";g.beginPath();for(let i=0;i<=22;i++)g.lineTo(190+i*37.3,190+d+(i%2?-13:13)*(i&&i<22?1:0));g.stroke()}}
+ else if(s=="N"){g.strokeStyle="#6fa9c2";g.lineWidth=4;for(let i=0;i<9;i++){const x=270+i*78,y=175+(i%3)*16;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+15,y-8,x+30,y);g.quadraticCurveTo(x+45,y+8,x+60,y);g.stroke()}}
+ else if(s=="U"){g.fillStyle="#2b1a18";g.font="700 60px Georgia";g.textAlign="center";g.fillText("?",600,211)}
+ for(const x of[105,1095]){g.fillStyle="#b8392c";g.fillRect(x-38,122,10,82);g.fillRect(x+28,122,10,82);g.fillRect(x-44,140,88,9);g.beginPath();g.moveTo(x-60,106);g.quadraticCurveTo(x,120,x+60,106);g.lineTo(x+56,124);g.quadraticCurveTo(x,130,x-56,124);g.fill()}}
+function draw(){g.fillStyle="#e9dcc3";g.fillRect(0,0,1200,1244);lake(n?W[n-1]:"");g.fillStyle="#6b4a2e";g.beginPath();g.roundRect(24,TOP-46,1152,20,10);g.fill();
+ for(let c=0;c<12;c++){const k=COL[c%6],from=c*PER,done=Math.min(n,from+PER,W.length),len=Math.min(PER,W.length-from);g.strokeStyle=k;g.lineWidth=5;g.beginPath();g.moveTo(X(c),TOP-36);g.lineTo(X(c),TOP+len*GAP+190);g.stroke();
+  g.fillStyle="#2b1a18";g.font="700 34px Gill Sans,Trebuchet MS,sans-serif";g.textAlign="center";g.fillText(Y0+from,X(c),TOP-56);
+  for(let i=from;i<done;i++){const y=TOP+(i-from)*GAP;if(W[i]=="Y")knot(X(c),y,k);else if(W[i]=="U"){g.fillStyle="#e9dcc3";g.strokeStyle="#6f675b";g.lineWidth=2.5;g.beginPath();g.ellipse(X(c),y,9,4.6,0,0,7);g.fill();g.stroke()}}
+  if(n>=Math.min(from+PER,W.length)&&n>from)digits(X(c),TOP+len*GAP+30,[...W.slice(from,from+PER)].filter(q=>q=="Y").length,k)}
+ $("c").setAttribute("aria-label",n?`A lake between two red gates, ${{Y:"frozen, with a ridge of ice right across it",N:"open water",U:"and nobody knows whether it froze"}[W[n-1]]}. Under it, twelve strings, a string for every fifty winters, tied up to ${Y0+n-1}.`:"A lake between two red gates, and twelve strings with nothing tied in them")}
+const cnt=(a,b,q="N")=>[...W.slice(a,b)].filter(z=>z==q).length,say=t=>{if(t!=said)$("say").textContent=said=t},times=v=>v==0?"none of them":v==1?"one of them":v+" of them";
+function tie(m=1,quiet){n=Math.min(W.length,n+m);$("x").disabled=n<1;draw();if(n==W.length){stop();$("n").disabled=$("k").disabled=$("x").disabled=true;$("n").textContent="That's all of them";
+   $("k").disabled=false;$("k").textContent="Start again";say(`577 winters. In the first 500 the lake stayed open ${cnt(0,500)} times. In the last thirty it was ${cnt(W.length-30,W.length)}.`)}
+ else if(!quiet)say({Y:`${Y0+n-1}. It froze. He can get across.`,N:`${Y0+n-1}. It didn't freeze. He can't get across.`,U:`${Y0+n-1}. Nobody knows. The note's gone.`}[W[n-1]]);else say(`${Y0+n-1}. Say when.`)}
+function stop(){clearInterval(timer);timer=0;if(n<W.length)$("k").textContent=calm?"Fifty more":"Keep going"}
+$("n").onclick=()=>{stop();tie()};
+$("k").onclick=()=>{if(n>=W.length){n=0;$("n").disabled=false;$("n").textContent="Next winter";stop();$("x").disabled=true;draw();say("From the beginning. Say when you think something's changed.");return}
+ if(calm){tie(PER-n%PER,true);return}if(timer){stop();say(`${Y0+n-1}. Stopped.`);return}timer=setInterval(()=>tie(1,true),95);$("k").textContent="Stop"};
+$("x").onclick=()=>{stop();const y=Y0+n-1,a=Math.min(W.length,n+30),m=a-n,b=cnt(n,a),p=Math.min(30,n),o=cnt(n-p,n);
+ say(`You said ${y}. In the ${p==1?"one winter":p+" winters"} up to then, it stayed open in ${times(o)}. ${m<30?`There's only ${m} more in the book, and it stays open in ${times(b)}.`:`In the thirty after, it stays open in ${times(b)}.`} ${b>6?"You were right.":m<30?"Nobody can tell you the rest yet.":o<=1?"It hadn't, not yet.":"It went back to mostly freezing."}`)};
+if(calm)$("k").textContent="Fifty more";draw();
+</script></html>
