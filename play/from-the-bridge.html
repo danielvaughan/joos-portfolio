@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>From the bridge</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#0e4250;color:#f6f1df;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto}
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px;grid-auto-rows:50px;min-height:108px;align-content:start}button{font:inherit;font-weight:700;min-width:0;border:0;background:#f6f1df;color:#12333c;cursor:pointer;touch-action:manipulation}#n{grid-column:1/3;background:#f0c64a}#m{grid-column:1/3;background:#2f6b78;color:#fff}button:focus-visible{outline:4px solid #ff8a4a;outline-offset:2px}</style></head><body>
+<main><canvas id="c" width="1200" height="700" role="img"></canvas><div id="r"><p id="say" aria-live="polite">You're on a bridge. How's he feeling?</p><div id="g"><button type="button" class="a">Happy</button><button type="button" class="a">Frightened</button><button type="button" class="a">Hungry</button><button type="button" class="a">Can't tell</button><button type="button" id="n" hidden>Stand somewhere else</button><button type="button" id="m" hidden>Let him swim</button></div></div></main>
+<script>
+// One river, 1200 by 700, and one fish, who only ever goes by the clock. He doesn't know about anything else in here: nothing below asks where the pike is.
+// All that changes is which corner you're looking at. All four corners have him in.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),W=1200,H=700,VIEW=[[500,280],[220,280],[220,140],[500,140]],VW=480,
+SEEN=['An orange fish from above, darting about.','The orange fish, darting about. There\'s a long green pike, keeping still.','The orange fish, darting about. There\'s bread on the water.','The orange fish, darting about. There\'s a yellow fish as well, darting about.'],
+TINT=['#f6f1df','#c5dd6a','#f3d9a0','#ffd84d'],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let at=0,said=[],T=0,last=0,moving=!still,asked=true;
+const where=t=>{const q=t*2*Math.PI/9,a=q+.55*Math.sin(3*q);return[600+76*Math.sin(a)+12*Math.sin(5*q),350+44*Math.sin(2*a+.6)]};
+const pal=t=>{const q=t*2*Math.PI/7,a=q+.5*Math.sin(3*q+1);return[850+58*Math.cos(a),232+30*Math.sin(2*a)]};
+function fish(p,t,c,fin,s){const[x,y]=p(t),[x2,y2]=p(t+.02),v=Math.hypot(x2-x,y2-y)/.02,h=Math.atan2(y2-y,x2-x),w=Math.sin(t*(still?1:17))*(.12+Math.min(.42,v/500));
+ g.save();g.translate(x+7,y+11);g.rotate(h);g.scale(s,s);g.fillStyle='#07303b55';g.beginPath();g.ellipse(-2,0,24,8,0,0,7);g.fill();g.restore();
+ g.save();g.translate(x,y);g.rotate(h);g.scale(s,s);g.fillStyle=fin;g.beginPath();g.moveTo(6,-6);g.quadraticCurveTo(-2,-17,-9,-13);g.lineTo(-3,-5);g.moveTo(6,6);g.quadraticCurveTo(-2,17,-9,13);g.lineTo(-3,5);g.fill();
+ g.save();g.translate(-17,0);g.rotate(w);g.beginPath();g.moveTo(2,0);g.quadraticCurveTo(-12,-3,-21,-11);g.quadraticCurveTo(-15,0,-21,11);g.quadraticCurveTo(-12,3,2,0);g.fill();g.restore();
+ g.fillStyle=c;g.beginPath();g.moveTo(25,0);g.bezierCurveTo(18,-11,0,-11,-19,-2);g.lineTo(-19,2);g.bezierCurveTo(0,11,18,11,25,0);g.fill();
+ g.strokeStyle='#ffffff70';g.lineWidth=2.4;g.beginPath();g.moveTo(14,0);g.lineTo(-13,0);g.stroke();g.fillStyle='#1b1210';for(const s of[-1,1]){g.beginPath();g.arc(17,s*4.6,2,0,7);g.fill()}g.restore()}
+function pike(t){const x=352,y=478,h=Math.atan2(350-y,600-x)*.8;g.save();g.translate(x+10,y+15);g.rotate(h);g.fillStyle='#07303b55';g.beginPath();g.ellipse(0,0,92,15,0,0,7);g.fill();g.restore();
+ g.save();g.translate(x,y);g.rotate(h);const w=Math.sin(t*1.3)*.09;g.fillStyle='#4d6a2c';g.save();g.translate(-78,0);g.rotate(w);g.beginPath();g.moveTo(4,0);g.lineTo(-30,-20);g.lineTo(-20,0);g.lineTo(-30,20);g.fill();g.restore();
+ for(const s of[-1,1]){g.beginPath();g.moveTo(38,s*12);g.lineTo(18,s*30);g.lineTo(16,s*12);g.moveTo(-40,s*10);g.lineTo(-60,s*28);g.lineTo(-62,s*8);g.fill()}
+ g.fillStyle='#7c9a3f';g.beginPath();g.moveTo(100,-5);g.quadraticCurveTo(104,0,100,5);g.bezierCurveTo(76,9,66,18,30,18);g.bezierCurveTo(-20,18,-55,11,-80,4);g.lineTo(-80,-4);g.bezierCurveTo(-55,-11,-20,-18,30,-18);g.bezierCurveTo(66,-18,76,-9,100,-5);g.fill();
+ g.fillStyle='#d3dc8e';for(let i=0;i<17;i++){g.beginPath();g.ellipse(48-i*7.4,(i%3-1)*8*(1-i/26),3.6,2,0,0,7);g.fill()}
+ for(const s of[-1,1]){g.fillStyle='#f0d54a';g.beginPath();g.arc(66,s*8.5,4.6,0,7);g.fill();g.fillStyle='#14110c';g.beginPath();g.arc(67.4,s*8.5,2.4,0,7);g.fill()}g.restore()}
+const BREAD=[[318,216,13,0],[352,240,10,1],[290,244,9,2],[338,194,8,.5],[372,212,11,1.6],[306,192,6,2.4],[388,240,6,.9]];
+function bread(t){for(const[x,y,r,o]of BREAD){const b=Math.sin(t*1.5+o*2)*1.6;g.strokeStyle='#bfe3df55';g.lineWidth=2;g.beginPath();g.ellipse(x,y,r*1.9+b,r*1.6+b,0,0,7);g.stroke();g.fillStyle='#b97f3c';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4+o,q=r*(1+.2*Math.sin(k*2.4+o*5));g.lineTo(x+q*Math.cos(a)+b*.5,y+q*.85*Math.sin(a))}g.fill();g.fillStyle='#f6e2b4';g.beginPath();for(let k=0;k<8;k++){const a=k*Math.PI/4+o,q=r*.74*(1+.2*Math.sin(k*2.4+o*5));g.lineTo(x+q*Math.cos(a)+b*.5,y+q*.85*Math.sin(a))}g.fill()}}
+let seed=7;const R=()=>(seed=(seed*16807)%2147483647)/2147483647,STONES=Array.from({length:150},()=>[R()*W,R()*H,7+R()*19,R()*3,R()]);
+function bed(t){g.fillStyle='#1c6f7c';g.fillRect(0,0,W,H);for(const[x,y,r,a,c]of STONES){g.fillStyle=c<.4?'#186572':c<.8?'#237b87':'#2b8590';g.beginPath();g.ellipse(x,y,r,r*.7,a,0,7);g.fill()}
+ g.lineWidth=3;g.lineCap='round';g.strokeStyle='#8fd3d025';for(let i=0;i<26;i++){const y=14+i*27,x=((i*397+t*16)%(W+300))-150;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+45,y-7,x+100+(i%4)*18,y+2);g.stroke()}}
+function trail(t){g.fillStyle='#ff9a5a88';for(let i=1;i<26;i++){const[x,y]=where(t-i*.09);g.beginPath();g.arc(x,y,3.6-i*.1,0,7);g.fill()}}
+function river(t){bed(t);bread(t);pike(t);fish(pal,t,'#ffd84d','#e0a92a',1);if(!moving)trail(t);fish(where,t,'#ff7a35','#e4541e',1.12)}
+function draw(){const all=at>3;g.setTransform(1,0,0,1,0,0);if(!all){const k=W/VW,[x,y]=VIEW[at];g.setTransform(k,0,0,k,-x*k,-y*k)}else{const k=W/900;g.setTransform(k,0,0,k,-150*k,-87*k)}river(T);
+ if(all){g.font='700 30px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif';VIEW.forEach(([x,y],i)=>{const l=x<400,u=y<200,q=0,cx=l?x:x+VW,cy=u?y:y+280,sx=l?1:-1,sy=u?1:-1;g.strokeStyle=TINT[i];g.lineWidth=5;g.lineCap='butt';g.lineJoin='miter';g.beginPath();g.moveTo(cx+sx*225,cy);g.lineTo(cx,cy);g.lineTo(cx,cy+sy*125);g.stroke();
+  const s='“'+said[i]+'”',w=g.measureText(s).width+28,bx=l?x+q:x+VW-q-w,by=u?y-42:y+282;g.fillStyle='#0a2f39';g.fillRect(bx,by,w,40);g.fillStyle=TINT[i];g.textAlign='left';g.fillText(s,bx+14,by+30)})}
+ $('c').setAttribute('aria-label',all?'The whole river. The orange fish is in the middle. There\'s a pike, some bread, a yellow fish, and an empty corner, and you said: '+said.join(', ')+'.':SEEN[at])}
+const say=s=>$('say').textContent=s,keep=e=>{if(document.activeElement===document.body||document.activeElement.hidden||e)(document.querySelector('#g button:not([hidden])')).focus({preventScroll:true})};
+function ask(on){asked=on;for(const b of document.querySelectorAll('.a'))b.hidden=!on;$('n').hidden=on;$('m').hidden=on||!still;$('n').textContent=at>3?'Go round again':at==3?'Look at the whole river':'Stand somewhere else';draw()}
+for(const b of document.querySelectorAll('.a'))b.onclick=()=>{said[at]=b.textContent;ask(false);say(said[at]=='Can\'t tell'?'Can\'t tell. What would tell you?':said[at]+'. How do you know?');keep(1)};
+$('n').onclick=()=>{if(at>3){at=0;said=[];ask(true);say('You\'re on a bridge. How\'s he feeling?')}else if(++at>3){ask(false);say('He swam the same the whole time. You\'re the one who moved.')}else{ask(true);say('Same fish. How\'s he feeling from here?')}keep(1)};
+$('m').onclick=()=>{moving=!moving;$('m').textContent=moving?'Hold him still':'Let him swim';last=0;if(moving)requestAnimationFrame(go);else draw()};
+let live=true,up=0;function go(t){up=0;if(!moving||!live||document.hidden)return;T+=last?Math.min(.05,Math.max(0,(t-last)/1000)):0;last=t;draw();up=requestAnimationFrame(go)}
+const wake=()=>{last=0;if(!up&&moving&&live&&!document.hidden)up=requestAnimationFrame(go)};new IntersectionObserver(e=>{live=e.at(-1).isIntersecting;wake()}).observe($('c'));document.addEventListener('visibilitychange',wake);draw();wake();
+</script></body></html>
