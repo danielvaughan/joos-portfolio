@@ -16,89 +16,114 @@ html,body{margin:0;background:#efe6d2;color:#1d2a44;font:17px/1.35 "Gill Sans","
 canvas{display:block;width:100%;height:auto}
 #below{padding:10px 16px 14px;max-width:960px;margin:auto}
 #say{margin:0;font-weight:700;min-height:52px}#say span{display:block;font-weight:400}
+button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border:0;border-radius:6px;background:#b8322c;color:#fff;cursor:pointer}
 label{display:flex;gap:12px;align-items:center;min-height:44px}
 input{flex:1;min-width:0;height:40px;accent-color:#1d4c96}
 :focus-visible{outline:4px solid #b8322c;outline-offset:2px}
 </style>
 <canvas id="c" width="1920" height="1120" role="img" aria-label="A piece of plain blue knitting."></canvas>
 <div id="below"><p id="say" role="status"></p>
-<label><span>The 1st</span><input id="on" type="range" min="1" max="24" value="24" aria-label="Look back at an earlier morning"><span id="to">Today</span></label></div>
+<label><span>The 1st</span><input id="on" type="range" min="1" max="24" value="24" aria-label="Look back at an earlier morning"><span id="to">Today</span></label>
+<button id="lift" hidden>Lift the felt off</button></div>
 <script>
-// The same blue knitting as the one that takes five years, but every stitch here goes in one morning in
-// December, a patch a day. It goes by the date where you are, and it only knows today and the days before.
-const CHART=`..................r...............................wwwwwwww......................
-...............................................wwwwwwwwwwwwww...................
-..............................................vwwwwwwwwwwwwwww........i.........
-...rrrrrr...................................vvvwwwwwwwwwwwwwwwww..............i.
-.......R.........................t.........vvvvvwwwwwwwwwwwwwwwww...............
-...r...R..................................vvvvvvvwwwwwwwwwwwwwwwww..............
-.......R.r......r.........................xxxxxxxxxxxxxxxxxxxxxxxx........i.....
-.......R.................................xxxxxxxxxxxxxxxxxxxxxxxxxx.............
-.......R..........................t.....xxxxxxxxxxxxxxxxxxxxxxxxxxxx............
-.r.....R.................t..............xxxxxxxxxxxxxxxxxxxxxxxxxxxx...i..i.....
-.......R................................xxxxxxxxxxxxxxxxxxxxxx.xx.xx............
-.......R............................t..xxxxxxxxxxxxxxxxxxxxxxxx..xxxx...........
-.......R...............................xxxxxxxxxxxxxxxxxxxxxxxx...xxx...........
-.......R...............................xxxxxxxxxxxxxxxxx.xxxxx..xxxxx...........
-.......D.d.............................xxxxxxxxxxxxxxxxx.......xxxxxx...........
-.......D.........t.....................xxxxxx.xxxxxxxxx.x......xxxxxx...........
-.......D...............................xxxxx..xxxxxxxx.xx.xxxx.xxxxxx...........
-....d..D...............................xxxxx...x..xxx.xx.xxxxxx.xxxxx...........
-.......D.............t.t........t......xxxxx.......xxxxxxxxxxxxxxxxxx...........
-.....d.D................................xx.x.......xxxxxxxxxxxxxxxxx............
-.......D................................xx..........xxxxxxxxxxxxxxxx............
-.......D................................xxx........xxxxxxxxxxxxxxxxx.........i..
-ddddddddddddqqqq...........t.............xxx.xxxx.xxxxxxxxxxxxxxxxx.............
-.................q..............h....j...............xxxxxxxxxxxxx..............
-.D..D.....D..Q..........................j.xxxxxxxxxxxxxxxxxxxxxxxx..............
-....................................jj.....vvvvvuuuuuuuuuuuuuuuuu...............
-............................................vvvuuuuuuuuuuuuuuuuu...o............
-..........Q...q.........hh.......hh...........vuuuuuuuuuuuuu............ooo.....
-................q..............hh..h.......j...u..uuuuuuuuuu....................
-.....................qq.......hh....jj.......jj...uuuuuuu..u....o....ooo........
-....L.....Q........qq..h.....hh......jj....jj..j......uu....gg......o...o.......
-..................qq....hh..h..........j..jj....jj...gg......go...oo.....oo.....
-.................qq......hh..............jj......jg.g..........o.oo.......oo....
-................q..........h............j..........g............o...........o...
-..............................HH....JJ..........................................
-..............................HK....BB................GG........................
-..................EE....SS................BP....PF....GG..........OO.....ON.....
-..................EE....SS................BP....PP................OO.....NN.....
-....l........a........e........k........b........p........g........o........n...
-llllllmmmmmmaaaaaaeeeeesessssskkkkkkbbbbbbbpppppppfffffgggggccccccccoooonnnnnnnn
-llllllmmmmmmmaaaaaaeeeeesssssskkkkkkkbbbbbbppppppfffffffgggggcccccccconnnnnnnnnn
-llllllmmmmmmaaaaaaeeeeeesssssskkkkkkbbbbbbbppppppfffffffgggcccccccccccnnnnnnnnnn
-llllllmmmmmmmaaaaaaeeeeessssskkkkkkkkbbbbbbppppppffffffffgggccccccccccnnnnnnnnnn`;const M=CHART.split("\n");
+// The same blue knitting, in a sunny window all December. Every morning from the 1st to the 23rd one more bit
+// of felt goes on it, and the felt keeps the sun off. Everything still out in the sun has had the same days of it,
+// so it's all one blue and there's nothing to see. On Christmas Eve the felt comes off, and every bit is as pale as
+// the days it was out. It goes by the date where you are, and it only knows today and the days before.
+const CHART=`edbdeeddcegdefbcbfggffgdiechdecgbddggdifgfddhkjgljiillkljllijjhkkjifbfhfheggaeeb
+hdhddhgdceaaeeebbbggfebgcieeafadeehbffadhiigijkhikllnjlnmmlldljljlgghcegebeffdfd
+cbicbbgfdhbfaiaedddgcffabhafedfegfhiefgfhhfjhijjkklmnnmmnmlnolnkjkiejiegfgehgdbd
+decuwwxuxwedabdeacaaafcbecfbbefabdecbdgjfhigkkjkmkmnpoopoonooolnlkkihifchfgeddeb
+eacfdbabddbfeggebdibbbfcdacgfecfbgdhgfdhdhgjijlljooowwwxvwvuooookmlkfiiihggdheef
+fgafcebalecgbccibdibddaahfebbbccdebicighggkhilllopuvvwvvvxxwvvnplmmjjigehiffhece
+efccebccmeceeahecgcfdfbabedcfceebdehfhjiefhilmloqvxuwwwwuwwvvvvonmmlmggdfhfeggfb
+gegbddbbmdbbccbaeghgadffcbdhffeadefddefgifhklmmqwuxxxvxvxuvxuwxtonjnkjiihegjhebf
+eedbbfeambdggebdfcagdgbgabfddceffdehhdgfhhjmlnouuvuvuxuwwwxwwvuftmhlhilihhgecdff
+abbbbbbcmehafddefcecebchdcdheggbjfcfcfghkikmmnovvvuuvvxuxvtsvvxvghomlkhjhfhkegbd
+gcdabebamehcbefedbdchhbfccghegeefdedehgkdkkknnwvtvttvtvuvvtutuvweffkkkdgffkcfggf
+dedbdcfdofdafdegchbhcccbedhddedheefcdfijklimmptxtvttuuwuwhxvvvwffuomklkjjhifdhei
+dfecadaenbgbeifccffdccgccehceaaeciidhgfhiijknoxuxvtuuvvwxxdegcchwvnnmmjikhfhgegf
+hbfeaaddncbcdacecefcdcdfbbdcfffeceggheiijilmoouvhuwwxwwxwfdgchjdxwoonjligfhkeehf
+fgfgaafbndegdefgceggfgggddfdhcfcdeggfihfjjkkmovhgvxvvxwxhxgwxwwgwwqmmmkhijigfhdd
+fhbfebcdldegchhhhceceggfeddcgfchcedijeeiiklnopwdjexikxwhweuwxvxweuonljhigiffidgd
+gcfgeebdlffhfchbggdagfdedgdedfcegbgceahgkjlnnovilfcbihxxutuwvuwwuvnomjkidjddgfhb
+dfdhaaabpdeffddgjgfdicfdhbdfgcebhhcggjhfjgjlmgwigheghexxutuuxuxxvwpmlmkfghfdbghc
+hcgdcbcboegdedjgeifidgjifigcfeggffhfhghghikknhgbggfhdggvtxtuwwvxuommgkjifjdhheli
+djdhdeacmcdieigfcgffhdcjgaifgieffgidifehijkjknedhgidjdxwwxuwxwtvunlmgkjhiggehihf
+ggajcbdandeikcfgfhhehgheidkdfghghgiififkhiljkmmhwuvugvvxxvxwwwwvomlmgiiikfjhbggi
+chhfcccancbgggiieefiegfbfibijgjeeggdgdfeihkjlidgggahbdgfvwxxxxwqomlljmediighfffh
+uvwvtvvwuuuwsvstughjfijijhihjfiheijidhdhggkhhilmnpvtxwwvwvxwwvopnnlhkhhghgiiijhj
+ecabcbgcfdgcecbgbeifgkhifhiijihfighigihjgikikknmnnnnvuwwsuuvonmnlkkkhhjjlijjihei
+bxwcxwdbbbvvdvwbfijhjfhihighlkkgfidjhjhhhhjhlfiknnmnpoonopnonolklhkhfgihjggihgjh
+fxvfvwdedcuvcwuackhjiigkjehihlijkiegtskkhfgighjjjmlmlnnpnolnmkjljjkiihjjgehgkhii
+gdccaccdeaeacbbbakjkikghihikjhhkihjjifljkjijljjgjklmknmmmlmntsilhdhikikkijgjikii
+acdbccbabdxwaafcajijjhkjvvijijmijiugfajiililiijkuslikjjkkmmkaeljijiljlijsvhhijjg
+aebbacbaahxubadaajklijkfcdkjlikihteuabklkkijhjjjfblfkhkjkjujbbhkkkkjjjlkdaijjiij
+ceceadbhecbfbdeablilhksjabkkjjlsvddgadjkiilliiskfcjkijjkmtcuafhkjgjjiktkackljkim
+aaeevvdddcvwaaaaakjmjvdueahjklucgaaebvtkmlkliuascbhkljlstbgbaakkkklkjtdtbhkiklkm
+fddcuwdfeexxbbcfaljvuaababklmtcebaaabcbvljlttccadgljkmvacaaaauukkjkwudabbbjkjjlk
+afaffegaddabgbefeltadbcbauumuciecebecceetluccabcatslkuaacaceccawjkvcbaadafumljlm
+egcaacbbbaabcccccucabdccbbdvmbebgddaecgcjvabafbbcbettbcebbaccccavvadaaaacacuvkkl
+dbaabacceeabdgcdtchcdfbaafabsaxxdabevwedufdcbfcfgifduadcaaddafeeufgcahedccgfctnk
+llommmjnklkklmkmladebebhacbejbxxgfedxwgdlacdcaicbabhjbxxcbddcegfldbcaeeagbfcdnml
+llmmlmjnnllnmmlmnexxcaffvudemgadfgddgebglfxwbdccwvcanfxxaeebceaalcwwecdbbuweclll
+onmnlnnklmomnmmkmdxxcaaavvdbmbcfddcbdfefncwvbecavwbcmaffbbeadaeancwxdbcectucamnm
+mlnloonknnmmnmmmmceefcbbfgbdlcadbbecdcefnddcccfffdhdneeabedbfdcflfedbcgahgfafnlm
+sstspqqqsqtsqrroqrpqqrrrqqrsssqqpqrpstrrqqqrptsrrsqqrrqsrrqropqqtrrqrpsqrtsrqqpq
+stqvtqqqqtususrqrrtttsssrsqtuttsqsssstqsrrqrsssssqrtssutussrrrttttssrsssrsstrrqr
+vwtvtsrtsuvtvtussuuvutttsstwuvtssqttvuxvsttrttvuwsssstvtvvuutswuxvssvturwtwvvvss
+wwwwvuvwusxwwwvuutxxwwuvuvvwwwxvstvvxwvxuutuwuxxxvttsvvwxxvutuvuuxvvutswwvvwvuuu`;const M=CHART.split("\n");
 const $=i=>document.getElementById(i),C=$("c"),g=C.getContext("2d");
-const BLUE=[31,79,156],HALF=.5,WOOL=[226,220,203],rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
-// What day it is here: 0 before December, 1 to 24 in it, and 24 for the rest of the year after.
+const BLUE=[31,79,156],WOOL=[226,220,203],rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const FELT=[[178,58,46],[46,106,60],[232,220,192],[200,150,44],[109,59,94],[138,141,143]];
+// What day it is here: 0 before December 2026, 1 to 24 in December, and 24 for ever after.
 function opened(now){const m=now.getMonth(),d=now.getDate();if(m===11)return Math.min(d,24);return now.getFullYear()<=2026?0:24}
-let force=null,day=0,shown=null,t0=0;
+const eve=d=>d.getMonth()===11&&d.getDate()===24;
+let force=null,day=0,shown=null,t0=0,lifted=false,lift0=0;
 const now=()=>force||new Date();
 const SW=20,SH=23,X0=160,Y0=64,COLS=80,ROWS=43;
+const piece=ch=>ch.charCodeAt(0)-96;                       // the morning its felt goes on; 24 means never
 function stitch(x,y,c,s){const f=k=>`rgb(${c.map(v=>Math.round(Math.max(0,Math.min(255,v*k)))).join()})`;g.fillStyle=f(.5);g.fillRect(x-SW/2-.5,y-SH/2,SW+1,SH+1);for(const m of[-1,1]){g.save();g.translate(x+m*4.9,y);g.rotate(m*-.42);g.fillStyle=f((m<0?1.07:.93)*s);g.beginPath();g.ellipse(0,0,5.5,13.5,0,0,7);g.fill();g.strokeStyle=f((m<0?.86:.74)*s);g.lineWidth=1.3;g.stroke();g.restore()}}
-// A stitch's day and how pale it goes, from its letter: a to x go all the way, A to X go halfway, a dot never goes.
-const when=ch=>ch==="."?99:(ch.toLowerCase().charCodeAt(0)-96),how=ch=>ch==="."?0:ch===ch.toLowerCase()?1:HALF;
-function draw(upTo,newest){
-  // newest: how far today's patch has got, 0 to 1, so it goes pale while you watch
+const wool=f=>BLUE.map((v,i)=>v+(WOOL[i]-v)*f);
+function draw(v,newest,off,liftK){
   g.fillStyle="#efe6d2";g.fillRect(0,0,1920,1120);
   g.fillStyle="#f8f1de";g.beginPath();g.moveTo(60,0);g.lineTo(900,0);g.lineTo(1230,1120);g.lineTo(390,1120);g.fill();g.beginPath();g.moveTo(980,0);g.lineTo(1820,0);g.lineTo(1920,340);g.lineTo(1920,1120);g.lineTo(1310,1120);g.fill();
   g.fillStyle="rgba(60,40,20,.18)";g.fillRect(X0+6,Y0+8,COLS*SW+6,ROWS*SH-6);g.fillStyle="#16305e";g.fillRect(X0-4,Y0-4,COLS*SW+8,ROWS*SH-4);
-  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const ch=M[r][c],w=when(ch),k=w<upTo?1:w===upTo?newest:0,f=how(ch)*k*(.93+.14*rnd(c,r)),s=.95+.1*rnd(c+9,r+4);
-    stitch(X0+SW/2+c*SW,Y0+9+r*SH,BLUE.map((v,i)=>v+(WOOL[i]-v)*Math.min(1,f)),s)}}
-function words(upTo){const d=now(),date=d.toLocaleDateString("en-GB",{day:"numeric",month:"long"}),left=24-upTo,n=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three"];
-  if(day===0)return["Not yet.","It starts on the first of December. One patch a morning."];
-  if(upTo<day)return[`The ${upTo}${["th","st","nd","rd"][(upTo%10<4&&(upTo<11||upTo>13))?upTo%10:0]} of December.`,"That's how it was then."];
-  if(day<24)return[date+".",`${n[left]} more morning${left>1?"s":""}.`];
-  if(d.getMonth()===11&&d.getDate()===24)return["Christmas Eve.","That's all of it. He's on his way."];
-  if(d.getMonth()===11)return[date+".","Happy Christmas. It was all done on Christmas Eve."];
-  return[date+".","It was finished on Christmas Eve. It starts again on the first of December."]}
-function say(upTo){const[a,b]=words(upTo),key=a+b;if(key===shown)return;shown=key;$("say").innerHTML="";$("say").append(a+" ",Object.assign(document.createElement("span"),{textContent:b}));
-  C.setAttribute("aria-label",upTo>=24?"Knitting in blues and creams: snow on the rooftops of a terrace and a mill chimney at night, and a big moon with a sleigh and a reindeer going across it.":upTo>20?"Blue knitting with snow and rooftops coming through, and something round above them.":upTo>0?`Blue knitting with ${upTo} patches gone pale.`:"A piece of plain blue knitting.")}
-function today(){const d=opened(now());if(d!==day){day=d;$("on").max=Math.max(1,d);$("on").value=d;$("on").disabled=d<2;t0=performance.now();go()}}
-function go(){const v=+$("on").value,upTo=Math.min(v,day);
-  if(upTo===day&&day>0&&day<=24&&now().getMonth()===11){const k=Math.min(1,(performance.now()-t0)/6000);draw(upTo,k*k*(3-2*k));if(k<1)requestAnimationFrame(go)}else draw(upTo,1);
-  say(upTo)}
-$("on").oninput=()=>{t0=-1e9;go()};today();setInterval(today,3e4);
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){const k=piece(M[r][c]);
+    // everything out in the sun has had v mornings. Under the felt it's had k, but that's only drawn once the felt's
+    // coming off, or a stitch's edge would peep out past its felt
+    const f=(off||liftK!=null)?k/24:v/24;stitch(X0+SW/2+c*SW,Y0+9+r*SH,wool(Math.min(1,f*(.96+.08*rnd(c,r)))),.95+.1*rnd(c+9,r+4))}
+  // then the felt, piece by piece: today's comes down while you watch, and on Christmas Eve they lift
+  for(let k=1;k<24;k++){let a=off?0:k<v?1:k===v?newest:0;if(liftK!=null)a=1-Math.min(1,Math.max(0,liftK-(23-k)));if(a<=0)continue;felt(k,a)}}
+function felt(k,a){const col=FELT[k%FELT.length],dk=col.map(v=>v*.62),own=(r,c)=>r>=0&&r<ROWS&&c>=0&&c<COLS&&piece(M[r][c])===k;
+  g.globalAlpha=a;
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!own(r,c))continue;const x=X0+c*SW,y=Y0+r*SH-2,n=rnd(c*3+k,r*7);
+    g.fillStyle=`rgb(${col.map(v=>Math.round(v*(.94+.1*n))).join()})`;g.fillRect(x-1,y-1,SW+2,SH+2)}
+  // blanket stitch round the edge of each bit, in a darker thread
+  g.strokeStyle=`rgb(${dk.join()})`;g.lineWidth=2.2;g.setLineDash([5,6]);g.beginPath();
+  for(let r=0;r<ROWS;r++)for(let c=0;c<COLS;c++){if(!own(r,c))continue;const x=X0+c*SW,y=Y0+r*SH-2,i=3;
+    if(!own(r-1,c)){g.moveTo(x,y+i);g.lineTo(x+SW,y+i)}if(!own(r+1,c)){g.moveTo(x,y+SH-i);g.lineTo(x+SW,y+SH-i)}
+    if(!own(r,c-1)){g.moveTo(x+i,y);g.lineTo(x+i,y+SH)}if(!own(r,c+1)){g.moveTo(x+SW-i,y);g.lineTo(x+SW-i,y+SH)}}
+  g.stroke();g.setLineDash([]);g.globalAlpha=1}
+const N=["","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty","Twenty-one","Twenty-two","Twenty-three"];
+const th=n=>n+["th","st","nd","rd"][(n%10<4&&(n<11||n>13))?n%10:0];
+function words(v,off){const d=now(),date=d.toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+  if(day===0)return["Not yet.","It starts on the first of December. A bit of felt every morning."];
+  if(v<day)return[`The ${th(v)} of December.`,v<24?`${N[v]} bit${v>1?"s":""} of felt on. That's how it was then.`:"The felt came off."];
+  if(day<24)return[date+".",`Today's bit of felt's gone on. ${N[24-day]} more morning${24-day>1?"s":""}.`];
+  if(eve(d)&&!off)return["Christmas Eve.","Twenty-three bits of felt. Lift them off."];
+  if(eve(d))return["Christmas Eve.","Every bit's as pale as the mornings it was out in the sun."];
+  if(d.getMonth()===11)return[date+".","Happy Christmas. The felt came off on Christmas Eve."];
+  return[date+".","The felt came off on Christmas Eve. Every bit's as pale as the mornings it was out."]}
+function say(v,off){const[a,b]=words(v,off),key=a+b;if(key===shown)return;shown=key;$("say").innerHTML="";$("say").append(a+" ",Object.assign(document.createElement("span"),{textContent:b}));
+  C.setAttribute("aria-label",off?"Knitting in blues and creams, shaded like a drawing: a mill chimney and a terrace of roofs with snow on and lit windows, under a big glowing moon with a sleigh and a reindeer going across it.":v>0?`Blue knitting with ${Math.min(v,23)} bits of felt sewn on in red, green, cream, mustard, plum and grey.`:"A piece of plain blue knitting.")}
+function today(){const d=opened(now());if(d!==day){day=d;lifted=day===24&&!eve(now());$("on").max=Math.max(1,d);$("on").value=d;$("on").disabled=d<2;t0=performance.now();go()}}
+function go(){const v=Math.min(+$("on").value,day),off=v===24&&lifted;
+  $("lift").hidden=!(day===24&&!lifted&&v===24);
+  if(lift0){const k=(performance.now()-lift0)/120;draw(v,1,false,k);if(k<25)requestAnimationFrame(go);else{lift0=0;draw(v,1,true)}say(v,true);return}
+  if(v===day&&day>0&&day<24){const k=Math.min(1,(performance.now()-t0)/2500);draw(v,k*k*(3-2*k),off);if(k<1)requestAnimationFrame(go)}else draw(v,1,off);
+  say(v,off)}
+$("lift").onclick=()=>{lifted=true;lift0=performance.now();go()};
+$("on").oninput=()=>{t0=-1e9;lift0=0;go()};today();setInterval(today,3e4);
 </script>
 </html>

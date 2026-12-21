@@ -338,9 +338,9 @@ I've knitted you something. It looks plain, but it's eight different blues, and 
 
 ### There's something in there, by Christmas
 
-![Blue knitting with snow on the rooftops of a terrace and on the top of a mill chimney at night, snow falling, and a big empty blue sky](pictures/by-christmas.png)
+![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
 
-The same blue knitting, but this one doesn't take five years. A bit of it goes pale every morning in December, and it's done on Christmas Eve. I'm not saying what it is. It goes by the date where you are, and it won't show you tomorrow. There's a slider to look back. Real dye won't keep to a calendar like that, so this one's pretend.
+The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. Everything still in the sun has had the same mornings, so it's all one blue. Under the felt, each bit's only had the mornings till its felt went on. So when it comes off, it's a drawing in how many days. It goes by the date where you are, and there's a slider to look back.
 
 [See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
 
