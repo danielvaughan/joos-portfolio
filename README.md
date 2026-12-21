@@ -13,7 +13,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Spectrum tricks](#spectrum-tricks): Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
-- [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
+- [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
 
 ## Watch
@@ -539,6 +539,14 @@ Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. 
 ![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
 
 The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
+
+### A scarf that says something
+
+![A knitted scarf lying on its side, with stripes of blue, black, red, purple, green and turquoise. It says HAPPY CHRISTMAS, four rows of knitting to a letter](pictures/scarf-that-says.png)
+
+Type a name and it turns into stripes. Two stripes make a letter, so you could really knit it, and nobody'd know unless you gave them the key. It'll sing it as well. Same key as Nothing is hid, the Spectrum one. Only one colour at a time, so there's nothing to carry across the back.
+
+[Make it say something](https://danielvaughan.com/joos-portfolio/play/scarf-that-says.html).
 
 ### He's in the wool
 

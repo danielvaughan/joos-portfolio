@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A scarf that says something</title>
+<style>
+body{margin:0;background:#f4ead8;color:#3a2c22;font:17px/1.4 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:620px;margin:auto;padding:12px}
+label{display:block;margin-bottom:4px}input{font:20px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif;width:100%;box-sizing:border-box;padding:8px;border:2px solid #3a2c22;border-radius:6px;background:#fff;text-transform:uppercase}
+button{font:17px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif;min-height:44px;padding:6px 14px;margin:10px 8px 10px 0;border:0;border-radius:6px;background:#0b7486;color:#fff}
+canvas{display:block;width:100%;height:auto}#p{margin:12px 0 0;height:8.4em;overflow:auto;background:#fff;padding:8px;border-radius:6px}
+</style><main>
+<label for="t">What should it say?</label><input id="t" maxlength="24" value="HAPPY CHRISTMAS" autocomplete="off" spellcheck="false">
+<button id="s">Sing it</button><button id="k" aria-pressed="false">Show the letters</button>
+<canvas id="c" width="1200" height="620" role="img" aria-label="A striped scarf. Every letter is two stripes."></canvas>
+<div id="p" tabindex="0" aria-label="The knitting pattern"></div></main>
+<script>
+const ABC=" ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,'",N=["black","blue","red","purple","green","turquoise","yellow","white"],
+C=["#26211f","#2b4aa8","#c0392b","#8e4a9e","#3f8f3a","#3fb0a6","#e3b52c","#f7f2e6"],F=[60,62,64,65,67,69,71,72].map(n=>440*2**((n-69)/12)),
+$=i=>document.getElementById(i),g=$("c").getContext("2d");let show=false,lit=-1,ac,run=0;
+const word=()=>[...$("t").value.toUpperCase().replace(/[\u2018\u2019]/g,"'")].filter(x=>ABC.includes(x)).join("").trim();
+const stripes=w=>[...w].flatMap(x=>{const n=ABC.indexOf(x);return[n>>3,n&7]});
+function draw(){const w=word(),s=stripes(w),W=1200,H=620;g.clearRect(0,0,W,H);
+ const rows=s.length*2,per=Math.min(34,(W-120)/Math.max(rows,1)),x0=(W-per*rows)/2,top=110,ht=490,st=per*1.1;   // the scarf lies on its side: rows go left to right
+ for(let r=0;r<rows;r++){const k=s[r>>1],x=x0+r*per;g.fillStyle=C[k];g.fillRect(x,top,per+.6,ht);
+  g.strokeStyle=k==0?"#ffffff30":"#00000030";g.lineWidth=Math.max(1,per*.09);
+  g.beginPath();for(let y=top;y<top+ht-1;y+=st){g.moveTo(x+per*.1,y);g.lineTo(x+per*.9,Math.min(y+st/2,top+ht));g.lineTo(x+per*.1,Math.min(y+st,top+ht))}g.stroke()}
+ if(show||lit>=0){g.textAlign="center";g.fillStyle="#3a2c22";g.font=Math.min(80,per*4*.95)+"px Georgia";
+  [...w].forEach((x,i)=>{if(show||lit==i){const X=x0+(i*4+2)*per;g.fillText(x,X,90)}});}
+ if(lit>=0){g.strokeStyle="#3a2c22";g.lineWidth=6;g.strokeRect(x0+lit*4*per,top-3,per*4,ht+6)}
+ let out=[],i=0;while(i<s.length){let j=i;while(j<s.length&&s[j]==s[i])j++;out.push((j-i)*2+" "+N[s[i]]);i=j}
+ $("p").textContent=w?`Cast on 40 stitches. Knit every row: ${out.join(", ")}. Cast off. That's ${rows} rows. Every letter is four rows: two of its first colour, two of its second. Go round again for a longer one.`:"Type something with letters or numbers in.";
+ $("c").setAttribute("aria-label",w?`A striped scarf that says ${w}. The stripes are ${out.join(", ")}.`:"No scarf yet")}
+function sing(){const w=word();if(!w)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const me=++run,L=.13;let t=ac.currentTime+.05,t0=t;
+ [...w].forEach((x,i)=>{setTimeout(()=>{if(me==run){lit=i;draw()}},(t-t0)*1000);if(x!=" ")for(const k of stripes(x)){const o=ac.createOscillator(),v=ac.createGain();o.type="triangle";o.frequency.value=F[k];
+  v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.25,t+.01);v.gain.linearRampToValueAtTime(0,t+L);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+L);t+=L}else t+=2*L});
+ setTimeout(()=>{if(me==run){lit=-1;draw()}},(t-t0)*1000)}
+$("t").oninput=()=>{run++;lit=-1;draw()};$("s").onclick=sing;$("k").onclick=()=>{show=!show;$("k").textContent=show?"Hide the letters":"Show the letters";$("k").setAttribute("aria-pressed",show);draw()};draw();
+</script></html>
