@@ -8,7 +8,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 ## What's here
 
-- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees
+- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star
 - [Play](#play): Yellow and Cyan, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet
@@ -67,6 +67,14 @@ Eighteen people at the cinema, and you're the screen. You can't see the film. Yo
 You get a partridge every day, in the song. That's twelve. And they don't like heights. Perdix invented the saw, and then he got turned into a partridge. It's in Ovid. The rest of it's me.
 
 [Start at the first day](https://danielvaughan.com/joos-portfolio/play/partridge.html).
+
+### Venus draws a star
+
+![Big orange loops like a flower, with five white dots in the middle joined into a five-pointed star](pictures/venus-draws-a-star.png)
+
+Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
+
+[Watch it](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
 
 ## Play
 
