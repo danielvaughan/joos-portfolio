@@ -394,9 +394,9 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 ### The same dance
 
-![Twelve stick people in two rows doing an arm dance, the first one in green and the rest copying in red](pictures/the-same-dance.png)
+![Two lines of stick people doing an arm dance, the first of each in green and the rest copying in red, under the question: would you give the steps names?](pictures/the-same-dance.png)
 
-Twelve people pass a dance along, each copying the one before. Make them careful or wobbly, and see if the last one's still doing it. Slide it to Wobbly. Then give the steps names, and try it again.
+Two lines of twelve pass a dance along, with the same wobbles. In one, the steps have names. Would you give them names? Start careful. Then slide it towards Wobbly, a bit at a time.
 
 [Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
 

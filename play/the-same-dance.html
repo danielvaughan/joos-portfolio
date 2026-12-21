@@ -9,30 +9,33 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=
 </script>
 <style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:16px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:640px;margin:auto}
 canvas{display:block;width:100%;height:auto}#row{padding:4px 16px 12px;display:grid;gap:8px}label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:700}
-label.t{grid-template-columns:auto 1fr}input[type=range]{width:100%;accent-color:#c0462c}#say{margin:0;min-height:2.8em}
+label.t{grid-template-columns:auto 1fr}input[type=range]{width:100%;accent-color:#c0462c}#say{margin:0;min-height:2.8em}h1{font-size:20px;margin:10px 16px 0}
 button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#2b2420;color:#f6efe0;cursor:pointer;justify-self:start}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}</style></head><body><div id="w">
-<canvas id="c" width="640" height="350" role="img" aria-label="Twelve stick people in two rows doing the same arm dance, each one copying the person before them"></canvas>
+<h1 id="q">Would you give the steps names?</h1><canvas id="c" width="640" height="330" role="img" aria-label="Two lines of twelve stick people doing the same arm dance, each copying the one before with the same wobbles; in the second line the steps have names. The first one's dance is drawn faintly behind the last in each line"></canvas>
 <div id="row"><p id="say" aria-live="polite"></p>
-<label>Careful<input id="wob" type="range" min="0" max="40" value="6" aria-label="How much each person wobbles when they copy">Wobbly</label>
-<label class="t"><input id="names" type="checkbox"> The steps have names</label>
+<label>Careful<input id="wob" type="range" min="0" max="40" value="4" aria-label="How much each person wobbles when they copy">Wobbly</label>
 <button id="again" type="button">A new line of people</button></div></div>
 <script>
 // Twelve people. The first one knows the dance: eight counts, an angle for each arm on each count (0 is down by your side, 180 is straight up).
-// Everybody after copies the one before, with a wobble. With names on, whatever they do comes out as the nearest step: down, low, out, high, up.
-const c=document.getElementById('c'),g=c.getContext('2d'),say=document.getElementById('say'),wob=document.getElementById('wob'),names=document.getElementById('names');
+// Everybody after copies the one before, with a wobble. Both lines get exactly the same wobbles. In the second, whatever they do comes out as the nearest step: down, low, out, high, up.
+// The first one's dance is drawn faintly behind the last one in each line.
+const c=document.getElementById('c'),g=c.getContext('2d'),say=document.getElementById('say'),wob=document.getElementById('wob');
 const D0=[[180,0],[135,45],[90,90],[45,135],[0,180],[45,135],[90,90],[135,45]],N=12,STEP=45;
 let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
 let noise=[];function newLine(){noise=[...Array(N)].map(()=>D0.map(()=>[gauss(),gauss()]));work()}
-let line=[];function work(){const w=+wob.value;line=[D0];for(let i=1;i<N;i++){line.push(line[i-1].map((p,k)=>p.map((a,s)=>{let v=a+w*noise[i][k][s];if(names.checked)v=Math.round(v/STEP)*STEP;return Math.max(-20,Math.min(200,v))})))}
-  const out=line[N-1].reduce((t,p,k)=>t+Math.abs(p[0]-D0[k][0])+Math.abs(p[1]-D0[k][1]),0)/16;
-  say.textContent=out<.5?"The last one's doing exactly the first one's dance.":`The last one's out by ${Math.round(out)} degrees, on average.`}
+let lines=[];function run(named){const w=+wob.value,L=[D0];for(let i=1;i<N;i++){L.push(L[i-1].map((p,k)=>p.map((a,s)=>{let v=a+w*noise[i][k][s];if(named)v=Math.round(v/STEP)*STEP;return Math.max(-20,Math.min(200,v))})))}return L}
+const off=L=>L[N-1].reduce((t,p,k)=>t+Math.abs(p[0]-D0[k][0])+Math.abs(p[1]-D0[k][1]),0)/16;
+function work(){lines=[run(false),run(true)];const a=Math.round(off(lines[0])),b=Math.round(off(lines[1]));
+  say.textContent=`The last one's out by ${a} degrees without names, and ${b} with them.`}
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=null,count=0;
-function man(x,y,arms,first){g.strokeStyle='#2b2420';g.lineWidth=3;g.lineCap='round';g.beginPath();g.arc(x,y-48,11,0,7);g.moveTo(x,y-37);g.lineTo(x,y+20);g.moveTo(x,y+20);g.lineTo(x-17,y+56);g.moveTo(x,y+20);g.lineTo(x+17,y+56);g.stroke();
-  g.strokeStyle=first?'#2f7d4a':'#c0462c';g.lineWidth=4;g.beginPath();for(const[s,a]of[[-1,arms[0]],[1,arms[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26);g.lineTo(x+s*38*Math.sin(r),y-26+38*Math.cos(r))}g.stroke()}
-function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,640,350);g.font='14px sans-serif';g.textAlign='center';
-  for(let i=0;i<N;i++){const x=56+(i%6)*105,y=96+Math.floor(i/6)*160;man(x,y,line[i][count],i===0);g.fillStyle='#5a4c44';g.fillText(i?String(i+1):'first',x,y+76)}
-  g.textAlign='left';g.fillStyle='#2b2420';g.font='bold 16px sans-serif';g.fillText('count '+(count+1),12,22)}
+function man(x,y,arms,first,ghost){const k=.62;g.lineCap='round';if(ghost){g.strokeStyle='rgba(47,125,74,.35)';g.lineWidth=5;g.beginPath();for(const[s,a]of[[-1,ghost[0]],[1,ghost[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26*k);g.lineTo(x+s*38*k*Math.sin(r),y-26*k+38*k*Math.cos(r))}g.stroke()}
+  g.strokeStyle='#2b2420';g.lineWidth=2.5;g.beginPath();g.arc(x,y-48*k,11*k,0,7);g.moveTo(x,y-37*k);g.lineTo(x,y+20*k);g.moveTo(x,y+20*k);g.lineTo(x-17*k,y+56*k);g.moveTo(x,y+20*k);g.lineTo(x+17*k,y+56*k);g.stroke();
+  g.strokeStyle=first?'#2f7d4a':'#c0462c';g.lineWidth=3.5;g.beginPath();for(const[s,a]of[[-1,arms[0]],[1,arms[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26*k);g.lineTo(x+s*38*k*Math.sin(r),y-26*k+38*k*Math.cos(r))}g.stroke()}
+function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,640,330);g.textAlign='center';
+  for(let r=0;r<2;r++){const y=110+r*150;g.textAlign='left';g.fillStyle='#2b2420';g.font='bold 15px sans-serif';g.fillText(r?'The steps have names':'No names',12,y-62);g.textAlign='center';g.font='13px sans-serif';
+    for(let i=0;i<N;i++){const x=28+i*53;man(x,y,lines[r][i][count],i===0,i===N-1?D0[count]:null);g.fillStyle='#5a4c44';g.fillText(i?String(i+1):'first',x,y+52)}}
+  g.textAlign='right';g.fillStyle='#2b2420';g.font='bold 15px sans-serif';g.fillText('count '+(count+1),628,22)}
 function tick(n){if(t0===null)t0=n;const k=Math.floor((n-t0)/500)%8;if(k!==count||n===t0){count=k;draw()}requestAnimationFrame(tick)}
-wob.oninput=names.onchange=()=>{work();draw()};document.getElementById('again').onclick=()=>{newLine();draw()};
+wob.oninput=()=>{work();draw()};document.getElementById('again').onclick=()=>{newLine();draw()};
 newLine();if(still){count=2;draw()}else{draw();requestAnimationFrame(tick)}
 </script></body></html>
