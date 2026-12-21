@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Find him in the dark</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#120b10;color:#f4ead8;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:560px;margin:auto}canvas{display:block;width:100%;height:auto}
+#r{padding:6px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-height:52px;border:0;background:#0b7486;color:#fff;cursor:pointer;touch-action:manipulation}.d button{background:#3b2a36}button:focus-visible{outline:4px solid #f0c64a;outline-offset:2px}#u{grid-column:2}#l{grid-column:1}.d{margin-bottom:8px}.t{grid-template-columns:1fr 1fr}</style>
+<main><canvas id="c" width="1120" height="620" role="img" aria-label="A dark room"></canvas><div id="r"><p id="say" aria-live="polite">Percy's in here somewhere. Shut your eyes. Listen to the sounds first, then start.</p>
+<div class="g d"><button id="u">Forward</button><button id="l">Left</button><button id="d">Back</button><button id="ri">Right</button></div>
+<div class="g t"><button id="s">Start</button><button id="h">Hear the sounds</button><button id="v" aria-pressed="false" style="grid-column:1/3">See the sounds as well</button></div></div></main>
+<script>
+const PERCY=['........................................', '.....#...#..............................', '.....##.##............................##', '.....#####...........................##.', '.....#####...........................#..', '.....#####..........................##..', '......####..........................#...', '......#####.........................#...', '......########.....................##...', '.......###############.............#....', '.......#################..........##....', '.......####################......##.....', '........#####################...##......', '........#########################.......', '........#######################.........', '........#######################.........', '........###..###........###..###........', '........###..###........###..###........', '........##...##.........##...##.........', '........##...##.........##...##.........'];
+// He's on a 7 by 7 floor. The call goes UP if he's to the right, DOWN if he's to the left, and stays level if he's straight ahead or behind. Quicker is nearer. It leans to one ear too, but you never need that.
+const $=i=>document.getElementById(i),g=$("c").getContext("2d"),N=7;let ac,me,cat,on=false,see=false,lit=false,path=[],timer,busy=0,best=0,flash=0;
+const dist=()=>Math.abs(me.x-cat.x)+Math.abs(me.y-cat.y),side=()=>Math.sign(cat.x-me.x),gap=d=>.24+.09*d;
+function tone(c,out,t,f0,f1,len,vol,type="triangle",pan=0){const o=c.createOscillator(),v=c.createGain(),p=c.createStereoPanner();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+len);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(vol,t+.015);v.gain.setValueAtTime(vol,t+len-.03);v.gain.linearRampToValueAtTime(0,t+len);p.pan.value=pan;o.connect(v).connect(p).connect(out);o.start(t);o.stop(t+len)}
+const call=(c,t,s)=>tone(c,c.destination,t,s>0?400:s<0?800:565,s>0?800:s<0?400:565,.17,.3,"triangle",s*.6);
+const step=t=>tone(ac,ac.destination,t,150,90,.05,.35,"triangle"),bump=t=>{tone(ac,ac.destination,t,75,55,.2,.6,"square");tone(ac,ac.destination,t+.09,60,50,.14,.4,"square")};
+function purr(t){for(let i=0;i<44;i++)tone(ac,ac.destination,t+i*.045,i%24<12?95:80,60,.04,.5,"sawtooth")}
+function wake(){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}
+function loop(){clearTimeout(timer);if(!on)return;call(ac,ac.currentTime+.02,side());flash=1;draw();setTimeout(()=>{flash=0;draw()},120);timer=setTimeout(loop,gap(dist())*1000)}
+function place(){me={x:3,y:6};do cat={x:Math.random()*N|0,y:Math.random()*N|0};while(dist()<4);best=dist();path=[{...me}]}
+function start(){wake();clearTimeout(timer);busy++;lit=false;on=true;place();$("s").textContent="Start again";say("Up is right, down is left, level is straight ahead or behind. Quicker is nearer.");timer=setTimeout(loop,300);draw()}
+const say=s=>$("say").textContent=s;
+function move(dx,dy){if(!on)return;const x=me.x+dx,y=me.y+dy,t=ac.currentTime+.01;clearTimeout(timer);
+ if(x<0||y<0||x>=N||y>=N){bump(t);say("That's the wall.");timer=setTimeout(loop,420);return}
+ me={x,y};path.push({...me});step(t);if(dist()==0){on=false;lit=true;purr(t+.1);const n=path.length-1;say(`There he is! ${n} steps${n==best?", and you couldn't have done it in fewer.":`. The quickest way was ${best}.`}`);draw();return}
+ say("");timer=setTimeout(loop,220);draw()}
+async function teach(){wake();clearTimeout(timer);const was=on,k=++busy;on=false;const w=ms=>new Promise(r=>setTimeout(r,ms));
+ for(const[s,q,n,far]of[["He's to the left.",-1,3],["He's to the right.",1,3],["He's straight ahead, or behind.",0,3],["He's a long way off.",0,3,10],["He's very near.",0,6,1]]){const d=far||4;if(k!=busy)return;say(s);await w(900);for(let i=0;i<n;i++){if(k!=busy)return;call(ac,ac.currentTime+.02,q);await w(gap(d)*1000)}await w(400)}
+ if(k!=busy)return;say("That's you, taking a step.");await w(700);step(ac.currentTime+.01);await w(800);if(k!=busy)return;say("And that's the wall.");await w(700);bump(ac.currentTime+.01);await w(900);if(k!=busy)return;say(was?"Off you go.":"That's all of them. Press Start.");if(was){on=true;loop()}}
+function draw(){g.fillStyle=lit?"#e9d3a4":"#120b10";g.fillRect(0,0,1120,620);
+ if(lit){const S=78,X=x=>287+x*S+39,Y=y=>37+y*S+39;for(let y=0;y<N;y++)for(let x=0;x<N;x++){g.fillStyle=(x+y)%2?"#c98f5a":"#d8a673";g.fillRect(287+x*S,37+y*S,S,S)}
+  g.strokeStyle="#0b7486";g.lineWidth=12;g.lineJoin=g.lineCap="round";g.beginPath();path.forEach(p=>g.lineTo(X(p.x),Y(p.y)));g.stroke();g.fillStyle="#0b7486";g.beginPath();g.arc(X(3),Y(6),17,0,7);g.fill();
+  const q=5,w=Math.max(...PERCY.map(r=>r.length));g.fillStyle="#2a1712";PERCY.forEach((r,j)=>[...r].forEach((c,i)=>{if(c!=" "&&c!=".")g.fillRect(X(cat.x)-w*q/2+i*q,Y(cat.y)+30-(PERCY.length-j)*q,q+.4,q+.4)}))}
+ else if(see&&on&&cat){const s=side(),d=dist();g.fillStyle=flash?"#f0c64a":"#5d4a30";g.beginPath();const y=230;if(s){g.moveTo(560+s*150,y);g.lineTo(560-s*90,y-110);g.lineTo(560-s*90,y+110)}else g.rect(430,y-40,260,80);g.fill();
+  for(let i=0;i<12;i++){g.fillStyle=i<13-d?"#f0c64a":"#33242c";g.fillRect(212+i*59,470,45,45)}}
+ $("c").setAttribute("aria-label",lit?"The light's on. A chequered floor, the way you walked, and Percy at the end of it.":"A dark room")}
+$("u").onclick=()=>move(0,-1);$("d").onclick=()=>move(0,1);$("l").onclick=()=>move(-1,0);$("ri").onclick=()=>move(1,0);$("s").onclick=start;$("h").onclick=teach;$("v").onclick=()=>{see=!see;$("v").setAttribute("aria-pressed",see);$("v").textContent=see?"Only the sounds":"See the sounds as well";draw()};
+addEventListener("keydown",e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&on){e.preventDefault();move(...m)}});draw();
+// for the check: what's coming out of the speaker now, squashed to one ear
+async function hear(){const c=new OfflineAudioContext(1,48000*2.6,48000);for(let t=.05;t<2.4;t+=gap(dist()))call(c,t,side());return Array.from((await c.startRendering()).getChannelData(0)).map(v=>Math.round(v*9999))}
+</script></html>

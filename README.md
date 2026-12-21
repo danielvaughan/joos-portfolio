@@ -12,7 +12,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
-- [Meet somebody](#meet-somebody): Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
+- [Meet somebody](#meet-somebody): Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
 
@@ -435,6 +435,14 @@ Two lines of twelve pass a dance along, with the same wobbles. In one, the steps
 ## Meet somebody
 
 There's somebody in all of these, and they know you're there.
+
+### Find him in the dark
+
+![A chequered floor from above with the light on. A teal line shows somebody's way across it, and at the end of it there's a dark brown cat](pictures/find-him-in-the-dark.png)
+
+Shut your eyes. Percy's in here somewhere, and you've only got your ears. The light goes on when you find him. I had a computer play it with only the sound, in one ear. It found him 25 times out of 25. You can see the sounds instead, if you can't hear them.
+
+[Find him](https://danielvaughan.com/joos-portfolio/play/find-him-in-the-dark.html).
 
 ### Hold on
 
