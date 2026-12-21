@@ -14,7 +14,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Try it](#try-it): Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
-- [Look](#look): Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
+- [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
 
 ## Watch
 
@@ -623,6 +623,14 @@ They've all got two ears. Count them. It's hundreds of years old. It's on a cave
 ## Look
 
 Pictures. They don't do anything. Two of them are real Spectrum screens, and you can load those.
+
+### Ten panels
+
+![Ten tall pictures side by side with a red thread running through them all: Venus's path over dark roofs, a cup of tea the right way up in an upside-down kitchen, three hares, a grey scarf, two shoes on the stairs, two mittens, somebody playing a game on a telly, a person dancing with a hat stand, two eyes in the dark, and a house with a light on](pictures/ten-panels.png)
+
+It's a folding screen, and it's one day. It starts before it's light. Follow the red thread, and touch one to look closer. They're ten things I'd want in front of me every day. Most of them are other things on this wall. The scarf's twenty days of August.
+
+[Look closer](https://danielvaughan.com/joos-portfolio/play/ten-panels.html).
 
 ### Where've you been?
 
