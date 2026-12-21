@@ -24,7 +24,7 @@ Little films. Put the sound on.
 
 ![A Spectrum screen. On the left is a white page with music running down it instead of across, and little shoe prints next to the notes. One line of it is lit up yellow. On the right are two dancers from behind on a red and yellow floor, a man in a tall hat in blue and a woman in a long skirt in yellow, and he's lifting her up with her arms in the air](pictures/its-a-dance.png)
 
-You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. First it's the old tune and their feet. Then all four parts of the carol come in, on one speaker, and I found every note of the bass in the sound.
+You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. Your left foot goes out first. Look at their shoes, not the page.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap).
 
@@ -116,7 +116,7 @@ There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd 
 
 ![A black screen saying WHOSE TUNE IS IT? in yellow, with four white drawings: a cat, a teapot, a sofa and a horse, numbered 1 to 4](pictures/whose-tune.png)
 
-The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot, the sofa or the horse? Put the sound on. I listened back to all four with a computer, and at least 35 of the 40 notes were right every time. The wrong ones never fitted better than 12. The two most alike are the teapot and the sofa, and I'd have said the teapot and Percy.
+The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot, the sofa or the horse? Put the sound on. I thought the teapot and Percy would be the two you'd muddle. I was wrong.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whose-tune), [get the tape](tapes/whose-tune.tap).
 
@@ -208,7 +208,7 @@ A Spectrum, doing things I didn't think it could.
 
 ![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom, three coloured bars show how loud each voice is](pictures/three-voices.png)
 
-Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. It's the same program both ways, with one clock. A go takes 11.78 seconds on the speaker and 11.78 on the chip. If you've got a real one it needs to be a 128.
+Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. I like the speaker better in some places. If you've got a real one it needs to be a 128.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
 
@@ -216,7 +216,7 @@ Dez's theme for Dalex After Hours again. It starts off on one speaker that's onl
 
 ![A Spectrum screen with the light on. A yellow chequered floor from above, a turquoise line showing the way somebody walked, and a black cat standing at the end of it](pictures/find-him-spectrum.png)
 
-The same game on a machine with one speaker, so there's no left ear and right ear. Up means he's to the right, down means he's to the left. Quicker is nearer. Shut your eyes. A computer that could only hear the Spectrum found him every time. If you can't hear it, press See and it draws the sounds.
+The same game on a machine with one speaker, so there's no left ear and right ear. If his call goes up he's to the right, and if it goes down he's to the left. Shut your eyes. If you can't hear it, press See and it draws his calls.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?find-him-spectrum), [get the tape](tapes/find-him-spectrum.tap).
 
@@ -224,7 +224,7 @@ The same game on a machine with one speaker, so there's no left ear and right ea
 
 ![A black Spectrum screen headed NOTHING IS HID, with a patchwork of coloured squares under it in blue, red, purple, green, turquoise, yellow and white. White letters are coming up out of the squares from the top, saying EIGHT COLOURS IN MY KNITTING BAG. Under the patchwork is the key, every letter with its two colours](pictures/nothing-is-hid.png)
 
-It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. Then you can type your own. Put the sound on. I read all 256 squares back out of a picture of the screen using only the colours, and all 410 notes out of the sound.
+It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. Then you can type your own. Put the sound on. The first two squares are black and then turquoise. Find those two in the key, and you've got the first letter.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?nothing-is-hid), [get the tape](tapes/nothing-is-hid.tap).
 
@@ -316,7 +316,7 @@ How things work. Push them and see.
 
 ![A lake with a red gate on each side and mountains behind. Under it hang twelve coloured strings, a string for every fifty winters, with a knot for every winter the lake froze. Eleven are nearly solid with knots. The last one's mostly bare](pictures/can-he-get-across.png)
 
-There's a lake in Japan, and when it freezes, a god walks over it to see his wife. They've been writing it down since 1443. Tie a knot every winter it freezes, and say when you think something's changed. The pale loops are winters where nobody's note survives. The knots at the bottom of each string are its total, the way the Inca tied numbers: tens at the top, ones underneath. It stops at 2020 because the list does.
+There's a lake in Japan, and when it freezes, a god walks over it to see his wife. They've been writing it down since 1443. Every winter it freezes gets a knot. Say when you think it's stopped freezing the way it did. The pale loops are winters where nobody's note survives. The knots at the bottom of each string are its total, the way the Inca tied numbers: tens at the top, ones underneath. It stops at 2020 because the list does.
 
 [Tie the knots](https://danielvaughan.com/joos-portfolio/play/can-he-get-across.html).
 
@@ -324,7 +324,7 @@ There's a lake in Japan, and when it freezes, a god walks over it to see his wif
 
 ![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
 
-Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. I showed the pictures to two computers. They both said tired for tired. For late, one said running and one said skipping. Only one of them got creeping. The other one said marching.
+Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
 
 [Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
 
@@ -488,15 +488,15 @@ There's a fish. How's he feeling? Then go and stand somewhere else, and have ano
 
 ![A chequered floor from above with the light on. A teal line shows somebody's way across it, and at the end of it there's a dark brown cat](pictures/find-him-in-the-dark.png)
 
-Shut your eyes. Percy's in here somewhere, and you've only got your ears. The light goes on when you find him. I had a computer play it with only the sound, in one ear. It found him 25 times out of 25. You can see the sounds instead, if you can't hear them.
+Shut your eyes. Percy's in here somewhere, and you've only got your ears. The light goes on when you find him. You can see the sounds instead, if you can't hear them.
 
 [Find him](https://danielvaughan.com/joos-portfolio/play/find-him-in-the-dark.html).
 
 ### Hold on
 
-![Two wavy threads, a pink one and a blue one, going along together. In a pink patch the pink thread goes wild and jagged. In a yellow patch, where somebody's holding on, it settles back onto the blue one, which has been steady the whole way](pictures/hold-on.png)
+![Two wavy threads, a pink one and a blue one, going along together. Then the pink thread goes wild and jagged. Then there's a pale sleeve round the two of them, where somebody's holding on, and they go along together again, both a bit shaky](pictures/hold-on.png)
 
-There's two of you. You're the blue one. When it hurts, hold her hand. You don't have to do anything else. The threads are sums I made up to show what a study said. It isn't a proof of anything.
+There's two of you. You're the blue one. The threads are sums I made up. It isn't a proof of anything.
 
 [Hold her hand](https://danielvaughan.com/joos-portfolio/play/hold-on.html).
 
@@ -616,7 +616,7 @@ The side of the tree's the side of his beard. The bottom of the tree's the top o
 
 ![A knitted scarf lying on its side, with stripes of blue, black, red, purple, green and turquoise. It says HAPPY CHRISTMAS, four rows of knitting to a letter](pictures/scarf-that-says.png)
 
-Type a name and it turns into stripes. Two stripes make a letter, so you could really knit it, and nobody'd know unless you gave them the key. It'll sing it as well. Same key as Nothing is hid, the Spectrum one. Only one colour at a time, so there's nothing to carry across the back.
+Type a name and it turns into stripes. Two stripes make a letter, so you could really knit it, and nobody'd know unless you gave them the key. It'll sing it as well. Same key as Nothing is hid, the Spectrum one. If a letter's two stripes are the same colour, they look like one fat one.
 
 [Make it say something](https://danielvaughan.com/joos-portfolio/play/scarf-that-says.html).
 
@@ -751,8 +751,8 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `three-voices.tap` | `ad1be9ff2ff7e3b0297b665a347e930edfdd607e642be635171e7e0718f0c451` |
-| `whose-tune.tap` | `7d341037c7daf5fd8693ba967770adcb8e3e99367bdd58622f969fcbb2abb11d` |
-| `find-him-spectrum.tap` | `68a2bf310982f9b06598990a98ced33397eab88fa1e6a7da6b27db43d5044436` |
+| `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
+| `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
 | `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
 | `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |

@@ -24,7 +24,7 @@ function draw(){const w=word(),s=stripes(w),W=1200,H=620;g.clearRect(0,0,W,H);
   [...w].forEach((x,i)=>{if(show||lit==i){const X=x0+(i*4+2)*per;g.fillText(x,X,90)}});}
  if(lit>=0){g.strokeStyle="#3a2c22";g.lineWidth=6;g.strokeRect(x0+lit*4*per,top-3,per*4,ht+6)}
  let out=[],i=0;while(i<s.length){let j=i;while(j<s.length&&s[j]==s[i])j++;out.push((j-i)*2+" "+N[s[i]]);i=j}
- $("p").textContent=w?`Cast on 40 stitches. Knit every row: ${out.join(", ")}. Cast off. That's ${rows} rows. Every letter is four rows: two of its first colour, two of its second. Go round again for a longer one.`:"Type something with letters or numbers in.";
+ $("p").textContent=w?`Cast on 40 stitches. Knit every row: ${out.join(", ")}. Cast off. That's ${rows} rows. Every letter is four rows: two of its first colour, two of its second. If they're the same colour, it's one fat stripe. Go round again for a longer one.`:"Type something with letters or numbers in.";
  $("c").setAttribute("aria-label",w?`A striped scarf that says ${w}. The stripes are ${out.join(", ")}.`:"No scarf yet")}
 function sing(){const w=word();if(!w)return;ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();const me=++run,L=.13;let t=ac.currentTime+.05,t0=t;
  [...w].forEach((x,i)=>{setTimeout(()=>{if(me==run){lit=i;draw()}},(t-t0)*1000);if(x!=" ")for(const k of stripes(x)){const o=ac.createOscillator(),v=ac.createGain();o.type="triangle";o.frequency.value=F[k];

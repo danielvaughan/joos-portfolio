@@ -7,28 +7,29 @@ window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
 new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
 </script>
 <style>*{box-sizing:border-box}body{margin:0;background:#faf6ec;color:#2b1a18;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto}
-#r{padding:6px 16px 14px}#say{margin:0 0 8px;min-height:1.4em;font-weight:700}button{font:inherit;font-weight:700;width:100%;min-height:72px;border:0;background:#286eaa;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button.on{background:#f0c64a;color:#2b1a18}button:focus-visible{outline:4px solid #c4402a;outline-offset:2px}</style>
+#r{padding:6px 16px 14px}#say{margin:0 0 8px;min-height:1.4em;font-weight:700}button{font:inherit;font-weight:700;width:100%;min-height:72px;border:0;background:#286eaa;color:#fff;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}button.on{background:#7a3f68}button:focus-visible{outline:4px solid #c4402a;outline-offset:2px}</style>
 <main><canvas id="c" width="1200" height="560" role="img" aria-label="Two wavy threads going along, a pink one and a blue one. You're the blue one."></canvas>
-<div id="r"><p id="say" aria-live="polite">You're the blue one.</p><button id="b" type="button">Hold her hand</button></div></main>
+<div id="r"><p id="say" aria-live="polite">You're the blue one.</p><button id="b" type="button">Take her hand</button></div></main>
 <script>
-// Two people as two wobbly lines, from two_threads.py. Each has a speed of its own and listens to the other a bit. When it hurts, pink gets
-// thrown about and can't listen. Holding on makes them listen harder and hurts a bit less: I told it that, because that's what the study said.
-const $=i=>document.getElementById(i),g=$("c").getContext("2d"),DT=.01,LEN=1100;let a=0,b=.35,kick=0,n=0,hurt=false,hold=false,held=0,next=600,H=[],said="";
+// Two people as two wobbly lines, from two_threads.py. Each has a speed of its own and listens to the other a bit. When it hurts, pink gets thrown about and can't listen.
+// Holding on makes them listen harder and takes some of it off her: I told it that, because that's what the study said. Some of what she gets comes through to you as well: that's only me.
+// It stops when it stops. Nothing you do makes it sooner, and nothing here says well done.
+const $=i=>document.getElementById(i),g=$("c").getContext("2d"),DT=.01,LEN=1100;let a=0,b=.35,ka=0,kb=0,n=0,hurt=false,hold=false,end=0,next=700,H=[],said="",was=false;
 const gauss=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random());
-function step(){n++;if(!hurt&&n>=next){hurt=true;held=0}
- if(hurt){held=hold?held+1:Math.max(0,held-2);if(held>900){hurt=false;next=n+800}}
- const w=hold?1:0,lis=.9*(1-hurt*.95)+3.4*w;kick+=-kick*DT*3+(hurt?1-.62*w:0)*gauss()*Math.sqrt(DT)*9;
- a+=DT*(6+kick+lis*Math.sin(b-a));b+=DT*(6.5+lis*Math.sin(a-b));H.push([a,b,kick,hurt,hold]);if(H.length>LEN)H.shift()}
-function tell(){const s=hurt?(hold?(held>250?"That's it. You only have to stay.":"You've got her."):"It hurts."):(n<600?"You're the blue one.":hold?"It's gone off. You can let go.":"It's gone off for a bit.");if(s!=said)$("say").textContent=said=s}
+function step(){n++;if(!hurt&&n>=next){hurt=true;was=true;end=n+1400+Math.random()*900}else if(hurt&&n>=end){hurt=false;next=n+1100+Math.random()*700}
+ const w=hold?1:0,lis=.9*(1-hurt*.95)+3.4*w,z=hurt?gauss()*Math.sqrt(DT)*9:0;ka+=-ka*DT*3+z*(1-.5*w);kb+=-kb*DT*3+z*.38*w;
+ a+=DT*(6+ka+lis*Math.sin(b-a));b+=DT*(6.5+kb+lis*Math.sin(a-b));H.push([a,b,ka,kb,hold]);if(H.length>LEN)H.shift()}
+function tell(){const s=hurt?"It hurts.":was?"It's gone off. It would have anyway.":"You're the blue one.";if(s!=said)$("say").textContent=said=s}
+const Y=(p,k)=>280+Math.max(-255,Math.min(255,Math.sin(p)*120+k*15));
 function draw(){g.fillStyle="#faf6ec";g.fillRect(0,0,1200,560);const X=i=>1150-(H.length-1-i)*1150/LEN;
- H.forEach((h,i)=>{if(h[3]||h[4]){g.fillStyle=h[4]?"#fbe7a6":"#fae0d6";g.fillRect(X(i)-.6,40,2.2,480)}});
- g.lineJoin="round";g.lineWidth=13;for(const[c,f]of[["#286eaa",h=>Math.sin(h[1])*120],["#d63c6e",h=>Math.sin(h[0])*120+h[2]*15]]){g.strokeStyle=c;g.beginPath();H.forEach((h,i)=>g.lineTo(X(i),280+Math.max(-262,Math.min(262,f(h)))));g.stroke();
-  if(H.length){g.fillStyle=c;g.beginPath();g.arc(1152,280+Math.max(-255,Math.min(255,f(H[H.length-1]))),19,0,7);g.fill()}}}
-function set(v){if(v==hold)return;hold=v;$("b").classList.toggle("on",v);$("b").textContent=v?"Holding on":"Hold her hand";tell()}
+ g.lineJoin=g.lineCap="round";g.lineWidth=54;g.strokeStyle="#e3cbdc";g.beginPath();let on=false;H.forEach((h,i)=>{if(h[4]){const y=(Y(h[0],h[2])+Y(h[1],h[3]))/2;on?g.lineTo(X(i),y):g.moveTo(X(i),y)}on=h[4]});g.stroke();   // a sleeve round the two of them, for as long as somebody's holding
+ for(const[c,p,k,w]of[["#286eaa",1,3,21],["#d63c6e",0,2,9]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();H.forEach((h,i)=>g.lineTo(X(i),Y(h[p],h[k])));g.stroke()}
+ const h=H[H.length-1];if(h){const p=Y(h[0],h[2]),q=Y(h[1],h[3]);if(hold){g.strokeStyle="#7a3f68";g.lineWidth=16;g.beginPath();g.moveTo(1152,p);g.lineTo(1152,q);g.stroke()}for(const[c,y]of[["#286eaa",q],["#d63c6e",p]]){g.fillStyle=c;g.beginPath();g.arc(1152,y,c=="#286eaa"?26:15,0,7);g.fill()}}}
+function set(v){if(v==hold)return;hold=v;$("b").classList.toggle("on",v);$("b").textContent=v?"Holding on":"Take her hand"}
 const B=$("b");B.onpointerdown=e=>{B.setPointerCapture(e.pointerId);set(true)};B.onpointerup=B.onpointercancel=B.onlostpointercapture=()=>set(false);B.oncontextmenu=e=>e.preventDefault();
 B.onkeydown=e=>{if(e.key==" "||e.key=="Enter"){e.preventDefault();set(true)}};B.onkeyup=B.onblur=()=>set(false);
-let last=0,left=0;function go(t){left+=Math.min(60,t-last)/10;last=t;while(left>=1){step();left--}tell();draw();requestAnimationFrame(go)}
+let last=0,left=0;function go(t){left+=Math.min(60,Math.max(0,t-last))/10;last=t;while(left>=1){step();left--}tell();draw();requestAnimationFrame(go)}
 for(let i=0;i<450;i++)step();requestAnimationFrame(t=>{last=t;go(t)});
-// for the check: the page's own sums, run fast. How much together, out of 100, over the last while of hurting
-function trial(h){a=0;b=.35;kick=0;n=0;H=[];hurt=true;held=0;hold=false;let s=0;for(let i=0;i<600;i++)step();hold=h;for(let i=0;i<850;i++){step();if(i>=250)s+=Math.cos(a-b)}hold=false;return 100*s/600}
+// for the check: the page's own sums, run fast. How much together out of 100, how shaken each of them is, and how long it hurt
+function trial(h){a=0;b=.35;ka=kb=0;n=0;H=[];hurt=false;next=700;end=0;hold=false;for(let i=0;i<700;i++)step();let s=0,p=0,q=0,m=0;while(hurt){hold=h&&m>200;step();m++;if(m>400){s+=Math.cos(a-b);p+=ka*ka;q+=kb*kb}}hold=false;const k=Math.max(1,m-400);return[100*s/k,Math.sqrt(p/k),Math.sqrt(q/k),m/100]}
 </script></html>
