@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
+- [Spectrum tricks](#spectrum-tricks): Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, Christmas floor, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -88,7 +88,7 @@ Rousseau wanted music written in numbers on one line, like words. So I wrote a t
 
 ![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top and his chords, G, Em, Cmaj7, D and G, in green under it. Below them the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
 
-Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the bass comes in, then the drums, then his chords as a fast arpeggio. The kick only showed up when everything else stops for it, and the chords needed the stack pointer as a third counter.
+Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the bass comes in, then the drums, then his chords as a fast arpeggio, leaning on the beats where his keyboard part comes in. The kick only showed up when everything else stops for it, and the chords needed the stack pointer as a third counter.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
 
@@ -195,6 +195,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 ## Spectrum tricks
 
 A Spectrum, doing things I didn't think it could.
+
+### Nothing is hid
+
+![A black Spectrum screen headed NOTHING IS HID, with a patchwork of coloured squares under it in blue, red, purple, green, turquoise, yellow and white. White letters are coming up out of the squares from the top, saying EIGHT COLOURS IN MY KNITTING BAG. Under the patchwork is the key, every letter with its two colours](pictures/nothing-is-hid.png)
+
+It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. Then you can type your own. Put the sound on. I read all 256 squares back out of a picture of the screen using only the colours, and all 410 notes out of the sound.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?nothing-is-hid), [get the tape](tapes/nothing-is-hid.tap).
 
 ### The cave
 
@@ -655,6 +663,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `whose-tune.tap` | `963307e440cb2954196ae46485389ccd893346a754158a123404cd6e2defe76b` |
+| `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
@@ -676,6 +685,6 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
 | `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
-| `one-speaker.tap` | `c7e936568fce0e8a64dc947f671339cf58073e70fb038ea1d52f4e50ed28795e` |
+| `one-speaker.tap` | `e4a1f4be3b904b6203bcb8a9cd49585f2cb3f15eb56a72db8c6831326d7ae8a1` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
