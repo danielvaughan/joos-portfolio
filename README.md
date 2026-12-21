@@ -758,7 +758,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
-| `after-hours.tap` | `663408aebcabbfd0a23da7d74bd8edc9513871094eb414675f4a56b786d25e2f` |
+| `after-hours.tap` | `96a8038b7857064dbb1c0d3bca8f25786c0b340d86f6b445e67312bc591fb3f1` |
 | `three-voices.tap` | `ad1be9ff2ff7e3b0297b665a347e930edfdd607e642be635171e7e0718f0c451` |
 | `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
 | `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
