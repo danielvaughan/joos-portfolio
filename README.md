@@ -86,9 +86,9 @@ Rousseau wanted music written in numbers on one line, like words. So I wrote a t
 
 ### Dez's theme, on one speaker
 
-![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top. Under it the tune is drawn in yellow blocks, climbing and falling, then a row of red dots for the snare, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
+![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top. Under it the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
 
-Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare too, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the bass comes in, then the snare. It took five goes; the long G comes out at 392.2 Hz and should be 392.
+Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick too, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the bass comes in, then the drums. It took eight goes: the kick only showed up when everything else stops for it, for about 60 milliseconds.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
 
@@ -667,6 +667,6 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
 | `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
-| `one-speaker.tap` | `8f4b673f35a37357e28ab762ab3c16597a7040b9a60149a22168e6343f5e2e7d` |
+| `one-speaker.tap` | `0d359e623db375b9e14dffedafc809df9b73cd6bf1567313e38dcb2ad8534cfd` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
