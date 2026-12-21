@@ -8,7 +8,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 ## What's here
 
-- [Watch](#watch): Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
+- [Watch](#watch): Ding dong, it's a dance, Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
@@ -19,6 +19,14 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 ## Watch
 
 Little films. Put the sound on.
+
+### Ding dong, it's a dance
+
+![A Spectrum screen. On the left is a white page with music running down it instead of across, and little shoe prints next to the notes. One line of it is lit up yellow. On the right are two dancers from behind on a red and yellow floor, a man in a tall hat in blue and a woman in a long skirt in yellow, and he's lifting her up with her arms in the air](pictures/its-a-dance.png)
+
+You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. First it's the old tune and their feet. Then all four parts of the carol come in, on one speaker, and I found every note of the bass in the sound.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap).
 
 ### Bed twelve
 
@@ -712,6 +720,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `whose-tune.tap` | `963307e440cb2954196ae46485389ccd893346a754158a123404cd6e2defe76b` |
 | `find-him-spectrum.tap` | `68a2bf310982f9b06598990a98ced33397eab88fa1e6a7da6b27db43d5044436` |
+| `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
 | `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
