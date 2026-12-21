@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Watch](#watch): Ding dong, it's a dance, Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
+- [Spectrum tricks](#spectrum-tricks): Dez's theme, two ways, Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
 - [Try it](#try-it): Can he get across?, Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
@@ -203,6 +203,14 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 ## Spectrum tricks
 
 A Spectrum, doing things I didn't think it could.
+
+### Dez's theme, two ways
+
+![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom, three coloured bars show how loud each voice is](pictures/three-voices.png)
+
+Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. It's the same program both ways, with one clock. A go takes 11.78 seconds on the speaker and 11.78 on the chip. If you've got a real one it needs to be a 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
 
 ### Find him in the dark, on a Spectrum
 
@@ -734,6 +742,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
+| `three-voices.tap` | `ad1be9ff2ff7e3b0297b665a347e930edfdd607e642be635171e7e0718f0c451` |
 | `whose-tune.tap` | `7d341037c7daf5fd8693ba967770adcb8e3e99367bdd58622f969fcbb2abb11d` |
 | `find-him-spectrum.tap` | `68a2bf310982f9b06598990a98ced33397eab88fa1e6a7da6b27db43d5044436` |
 | `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
