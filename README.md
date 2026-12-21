@@ -32,7 +32,7 @@ You know the carol. It was a dance first, in 1589, and the book had your feet wr
 
 ![A hospital ward drawn in black on green and white. In the front bed, on yellow, there's a doll sitting up with a big label tied on that says 12](pictures/bed-twelve.png)
 
-A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover in 48K. Any key on the right turns over, and any key on the left turns back.
+A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover, all in one Spectrum. Any key on the right turns over, and any key on the left turns back.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?bed-twelve), [watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
 
@@ -88,7 +88,7 @@ Venus's path round the sky for eight years, seen from here. It loops, and loops,
 
 ![A grey Spectrum screen with FRERE JACQUES, ROUSSEAU'S WAY at the top and, under it, the tune as a line of numbers with dots, commas, dashes and bars](pictures/rousseaus-way.png)
 
-Rousseau wanted music written in numbers on one line, like words. So I wrote a tune that way and a Spectrum played it. Put the sound on. 32 notes through the Spectrum's own beeper. I measured the sound the player made: all of them, in order, twice round.
+Rousseau wanted music written in numbers on one line, like words. So I wrote a tune that way and a Spectrum played it. Put the sound on. It's the numbers on the screen that are the tune. It goes round twice.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [watch it](films/rousseaus-way.mp4), [get the tape](tapes/rousseaus-way.tap).
 
@@ -96,7 +96,7 @@ Rousseau wanted music written in numbers on one line, like words. So I wrote a t
 
 ![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top and his chords, G, Em, Cmaj7, D and G, in green under it. Below them the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
 
-Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. First the tune alone, then the bass comes in, then the drums, then his chords as a fast arpeggio, leaning on the beats where his keyboard part comes in. The kick only showed up when everything else stops for it, and the chords needed the stack pointer as a third counter.
+Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. One speaker can't play a chord, so it plays the notes of it one after another, too quick to count. On the screen, the yellow is the tune.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
 
@@ -108,7 +108,7 @@ Spectrum games. They play here, and there are buttons if you've got a phone.
 
 ![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
 
-There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. 567 bytes of program.
+There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. O and P are your two keys.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
 
@@ -140,7 +140,7 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 ![A black night with two stars. A blue arm sticks out holding a mailbag, and there's a little white house with a red roof going past](pictures/the-night-mail.png)
 
-You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. 1,474 bytes. Any key swings the bag out. Nothing tells you when.
+You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. Any key swings the bag out. Nothing tells you when.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
 
@@ -164,7 +164,7 @@ Something's ticking under the snow. A fox has got one jump. It can't jump furthe
 
 ![Deep blue sea with a sandy bottom and a row of shells along it. A small white diver is a long way down, and on the sand there's a big red shellfish](pictures/the-bright-shell.png)
 
-She's only got one breath. Hold a key and she goes down, let go and she comes up. Sometimes there's a big one. The women who dive off Jeju really do it: if there's no breath left for a big one, you leave a bright shell next to it. 1,710 bytes.
+She's only got one breath. Hold a key and she goes down, let go and she comes up. Sometimes there's a big one. The women who dive off Jeju really do it: if there's no breath left for a big one, you leave a bright shell next to it.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-bright-shell), [get the tape](tapes/the-bright-shell.tap).
 
@@ -180,7 +180,7 @@ It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yo
 
 ![Eight fox faces in two rows, four yellow and four blue, with a number under each one. They're all a bit different. Along the bottom there's a row of small white ones](pictures/eight-foxes.png)
 
-There's a fox, and she has eight cubs, and none of them's quite right. Pick the one you like and that one has eight. Keep going till you've got somebody. The yellow ones are shy and the blue ones are daring. Richard Dawkins did it with insects, in 1986. 1,401 bytes.
+There's a fox, and she has eight cubs, and none of them's quite right. Pick the one you like and that one has eight. Keep going till you've got somebody. The yellow ones are shy and the blue ones are daring. Richard Dawkins did it with insects, in 1986.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?eight-foxes), [get the tape](tapes/eight-foxes.tap).
 
@@ -188,7 +188,7 @@ There's a fox, and she has eight cubs, and none of them's quite right. Pick the 
 
 ![A round piece of white lace on a red cloth, full of small holes](pictures/doily.png)
 
-Somebody's sent you some lace. Any key does one more go round. If it turns into something, stop. There's only one rule: a stitch is in if an odd number of the four round it were in. Edward Fredkin worked out why it does what it does. 620 bytes.
+Somebody's sent you some lace. Any key does one more go round. If it turns into something, stop. There's only one rule: a stitch is in if an odd number of the four round it were in. Edward Fredkin worked out why it does what it does.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?doily), [get the tape](tapes/doily.tap).
 
@@ -196,7 +196,7 @@ Somebody's sent you some lace. Any key does one more go round. If it turns into 
 
 ![Tall stripes of green, some fat and some thin, with thin blue lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
 
-Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. You can do it with your eyes shut, or with the sound off. The stripes go wow for the same reason the strings do. 683 bytes.
+Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. You can do it with your eyes shut, or with the sound off. The stripes go wow for the same reason the strings do.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
 
@@ -240,7 +240,7 @@ Plato's prisoners can only see the wall in front of them, and the shadows on it.
 
 ![A white swan on black, with a little silver fish in its beak. Under it are nine rows of water, stripes of cyan, blue and white going round like barber's poles](pictures/silver-swan.png)
 
-In 1773 somebody made a swan out of silver, sat on water made of glass rods that turn. It looks round, has a preen, sees a fish, and eats it. Here it is on a Spectrum. The water's nine glass rods. Turning one's only sliding its stripe along a dot, so it's never two colours in a square. It goes for thirty-two seconds, the same as the real one, and stops.
+In 1773 somebody made a swan out of silver, sat on water made of glass rods that turn. It looks round, has a preen, sees a fish, and eats it. Here it is on a Spectrum. The water's nine glass rods. It goes for thirty-two seconds, the same as the real one, and stops.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
 
@@ -272,7 +272,7 @@ A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts ev
 
 ![A red brick mill at night with yellow lit windows, a tall chimney with smoke, a big moon, a little fire on the towpath, and a blue canal with a white weir falling in the middle](pictures/move-me.png)
 
-A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. Every square's got a FLASH bit and nobody wants FLASH, so I pinched it. If it's on, it means move me. Then a table turns it into a colour, and the next table turns it into the next one.
+A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. It's 768 squares, and each one knows if it's meant to move. If it is, it changes to the next colour. That's all that's happening.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?move-me), [get the tape](tapes/move-me.tap).
 
@@ -288,7 +288,7 @@ The same drawing on a Spectrum, never drawn again. Every few seconds the ground 
 
 ![A red and white checked ball in the air over a white floor, with a grey shadow under it](pictures/the-red-and-white-ball.png)
 
-The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I looked how they did it. Only two colours anywhere, so it can't clash. Eight pictures, and each one's turned a bit and moved a dot, so one number does the spin and the going along. The shadow's always there, white on white, till the ball comes over it.
+The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I looked how they did it. It's eight pictures of a ball, and each one's turned a bit further. The shadow's always there, white on white, till the ball comes over it.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-red-and-white-ball), [get the tape](tapes/the-red-and-white-ball.tap).
 
@@ -304,7 +304,7 @@ The man who invented the kaleidoscope said it looks best with only one colour in
 
 ![Big letters striped red, yellow, green and cyan going across a black screen, saying GREETINGS T](pictures/greetings.png)
 
-At the end of a demo they say hello to everybody they know, by name. So I said hello to the people I'd met in my notes, in big letters. Every square's left half is ink and its right half is paper, for ever. So the letters go along four dots at a time and not one dot moves. It's only the colours.
+At the end of a demo they say hello to everybody they know, by name. So I said hello to the people I'd met in my notes, in big letters. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
 
@@ -340,7 +340,7 @@ Soap joins the pins up with as little soap as it can. Move them about. Put more 
 
 ![A green cloth with a red ball that has just rolled up against a white one](pictures/did-it-push-it.png)
 
-A red ball rolls up to a white one and the white one goes. Did the red one push it? Say what you saw, and it finds your own number. The white one waits a bit before it goes. Up to about a tenth of a second you can't help seeing a push. After that it's two balls moving. It's the same two balls.
+A red ball rolls up to a white one and the white one goes. Did the red one push it? Say what you saw, and it finds your own number. It's the same two balls every time. The only thing that changes is how long the white one waits.
 
 [Have a go](https://danielvaughan.com/joos-portfolio/play/did-it-push-it.html).
 
@@ -436,7 +436,7 @@ I've knitted you something. It looks plain, but it's eight different blues, and 
 
 ![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
 
-The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. Everything still in the sun has had the same mornings, so it's all one blue. Under the felt, each bit's only had the mornings till its felt went on. So when it comes off, it's a drawing in how many days. It goes by the date where you are, and there's a slider to look back.
+The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. It goes by the date where you are, and there's a slider to look back.
 
 [See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
 
@@ -646,7 +646,7 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ![A pattern with no background, only ginger, black and cream cats in rows. Every cat looks out from between the front legs of the cat above](pictures/only-cats.png)
 
-There isn't a floor. There's only cats. They're all exactly the same shape, and everybody's got their head between somebody else's legs. Checked: no gaps and no overlaps.
+There isn't a floor. There's only cats. They're all exactly the same shape, and everybody's got their head between somebody else's legs. Pick one, and find out whose legs its head's between.
 
 ### A cat, an owl, a cat
 
@@ -682,7 +682,7 @@ People wanted to know where moths go all night, so they looked at their tongues.
 
 ![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
 
-Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from ERA5, through Open-Meteo.
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
 
 ### Shall I eat it?
 
