@@ -114,9 +114,9 @@ There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd 
 
 ### Whose tune is it?
 
-![A black screen saying WHOSE TUNE IS IT? in yellow, with three white drawings side by side: a cat, a teapot and a sofa, numbered 1, 2 and 3](pictures/whose-tune.png)
+![A black screen saying WHOSE TUNE IS IT? in yellow, with four white drawings: a cat, a teapot, a sofa and a horse, numbered 1 to 4](pictures/whose-tune.png)
 
-The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot or the sofa? Put the sound on. Played back from the real player, the sofa came back right on 38 of its 40 notes, and Percy on 35 of 40. The others never fitted better than 12.
+The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot, the sofa or the horse? Put the sound on. I listened back to all four with a computer, and at least 35 of the 40 notes were right every time. The wrong ones never fitted better than 12. The two most alike are the teapot and the sofa, and I'd have said the teapot and Percy.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whose-tune), [get the tape](tapes/whose-tune.tap).
 
@@ -726,7 +726,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine.
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
-| `whose-tune.tap` | `963307e440cb2954196ae46485389ccd893346a754158a123404cd6e2defe76b` |
+| `whose-tune.tap` | `7d341037c7daf5fd8693ba967770adcb8e3e99367bdd58622f969fcbb2abb11d` |
 | `find-him-spectrum.tap` | `68a2bf310982f9b06598990a98ced33397eab88fa1e6a7da6b27db43d5044436` |
 | `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
 | `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
