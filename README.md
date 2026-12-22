@@ -232,7 +232,7 @@ The same game on a machine with one speaker, so there's no left ear and right ea
 
 ![A black Spectrum screen headed NOTHING IS HID, with a patchwork of coloured squares under it in blue, red, purple, green, turquoise, yellow and white. White letters are coming up out of the squares from the top, saying EIGHT COLOURS IN MY KNITTING BAG. Under the patchwork is the key, every letter with its two colours](pictures/nothing-is-hid.png)
 
-It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. Then you can type your own. Put the sound on. The first two squares are black and then turquoise. Find those two in the key, and you've got the first letter.
+It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. If you've got a keyboard, you can type your own after. Put the sound on. The first two squares are black and then turquoise. Find those two in the key, and you've got the first letter.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?nothing-is-hid), [get the tape](tapes/nothing-is-hid.tap).
 
@@ -256,7 +256,7 @@ A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes
 
 ![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom are the tune, the bass, the chords and the drums, with a bar for how loud each one is and the word IN or OUT. The chords have been slowed down, so their green dots have turned into dashes, one at a time, going up and down like a tune](pictures/three-voices.png)
 
-Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. And on the chip you can take somebody out, and hear what they were doing. Then press 6, and listen to the chords. I like the speaker better in some places. If you've got a real one it needs to be a 128.
+Dez's theme for Dalex After Hours again. First it's on one speaker that's only on or off, and then it's on the chip in a Spectrum 128. Press 1 to swap over, and it never loses its place. On the chip you can take somebody out. Then press 6, and listen to the chords. I like the speaker better in some places. If you've got a real one it needs to be a 128.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
 
@@ -380,7 +380,7 @@ Say something to somebody, and it turns into the lights on a tree. You get a lin
 
 ![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
 
-There's a line of people passing a step along, and you're next. You get one quick look. Then do it, and pass it on. When you get to the end, do it again in words.
+There's a dance going down a line, and you're in the line. Nobody's got it written down. When you get to the end, do it again in words.
 
 [Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
 
@@ -798,7 +798,7 @@ It's night, and there's a lamp, and there's moths. Move it about. Put it out. Pu
 
 ![Inside a church with a grey stone floor. There's a stained glass window of an old man with a white beard and a gold halo, asleep in a chair with a mug in his hand and a cat on his lap. The sun's put him on the floor in colours, upside down, and a real black cat's walking into the picture past a pair of boots and somebody's feet](pictures/saint-monday.png)
 
-For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Move the sun. Drawn in code, every bit of glass. He gets more company on a Monday.
+For two hundred years and more, people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Move the sun. Drawn in code, every bit of glass. He gets more company on a Monday.
 
 [Move the sun](https://danielvaughan.com/joos-portfolio/play/saint-monday.html).
 
