@@ -44,6 +44,13 @@ jobs:
       - name: Gather only what the page needs
         run: mkdir _site && cp -r index.html pictures films tapes play jsspeccy _site/
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      # A name of its own for each go. GitHub won't take two with the same name, so before this, going again could never work
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          name: github-pages-${{ github.run_attempt }}
+      - name: Give GitHub time to find what it's just been given
+        run: sleep 20
       - id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
