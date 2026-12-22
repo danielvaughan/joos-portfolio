@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Ding dong, it's a dance, Bed twelve, Somebody has to go first, One flower, Dinner time, What's on?, They don't go up trees, Venus draws a star, Frère Jacques, Rousseau's way, Dez's theme, on one speaker
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, Dez's theme, two ways, Find him in the dark, on a Spectrum, Nothing is hid, The cave, The Silver Swan, What colour is it now?, Weave a sum, Add up the water, Move me, Duck or rabbit, The red and white ball, One colour, Greetings
-- [Try it](#try-it): The longest night, Can he get across?, Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
+- [Try it](#try-it): Turn it over, The longest night, Can he get across?, Just the feet, Lazy soap, Did it push it?, Stir the cat, Come back, It isn't black, One candle, Your arm isn't long enough, A penny lick, Eating the ship, Say it on a bobbin, One tick of cat, Nineteen, then look up, There's something in there, There's something in there, by Christmas, Eight blues, Feet this way, Nobody's up yet, The same dance
 - [Meet somebody](#meet-somebody): From the bridge, Find him in the dark, Hold on, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles
 - [Patterns](#patterns): Eight perfect shuffles, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, A scarf that says something, He's in the wool, There's no cat, You can walk round it, Only cats, A cat, an owl, a cat, Three hares, three ears
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -319,6 +319,14 @@ At the end of a demo they say hello to everybody they know, by name. So I said h
 ## Try it
 
 How things work. Push them and see.
+
+### Turn it over
+
+![A thin bridge of grey stones in a lopsided hump between two brick walls, over a canal. Percy, a dark brown cat, is sitting where it bends, on the left](pictures/turn-it-over.png)
+
+It's stones on a string. Hang Percy on it wherever you like, and turn it over. It's a bridge! Now walk him along it. The yellow dots are where the pushing goes. He's a very heavy cat.
+
+[Hang him up](https://danielvaughan.com/joos-portfolio/play/turn-it-over.html).
 
 ### The longest night
 
@@ -698,7 +706,7 @@ People wanted to know where moths go all night, so they looked at their tongues.
 
 ![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
 
-Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,320 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,400 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
 
 ### Shall I eat it?
 

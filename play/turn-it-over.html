@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turn it over</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3dfb8;color:#2b1a18;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab}
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-width:0;min-height:52px;border:0;background:#7a3b2e;color:#fff;cursor:pointer;touch-action:manipulation}#t{grid-column:1/3;background:#0b6f80}button[aria-disabled=true]{opacity:.5;cursor:default}button:focus-visible{outline:4px solid #1b1210;outline-offset:2px}</style></head><body>
+<main><canvas id="c" width="1200" height="700" role="img"></canvas><div id="r"><p id="say" aria-live="polite"></p><div id="g"><button id="l" type="button">Percy left</button><button id="k" type="button">Percy right</button><button id="t" type="button">Turn it over</button></div></div></main>
+<script>
+// 23 stones on a string between two walls, and a cat who weighs as much as CAT of them.
+// Hanging, the string finds its own shape. Turned over, every pull is a push along the same line, so it stands. Move the cat and the pushes have to go another way.
+// If there's still a way for them to go that stays inside the stones, it stands. If there isn't, it falls. Nothing here is told where it falls.
+const N=23,L=720,X0=240,Y0=372,SPAN=1.24,CAT=5,THICK=20,LINK=L*SPAN/(N+1);
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cat=8,up=false,turn=0,P=[],V=[],falling=0,busy=false,push=null,fell=0;
+const weights=k=>Array.from({length:N},(_,i)=>1+(i==k?CAT:0));
+// The shape a string hangs in: along the string the sideways pull H never changes, and the up-and-down pull drops by each stone's weight. Find H and the first pull so it ends on the other wall.
+function hang(k){const w=weights(k);let H=8,v=w.reduce((a,b)=>a+b)/2;const run=(H,v)=>{let x=0,y=0,q=v;const p=[[0,0]];for(let i=0;i<=N;i++){const n=Math.hypot(H,q);x+=LINK*H/n;y+=LINK*q/n;p.push([x,y]);if(i<N)q-=w[i]}return p};
+ for(let j=0;j<60;j++){const e=run(H,v)[N+1],a=e[0]-L,b=e[1];if(Math.hypot(a,b)<1e-9)break;const h=1e-5,A=run(H+h,v)[N+1],B=run(H,v+h)[N+1],xx=(A[0]-e[0])/h,yx=(A[1]-e[1])/h,xy=(B[0]-e[0])/h,yy=(B[1]-e[1])/h,d=xx*yy-xy*yx;let dH=-(a*yy-b*xy)/d,dv=-(b*xx-a*yx)/d;const s=Math.min(1,.5*H/Math.max(1e-9,Math.abs(dH)));H+=s*dH;v+=s*dv}
+ return run(H,v)}
+// Can the pushes stay inside the stones? The joints are halfway along each bit of string. For any sideways push, first upright push and first place, see how far from the middle of each joint it goes.
+// How far out is a fraction of half a stone: under 1 is inside. Look for the best way through.
+function through(p,k,thick=THICK){const w=weights(k),J=[];let W=0,M=0;for(let i=0;i<=N;i++){const a=p[i],b=p[i+1],n=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;J.push([x,y,(b[0]-a[0])/n,(b[1]-a[1])/n,W,M]);if(i<N){W+=w[i];M+=w[i]*b[0]}}
+ // about joint (x,y): turn = m + v*x - u*(W*x-M) - y ; push along it = tx + (v-u*W)*ty, all for a sideways push of 1
+ const h=thick/2,gap=(u,v)=>{let lo=-1e9,hi=1e9;for(const[x,y,tx,ty,W,M]of J){const f=tx+(v-u*W)*ty,c=v*x-u*(W*x-M)-y;lo=Math.max(lo,-h*f-c);hi=Math.min(hi,h*f-c)}return[hi-lo,(hi+lo)/2]};
+ const most=(f,a,b)=>{const r=(Math.sqrt(5)-1)/2;let c=b-r*(b-a),d=a+r*(b-a),C=f(c),D=f(d);for(let i=0;i<54;i++){if(C>D){b=d;d=c;D=C;c=b-r*(b-a);C=f(c)}else{a=c;c=d;C=D;d=a+r*(b-a);D=f(d)}}return(a+b)/2};
+ const T=W,bv=u=>most(v=>gap(u,v)[0],u*T/2-3,u*T/2+3),u=most(u=>gap(u,bv(u))[0],.005,.4),v=bv(u),[room,m]=gap(u,v);
+ return{room,line:J.map(([x,y,tx,ty,W,M])=>{const e=(m+v*x-u*(W*x-M)-y)/(tx+(v-u*W)*ty);return[x-e*ty,y+e*tx]})}}
+const stands=(p,k)=>through(p,k).room>=0;
+// the string swinging about, a bit at a time: each stone falls, then the bits of string pull it back to the right length
+function swing(){const w=weights(cat),o=P.map(q=>[...q]);for(let i=1;i<=N;i++){V[i][1]+=.16;P[i][0]+=V[i][0];P[i][1]+=V[i][1]}
+ for(let j=0;j<60;j++)for(let i=0;i<=N;i++){const a=P[i],b=P[i+1],A=i?1/w[i-1]:0,B=i<N?1/w[i]:0,dx=b[0]-a[0],dy=b[1]-a[1],n=Math.hypot(dx,dy)||1,q=(n-LINK)/n/(A+B);a[0]+=dx*q*A;a[1]+=dy*q*A;b[0]-=dx*q*B;b[1]-=dy*q*B}
+ let most=0;for(let i=1;i<=N;i++)for(const z of[0,1]){V[i][z]=(P[i][z]-o[i][z])*(falling?.975:.96);most=Math.max(most,Math.abs(V[i][z]))}return most}
+const rest=()=>{P=hang(cat);V=P.map(()=>[0,0])};
+function percy(x,y,a){g.save();g.translate(x,y);g.rotate(a);g.fillStyle='#2f1a14';g.beginPath();g.moveTo(-25,0);g.bezierCurveTo(-32,-34,-19,-46,-14,-52);g.lineTo(14,-52);g.bezierCurveTo(19,-46,32,-34,25,0);g.fill();
+ g.lineWidth=8;g.lineCap='round';g.strokeStyle='#2f1a14';g.beginPath();g.moveTo(20,-5);g.bezierCurveTo(46,-2,48,-22,40,-34);g.stroke();
+ g.beginPath();g.moveTo(-20,-60);g.lineTo(-23,-90);g.lineTo(-7,-79);g.lineTo(7,-79);g.lineTo(23,-90);g.lineTo(20,-60);g.bezierCurveTo(16,-44,-16,-44,-20,-60);g.fill();g.fillStyle='#5d382c';for(const s of[-1,1]){g.beginPath();g.moveTo(s*19,-72);g.lineTo(s*20,-83);g.lineTo(s*11,-77);g.fill()}
+ for(const s of[-1,1]){g.fillStyle='#dbe36a';g.beginPath();g.ellipse(s*8.5,-65,5.6,5.2,0,0,7);g.fill();g.fillStyle='#120b08';g.beginPath();g.ellipse(s*8.5,-65,1.9,4.4,0,0,7);g.fill()}
+ g.fillStyle='#8d5a4c';g.beginPath();g.moveTo(-3,-57);g.lineTo(3,-57);g.lineTo(0,-54);g.fill();g.strokeStyle='#1b0e0a';g.lineWidth=2.5;g.beginPath();g.moveTo(-6,-2);g.lineTo(-6,-20);g.moveTo(6,-2);g.lineTo(6,-20);g.stroke();g.restore()}
+const S=()=>1-2*turn;   // 1 hanging, -1 turned over, and flat in the middle of turning
+const at=q=>[X0+q[0],Y0+S()*q[1]];
+function draw(){g.fillStyle='#f3dfb8';g.fillRect(0,0,1200,700);g.fillStyle='#e9c98d';g.beginPath();g.arc(930,120,58,0,7);g.fill();g.fillStyle='#d9b987';g.beginPath();g.moveTo(0,470);g.quadraticCurveTo(300,380,600,460);g.quadraticCurveTo(900,520,1200,410);g.lineTo(1200,700);g.lineTo(0,700);g.fill();
+ g.fillStyle='#3f93a0';g.fillRect(0,650,1200,50);g.strokeStyle='#8fcbd0';g.lineWidth=4;g.lineCap='round';for(let i=0;i<9;i++){g.beginPath();g.moveTo(290+i*74,668+i%3*9);g.lineTo(320+i*74,668+i%3*9);g.stroke()}
+ for(const s of[0,1]){const x=s?X0+L:0,w=X0;g.fillStyle='#a5513c';g.fillRect(x,Y0-20,w,400);g.fillStyle='#8c4231';for(let r=0;r<12;r++)for(let q=0;q<5;q++){const bx=x+q*60-(r%2?30:0),a=Math.max(x,bx),b=Math.min(x+w,bx+56);if(b>a)g.fillRect(a,Y0+2+r*28,b-a,23)}g.fillStyle='#6f3427';g.fillRect(x,Y0-20,w,14)}
+ const Q=P.map(at),mid=Q.slice(0,-1).map((q,i)=>[(q[0]+Q[i+1][0])/2,(q[1]+Q[i+1][1])/2,Math.atan2(Q[i+1][1]-q[1],Q[i+1][0]-q[0])]);
+ g.strokeStyle='#5b4636';g.lineWidth=5;g.lineJoin='round';g.beginPath();for(const q of Q)g.lineTo(...q);g.stroke();
+ const h=THICK/2-1,c=up&&!falling&&turn==1;for(let i=0;i<N;i++){const a=mid[i],b=mid[i+1],e=(m,s)=>[m[0]-s*h*Math.sin(m[2]),m[1]+s*h*Math.cos(m[2])];g.fillStyle=['#8f98a3','#a2abb4','#969ea8'][i*7%3];g.strokeStyle='#4d545d';g.lineWidth=3;g.beginPath();g.moveTo(...e(a,-1));g.lineTo(...e(b,-1));g.lineTo(...e(b,1));g.lineTo(...e(a,1));g.closePath();g.fill();g.stroke()}
+ if(up&&turn==1&&!falling)for(const[m,w]of[[mid[0],-1],[mid[N],1]]){const x=w<0?X0:X0+L,sx=h*Math.sin(m[2]),cy=h*Math.cos(m[2]);g.fillStyle='#6f3427';g.beginPath();g.moveTo(m[0]+sx,m[1]-cy);g.lineTo(m[0]-sx,m[1]+cy);g.lineTo(x,Y0+22);g.lineTo(x,Y0-20);g.closePath();g.fill()}   // the ends push on the walls
+ if(c&&push){g.strokeStyle='#ffe14d';g.lineWidth=6;g.setLineDash([2,13]);g.beginPath();for(const q of push)g.lineTo(X0+q[0],Y0-q[1]);g.stroke();g.setLineDash([])}
+ const a=mid[cat],b=mid[cat+1],r=Math.atan2(b[1]-a[1],b[0]-a[0]);percy((a[0]+b[0])/2+h*Math.sin(r),(a[1]+b[1])/2-h*Math.cos(r)+2,r*.35);
+ $('c').setAttribute('aria-label',(up?'A bridge of grey stones between two brick walls, over a canal. Percy the cat is sitting on it, ':'A string of grey stones hanging between two brick walls, over a canal. Percy the cat is sitting in it, ')+'on stone '+(cat+1)+' of '+N+'.')}
+const say=s=>{$('say').textContent=s},buttons=()=>{$('l').setAttribute('aria-disabled',busy||cat==0);$('k').setAttribute('aria-disabled',busy||cat==N-1);$('t').setAttribute('aria-disabled',busy);$('t').textContent=up?'Turn it back':'Turn it over'};
+let raf=0,live=true,job=null;const wake=()=>{if(job&&!raf&&live&&!document.hidden)raf=requestAnimationFrame(go)};
+let last=0;function go(t){raf=0;if(!job||!live||document.hidden)return;const n=Math.max(1,Math.min(3,Math.round((t-last)/16.7)));last=t;for(let i=0;i<n&&job;i++)job();draw();wake()}
+const settle=()=>{let q=0;job=()=>{const m=swing();q=m<.06?q+1:0;if(q>20){rest();job=null;if(falling){falling=0;busy=false;buttons()}}};wake()};
+function fall(){falling=1;busy=true;up=false;turn=0;fell++;P=P.map(q=>[q[0],-q[1]]);V=P.map(()=>[0,0]);say('Down it came. It\'s only string again, and he\'s still on it.');buttons();if(still){rest();falling=0;busy=false;buttons();draw()}else settle()}
+function move(k){k=Math.max(0,Math.min(N-1,k));if(busy||k==cat)return false;cat=k;if(up){const q=through(P,cat);if(q.room<0){fall();return true}push=q.line;say('It\'s still up.')}else{if(still)rest();else settle()}buttons();draw();return true}
+function over(){if(busy)return;rest();if(up){up=false;push=null}else up=true;busy=true;buttons();const to=up?1:0,done=()=>{turn=to;busy=false;job=null;if(up)push=through(P,cat).line;say(up?'It\'s a bridge. Now walk him along it.':HANG);buttons();draw()};
+ if(still){done();return}let q=0;const from=1-to;job=()=>{q=Math.min(1,q+1/45);turn=from+(to-from)*(3*q*q-2*q*q*q);if(q==1)done()};wake()}
+const HANG='Hang Percy anywhere you like. Then turn it over.';
+$('l').onclick=()=>move(cat-1);$('k').onclick=()=>move(cat+1);$('t').onclick=over;
+document.addEventListener('keydown',e=>{const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();move(cat+d)}});
+// a finger: he goes towards it a stone at a time, so he can't jump over the bit where it falls
+let want=null,tick=0;const near=e=>{const b=$('c').getBoundingClientRect(),x=(e.clientX-b.left)*1200/b.width-X0;let k=0;for(let i=1;i<=N;i++)if(Math.abs(P[i][0]-x)<Math.abs(P[k+1][0]-x))k=i-1;return k};
+const step=()=>{if(want===null||busy){want=null;clearInterval(tick);tick=0;return}if(want!=cat)move(cat+Math.sign(want-cat))};
+$('c').onpointerdown=e=>{if(busy)return;$('c').setPointerCapture(e.pointerId);want=near(e);step();clearInterval(tick);tick=setInterval(step,up?170:60)};$('c').onpointermove=e=>{if(want!==null)want=near(e)};
+$('c').onpointerup=$('c').onpointercancel=e=>{const w=want;want=null;clearInterval(tick);tick=0;if(e.type=='pointerup'&&w!==null&&!up){while(cat!=w&&move(cat+Math.sign(w-cat)));}};
+new IntersectionObserver(e=>{live=e.at(-1).isIntersecting;wake()}).observe($('c'));document.addEventListener('visibilitychange',wake);
+rest();say(HANG);buttons();draw();
+</script></body></html>
