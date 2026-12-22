@@ -761,9 +761,9 @@ Dez's theme for Dalex After Hours again. First it's on one speaker that's only o
 
 ### Greetings
 
-![Big letters striped red, yellow, green and cyan going across a black screen, saying HELLO MUM. Underneath it says ANY KEY PUTS SOMEBODY ELSE IN](pictures/greetings.png)
+![Three big Korean letters, 이현주, striped red, yellow, green and cyan, going across a black screen. Underneath it says ANY KEY PUTS SOMEBODY ELSE IN](pictures/greetings.png)
 
-At the end of a demo they say hello to everybody they know, by name, in big letters. Who would you say hello to? Put them in, and they'll go past first. Then it's mine. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours. Nobody else sees who you put.
+At the end of a demo they say hello to everybody they know, by name, in big letters. Who would you say hello to? Put them in, and they'll go past first. Then it's mine. It does 한글 as well. That's me, in the picture. For 엄마, press 0, then ㅇ 2 1 ㅁ, and ㅁ 1 2. On a keyboard they're where they are on a Korean one. I drew the letters, and nobody who reads Korean every day has checked them. Nobody else sees who you put.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
 
@@ -869,7 +869,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `silver-swan.tap` | `17ad660c26f06d6876d4d60e03b5767dc10c9f71ac51a2cdf7bac84c1ab285fd` |
 | `duck-or-rabbit.tap` | `c1f7830f70ce55b33822bdcd62f5fc21cb6994a43c788057d684547bbb5e335c` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
-| `greetings.tap` | `40647d21903262197fe77006ac172838d7d13a0a8abe92b2c2d29a5c636398e1` |
+| `greetings.tap` | `c421354fa25bf3d4c34065a0f62a81d6f6f5116733279f4390c67877b26009fb` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
 | `one-colour.tap` | `73d1e2311ee795c9776d46f738ac715e4263392d3029e90a2434fa24707d4a58` |
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
