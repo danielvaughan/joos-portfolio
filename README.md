@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, Frère Jacques, Rousseau's way, Venus draws a star
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
-- [Try it](#try-it): It's in the lights, There's no tune on it, Frying, Turn it over, Did it push it?, Just the feet, Lazy soap, Come back, The longest night, Can he get across?, A penny lick, There's something in there, One candle, Your arm isn't long enough, Say it on a bobbin, It isn't black, One tick of cat, There's something in there, by Christmas, Eating the ship, Nineteen, then look up, Feet this way, Eight blues, Nobody's up yet, The same dance, Stir the cat
+- [Try it](#try-it): Up or down?, It's in the lights, There's no tune on it, Frying, Turn it over, Did it push it?, Just the feet, Lazy soap, Come back, The longest night, Can he get across?, A penny lick, There's something in there, One candle, Your arm isn't long enough, Say it on a bobbin, It isn't black, One tick of cat, There's something in there, by Christmas, Eating the ship, Nineteen, then look up, Feet this way, Eight blues, Nobody's up yet, The same dance, Stir the cat
 - [Meet somebody](#meet-somebody): From the bridge, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -319,6 +319,14 @@ At the end of a demo they say hello to everybody they know, by name, in big lett
 ## Try it
 
 How things work. Push them and see.
+
+### Up or down?
+
+![Three people in a row on a stage with coloured dots over their heads, and every dot goes up. There's a gap between them with the dotted yellow outline of somebody who isn't there, and her dot goes down](pictures/up-or-down.png)
+
+There's somebody singing behind the curtain, two notes. Did it go up, or down? Say, and then get somebody else to have a go. Put the sound on. People really don't hear the same thing. You're not wrong.
+
+[Listen](https://danielvaughan.com/joos-portfolio/play/up-or-down.html).
 
 ### It's in the lights
 

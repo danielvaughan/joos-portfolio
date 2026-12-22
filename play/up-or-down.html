@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Up or down?</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#241a2e;color:#fbf3e2;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto}
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:4.05em;font-weight:700}.g{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}[hidden]{display:none!important}button{font:inherit;font-weight:700;min-width:0;min-height:52px;padding:4px;border:0;background:#4d3a5e;color:#fff;cursor:pointer;touch-action:manipulation;grid-column:span 3}.b{background:#f0c64a;color:#241a2e}.w{grid-column:1/7}.t{grid-column:span 2}button:focus-visible{outline:4px solid #fff;outline-offset:2px}</style></head><body>
+<main><canvas id="c" width="1200" height="640" role="img"></canvas><div id="r"><p id="say" aria-live="polite"></p>
+<div class="g" id="ask"><button id="play" class="b w" type="button">Listen</button><button id="up" class="t" type="button" hidden>Up</button><button id="down" class="t" type="button" hidden>Down</button><button id="both" class="t" type="button" hidden>Not sure</button><button id="show" class="w" type="button">I can't hear it, show me</button></div>
+<div class="g" id="after" hidden><button id="all" class="b" type="button">All of it again</button><button id="three" type="button">One at a time</button><button id="her" type="button">Only her</button><button id="next" type="button">Somebody else's go</button></div></div></main>
+<script>
+// Three people sing two notes each. Every one of them goes UP. The notes are 2, 3 and 4 times a low note, and then 4, 5 and 6 times a lower one. Nobody sings the low ones.
+// A lot of people hear them all the same, going DOWN, and a lot of people don't. Both sorts have been counted, and plenty can do either.
+const FIRST=[600,900,1200],THEN=[900,1125,1350],HER=[300,225];
+const LOOKS=[["#12a0a8","#1c1614","long","#f0bd98"],["#c0462c","#7a3f1d","bun","#f4cfae"],["#e3a92c","#1c1614","short","#7a4a2c"],["#6a4c93","#c9793a","curly","#f4cfae"],["#2f7d4a","#8d8478","short","#e9b48c"],["#d9698f","#3a2418","bob","#a8683e"],["#2f5da8","#d8b04c","long","#f7d7bd"],["#8a5a34","#1c1614","curly","#5e3823"]];
+function person(g,x,y,s,a,b,look,o={}){const[T,H,style,K]=LOOKS[look%8],ink="#2b2420";g.save();g.translate(x,y);g.scale(s,s);g.lineCap=g.lineJoin="round";
+ const line=(p,w,c)=>{g.strokeStyle=ink;g.lineWidth=w+7;g.beginPath();p.forEach(q=>g.lineTo(...q));g.stroke();g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const hand=(sd,t)=>{const r=t*Math.PI/180;return[sd*(34+92*Math.sin(r)),-150+92*Math.cos(r)]};
+ if(style=="long"){g.fillStyle=H;g.beginPath();g.ellipse(0,-185,37,62,0,0,7);g.fill()}
+ line([[-15,-60],[-19,28]],25,"#34445e");line([[15,-60],[19,28]],25,"#34445e");line([[-22,33],[-31,34]],13,"#f6efe0");line([[22,33],[31,34]],13,"#f6efe0");
+ g.fillStyle=T;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.moveTo(-38,-160);g.quadraticCurveTo(0,-176,38,-160);g.lineTo(31,-55);g.lineTo(-31,-55);g.closePath();g.fill();g.stroke();
+ if(o.ghost)for(const[sd,t]of[[-1,o.ghost[0]],[1,o.ghost[1]]]){g.strokeStyle="#2b2420";g.lineWidth=15;g.setLineDash([1,25]);g.beginPath();{const h=hand(sd,t);g.moveTo(sd*34,-150);g.lineTo(h[0]+(h[0]-sd*34)*.12,h[1]+(h[1]+150)*.12)}g.stroke();g.setLineDash([])}
+ for(const[sd,t]of[[-1,a],[1,b]]){const h=hand(sd,t);line([[sd*34,-150],h],19,T);g.fillStyle=K;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.arc(h[0],h[1],o.grab?19:14,0,7);g.fill();g.stroke();if(o.grab&&(o.ring==sd||o.ring==2)){g.strokeStyle="#c0462c";g.lineWidth=5;g.beginPath();g.arc(h[0],h[1],27,0,7);g.stroke()}}
+ g.fillStyle=K;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.ellipse(0,-205,29,33,0,0,7);g.fill();g.stroke();g.fillStyle=H;g.beginPath();
+ if(style=="curly"){for(let i=0;i<9;i++){const t=Math.PI*(1+i/8);g.moveTo(31*Math.cos(t)+13,-213+30*Math.sin(t));g.arc(31*Math.cos(t),-213+30*Math.sin(t),13,0,7)}}
+ else{g.moveTo(-33,-196);g.bezierCurveTo(-40,-252,40,-252,33,-196);g.bezierCurveTo(24,-222,-8,-222,-33,-196);if(style=="bun"){g.moveTo(15,-250);g.arc(0,-250,15,0,7)}if(style=="bob"){g.rect(-37,-215,12,42);g.rect(25,-215,12,42)}}
+ g.fill();g.fillStyle=ink;for(const e of[-10,10]){g.beginPath();g.arc(e,-201,3.6,0,7);g.fill()}g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.arc(0,-194,9,.4,2.74);g.stroke();g.restore()}
+
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),X=[180,740,1010],HX=460,WHO=[1,3,5],NOTE=.75,GAP=.13;
+let ac=null,going=[],timers=[],open=false,beat=-1,who='all',one=-1,said=[],heard=false;
+const y=f=>372-Math.log2(f/225)*118,say=t=>$('say').textContent=t;
+function sound(){const A=window.AudioContext||window.webkitAudioContext;if(!ac&&A)ac=new A();if(ac&&ac.state!=='running'&&ac.resume)ac.resume().catch(()=>{})}
+function tone(c,out,f,t,len,loud){const o=c.createOscillator(),v=c.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(loud,t+.05);v.gain.setValueAtTime(loud,t+len-.09);v.gain.linearRampToValueAtTime(0,t+len);o.connect(v).connect(out);o.start(t);o.stop(t+len+.01);return o}
+// what gets played: [note, when, how long, how loud]
+function score(w){const n=[];if(w=='all')[FIRST,THEN].forEach((c,k)=>c.forEach(f=>n.push([f,k*(NOTE+GAP),NOTE,.13])));if(w=='three')FIRST.forEach((f,i)=>{n.push([f,i*1.3,.5,.2],[THEN[i],i*1.3+.55,.5,.2])});if(w=='her')HER.forEach((f,k)=>n.push([f,k*(NOTE+GAP),NOTE,.4]));return n}
+function stop(){going.forEach(o=>{try{o.stop()}catch(e){}});going=[];timers.forEach(clearTimeout);timers=[];beat=-1;one=-1}
+function play(w){stop();who=w;sound();const n=score(w);if(ac){const t=ac.currentTime+.08;going=n.map(([f,a,l,v])=>tone(ac,ac.destination,f,t+a,l,v))}
+ const at=(s,f)=>timers.push(setTimeout(f,s*1000+80));if(w=='three')for(let i=0;i<3;i++){at(i*1.3,()=>{one=i;beat=0;draw()});at(i*1.3+.55,()=>{beat=1;draw()})}else{at(0,()=>{beat=0;draw()});at(NOTE+GAP,()=>{beat=1;draw()})}
+ at(w=='three'?3.75:2*NOTE+GAP+.1,()=>{beat=-1;one=-1;draw();if(!open)askThem()});draw()}
+function askThem(){heard=true;for(const b of['up','down','both'])$(b).hidden=false;$('play').textContent='Listen again';$('play').classList.remove('b');for(const b of['up','down','both'])$(b).classList.add('b');say('Did it go up, or did it go down?')}
+function lane(x,a,b,c,dashed,lit){const y0=y(a),y1=y(b);g.lineCap='round';g.strokeStyle=c;g.lineWidth=7;g.globalAlpha=.45;g.setLineDash(dashed?[3,17]:[]);g.beginPath();g.moveTo(x-46,y0);g.lineTo(x+46,y1);g.stroke();g.globalAlpha=1;
+ for(const[k,X,Y]of[[0,x-46,y0],[1,x+46,y1]]){g.beginPath();g.arc(X,Y,lit&&beat==k?30:19,0,7);g.fillStyle=lit&&beat==k?c:'#241a2e';g.fill();g.setLineDash(dashed?[3,13]:[]);g.lineWidth=6;g.stroke()}g.setLineDash([])}
+function draw(){g.clearRect(0,0,1200,640);g.fillStyle='#352542';g.fillRect(0,0,1200,640);g.fillStyle='#5b3a2a';g.fillRect(0,592,1200,48);
+ if(open){X.forEach((x,i)=>{person(g,x,588,.72,beat>=0&&(who=='all'||one==i)?28:10,beat>=0&&(who=='all'||one==i)?28:10,WHO[i]);lane(x,FIRST[i],THEN[i],LOOKS[WHO[i]][0]=='#7a4a2c'?'#fff':['#ff8f6b','#c9a4ff','#ff9cc0'][i],false,who=='all'||one==i)});
+  g.strokeStyle='#f0c64a';g.lineWidth=6;g.lineCap='round';g.setLineDash([2,14]);g.beginPath();g.ellipse(HX,440,22,25,0,0,7);g.stroke();g.beginPath();g.moveTo(HX-28,474);g.quadraticCurveTo(HX,462,HX+28,474);g.lineTo(HX+22,548);g.lineTo(HX+15,590);g.moveTo(HX-28,474);g.lineTo(HX-22,548);g.lineTo(HX-15,590);g.stroke();g.setLineDash([]);lane(HX,HER[0],HER[1],'#f0c64a',true,who=='her'||who=='all')}
+ else{for(let i=0;i<16;i++){const x=i*75;g.fillStyle=i%2?'#8f2438':'#a92f46';g.beginPath();g.moveTo(x,0);g.lineTo(x+75,0);g.lineTo(x+75,596);g.quadraticCurveTo(x+37,612,x,596);g.fill()}g.fillStyle='#f0c64a';g.fillRect(0,0,1200,16);
+  for(const k of[0,1]){g.beginPath();g.arc(530+k*140,300,beat==k?46:26,0,7);g.fillStyle=beat==k?'#f0c64a':'#6f1a2b';g.fill()}}
+ $('c').setAttribute('aria-label',open?'Three people singing. Every one of them goes up from the first note to the second. In the gap between them is the dotted outline of somebody who isn\'t there, and her note goes down.':'A red curtain. There\'s somebody singing behind it: two notes, one after the other.')}
+const words={up:'up',down:'down',both:'not sure'};
+function answer(a){stop();open=true;who='none';const last=said[said.length-1];said.push(a);
+ say((a=='up'?'You heard the three of them. They all went up. Some people hear somebody else as well, and she goes down.':a=='down'?'You heard her! She went down. And nobody\'s singing her. The three who are there all went up.':'The three of them all went up. And there\'s one nobody\'s singing, and she went down.')+(last&&a!='show'&&last!='show'?(last==a?' The one before you said that as well.':` The one before you said ${words[last]}.`):''));
+ $('ask').hidden=true;$('after').hidden=false;draw();$('all').focus({preventScroll:true})}
+function again(){stop();open=false;heard=false;$('ask').hidden=false;$('after').hidden=true;for(const b of['up','down','both'])$(b).hidden=true;$('play').textContent='Listen';$('play').classList.add('b');say(said.length?'Don\'t tell them what you said. There\'s somebody singing behind the curtain, two notes.':'There\'s somebody singing behind the curtain. Two notes. Listen.');draw()}
+$('play').onclick=()=>play('all');for(const b of['up','down','both'])$(b).onclick=()=>answer(b);$('show').onclick=()=>answer('show');$('all').onclick=()=>play('all');$('three').onclick=()=>play('three');$('her').onclick=()=>play('her');$('next').onclick=()=>{again();$('play').focus({preventScroll:true})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();draw()}});again();
+// for the check: exactly what's played, as numbers
+async function hear(w){const n=score(w),L=Math.max(...n.map(q=>q[1]+q[2]))+.2,c=new OfflineAudioContext(1,48000*L,48000);n.forEach(([f,a,l,v])=>tone(c,c.destination,f,.08+a,l,v));return Array.from((await c.startRendering()).getChannelData(0))}
+</script></body></html>
