@@ -63,5 +63,5 @@ $('keys').onclick=()=>{const v=$('key').hidden;if(v&&dark){dark=false;say('Two l
 [...ABC].forEach((x,n)=>{if(x==' ')return;const li=document.createElement('li'),b=document.createElement('b');b.textContent=x;li.append(b);for(const k of[n>>3,n&7]){const i=document.createElement('i');i.style.background=[...MARK[k]].map((m,q)=>m=='#'?`linear-gradient(${DIM[k]},${DIM[k]}) ${q%3*50}% ${(q/3|0)*50}%/33.4% 33.4% no-repeat,`:'').join('')+LIGHT[k];i.setAttribute('role','img');i.setAttribute('aria-label',NAME[k]);li.append(i)}$('key').append(li)});
 $('mine').onclick=e=>{e.preventDefault();location.hash='';open();$('t').focus()};
 addEventListener('hashchange',open);document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing())stop()});
-new IntersectionObserver(e=>{if(!e[0].isIntersecting&&playing())stop()}).observe($('c'));open();
+new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting&&playing())stop()}).observe($('c'));open();
 </script></body></html>
