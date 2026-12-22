@@ -658,9 +658,11 @@ Shapes that fit, and threads that cross. There's one to cut out.
 
 ### Eight perfect shuffles
 
-![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again](pictures/eight-shuffles.png)
+![Nine bands of coloured blocks with threads crossing between them. The top band is a rainbow in order, the middle ones are all mixed up, and the bottom one is the rainbow again. A brown cat's come straight down the left on a cream thread, and a mouse straight down the right](pictures/eight-shuffles.png)
 
-Fifty-two threads, and each one's a card. If you shuffle a pack perfectly, eight times, this is where they all go. I didn't put the colours back at the bottom. They did. The first card and the last one never move at all.
+Fifty-two threads, and each one's a card. Shuffle a pack perfectly, eight times, and they all come home. Or stop on the way, because Percy wants his dinner. All you get to say is which half goes first. I didn't put the colours back at the bottom. They did. You can touch the picture to put his dinner anywhere.
+
+[Shuffle it](https://danielvaughan.com/joos-portfolio/play/eight-shuffles.html).
 
 ### A scarf that says something
 
