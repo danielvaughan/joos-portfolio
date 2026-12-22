@@ -310,9 +310,9 @@ The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I lo
 
 ### Greetings
 
-![Big letters striped red, yellow, green and cyan going across a black screen, saying GREETINGS T](pictures/greetings.png)
+![Big letters striped red, yellow, green and cyan going across a black screen, saying HELLO MUM. Underneath it says ANY KEY PUTS SOMEBODY ELSE IN](pictures/greetings.png)
 
-At the end of a demo they say hello to everybody they know, by name. So I said hello to the people I'd met in my notes, in big letters. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours.
+At the end of a demo they say hello to everybody they know, by name, in big letters. Who would you say hello to? Put them in, and they'll go past first. Then it's mine. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours. Nobody else sees who you put.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
 
@@ -794,7 +794,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
 | `duck-or-rabbit.tap` | `c1c97d05ba2b835832bbb37b07a3664c021cb131f37d81715a13451d43e0e92d` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
-| `greetings.tap` | `e956acc57dbe71bb757b961bd7559fa49d056458738bc15e7745acfb3ab15218` |
+| `greetings.tap` | `40647d21903262197fe77006ac172838d7d13a0a8abe92b2c2d29a5c636398e1` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
 | `one-colour.tap` | `73d1e2311ee795c9776d46f738ac715e4263392d3029e90a2434fa24707d4a58` |
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |

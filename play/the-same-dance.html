@@ -2,11 +2,11 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same dance</title>
 <style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:660px;margin:auto}
 #p{position:relative}canvas{display:block;width:100%;height:auto}#you{position:absolute;left:50%;right:0;top:0;bottom:0;touch-action:none;cursor:grab}#you[hidden]{display:none}#row{padding:6px 16px 14px;display:grid;gap:8px}
-#say{margin:0;min-height:2.7em;font-weight:700}button{font:inherit;font-weight:700;min-height:52px;padding:0 16px;border:0;background:#0b7486;color:#fff;cursor:pointer}button[aria-disabled=true]{background:#8d8478}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}
+#two{display:flex;gap:8px}#two button{flex:1}#two [hidden]{display:none}#say{margin:0;min-height:2.7em;font-weight:700}button{font:inherit;font-weight:700;min-height:52px;padding:0 16px;border:0;background:#0b7486;color:#fff;cursor:pointer}button[aria-disabled=true]{background:#8d8478}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head><body><div id="w">
 <div id="p"><canvas id="c" width="1200" height="660" role="img" aria-label="Two people side by side. The one on the right is you"></canvas><div id="you" hidden></div>
 <div class="sr"><label>Your arm on the left<input id="a" type="range" min="0" max="180" value="8"></label><label>Your arm on the right<input id="b" type="range" min="0" max="180" value="8"></label></div></div>
-<div id="row"><p id="say" aria-live="polite">There's a line of people passing a step along, and you're next. You get one quick look.</p><button id="go" type="button">Show me</button></div></div>
+<p class="sr" id="tell" aria-live="polite"></p><div id="row"><p id="say" aria-live="polite">There's a line of people passing a step along, and you're next. You get one quick look.</p><div id="two"><button id="more" type="button" hidden>Look again</button><button id="go" type="button">Show me</button></div></div></div>
 <script>
 // one person, facing us. a and b are the arms: 0 is down by your side, 90's straight out, 180's straight up
 const LOOKS=[["#12a0a8","#1c1614","long","#f0bd98"],["#c0462c","#7a3f1d","bun","#f4cfae"],["#e3a92c","#1c1614","short","#7a4a2c"],["#6a4c93","#c9793a","curly","#f4cfae"],["#2f7d4a","#8d8478","short","#e9b48c"],["#d9698f","#3a2418","bob","#a8683e"],["#2f5da8","#d8b04c","long","#f7d7bd"],["#8a5a34","#1c1614","curly","#5e3823"]];
@@ -26,7 +26,7 @@ function person(g,x,y,s,a,b,look,o={}){const[T,H,style,K]=LOOKS[look%8],ink="#2b
 // You copy the one in front, from memory. Then you're the one in front, and somebody new has to copy you, and that's you as well. So every bit of change in it is yours.
 // The second time there's no looking. They tell you in words, down, low, out, high or up, and the next one's told the nearest word to what you did.
 const $=i=>document.getElementById(i),g=$('c').getContext('2d'),LOOK=1600,GO=6,NAME=['down','low','out','high','up'],near=v=>Math.round(v/45),REST=[8,8];
-const STARTS=[[158,66],[112,24],[70,150],[24,118],[62,108],[146,112]];let start,rows,words,you,phase,ring=0,timer;
+const STARTS=[[158,66],[112,24],[70,150],[24,118],[62,108],[146,112]];let start,rows,words,you,phase,ring=0,timer,looks=0;
 const line=()=>rows[rows.length-1],say=t=>$('say').textContent=t,front=()=>line()[line().length-1],told=p=>p.map(v=>NAME[near(v)]);
 function begin(w){words=w;if(!w){start=STARTS[Math.random()*STARTS.length|0];rows=[]}rows.push([start]);you=[...REST];phase='wait'}
 function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,1200,660);g.textAlign='center';
@@ -36,13 +36,15 @@ function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,1200,660);g.textAlign='cent
  person(g,300,510,1.8,P[0],P[1],n%8);person(g,900,510,1.8,you[0],you[1],(n+1)%8,{grab:phase=='copy',ring:phase=='copy'?(ring||2):0});
  g.fillStyle='#2b2420';g.font='bold 46px "Gill Sans","Trebuchet MS",sans-serif';g.fillText('you',900,640);
  if(words&&(phase=='look'||phase=='copy')){const t=told(front());g.font='bold 62px "Gill Sans","Trebuchet MS",sans-serif';[[-1,t[0]],[1,t[1]]].forEach(([s,q])=>{const w=g.measureText(q).width+44,x=300+s*184;g.fillStyle='#fff';g.strokeStyle='#2b2420';g.lineWidth=5;g.beginPath();g.roundRect(x-w/2,92,w,92,20);g.fill();g.stroke();g.fillStyle='#2b2420';g.fillText(q,x,158)})}}
-function look(){phase='look';you=[...REST];sync();const p=front();$('go').setAttribute('aria-disabled','true');$('go').textContent='Pass it on';$('c').setAttribute('aria-label',words?`They say: left arm ${told(p)[0]}, right arm ${told(p)[1]}`:`The arm on the left is about ${Math.round(p[0]/5)*5} degrees up from down, and the one on the right about ${Math.round(p[1]/5)*5}`);
- say(words?'They tell you.':'Look.');draw();clearTimeout(timer);timer=setTimeout(copy,words?500:LOOK)}
-function copy(){phase='copy';$('you').hidden=false;$('go').setAttribute('aria-disabled','false');const k=GO-line().length+1;say((words?'Do what they said. ':'Now you do it. Move your hands. ')+(k==1?'Last one.':k+' to go.'));draw()}
-function end(){phase='end';$('you').hidden=true;draw();$('go').textContent=words?'Another line':'Now do it in words';
+// Look again as often as you like, and each go's twice as long as the last, up to six seconds. Your arms stay where you'd got them, but you can't move them while you're looking. So it's still from memory.
+function look(again){phase='look';looks=again?looks+1:0;if(!again)you=[...REST];$('you').hidden=true;sync();const p=front();$('more').setAttribute('aria-disabled','true');$('go').setAttribute('aria-disabled','true');$('go').textContent='Pass it on';$('c').setAttribute('aria-label',words?`They say: left arm ${told(p)[0]}, right arm ${told(p)[1]}`:`The arm on the left is about ${Math.round(p[0]/5)*5} degrees up from down, and the one on the right about ${Math.round(p[1]/5)*5}`);
+ say(words?'They tell you.':'Look.');$('tell').textContent=$('c').getAttribute('aria-label');draw();clearTimeout(timer);timer=setTimeout(copy,words?500:Math.min(6000,LOOK*2**looks))}
+function copy(){phase='copy';$('you').hidden=false;$('more').hidden=words;$('more').setAttribute('aria-disabled','false');$('go').setAttribute('aria-disabled','false');const k=GO-line().length+1;say((words?'Do what they said. ':'Now you do it. Move your hands. ')+(k==1?'Last one.':k+' to go.'));draw()}
+function end(){phase='end';$('you').hidden=$('more').hidden=true;draw();$('go').textContent=words?'Another line':'Now do it in words';
  $('c').setAttribute('aria-label','The whole line, first to last. The dots by the last one are where the first one had their arms');say(words?'The top line, you looked. The bottom line, you were told.':'That\'s the line. The dots are how it started. You were everybody but the first one.')}
 $('go').onclick=()=>{if($('go').getAttribute('aria-disabled')=='true')return;if(phase=='wait')return look();if(phase=='end'){begin(!words);return look()}
  line().push(words?[...you]:[...you]);$('you').hidden=true;if(line().length>GO){end()}else look()};
+$('more').onclick=()=>{if(phase=='copy')look(true)};
 function sync(){$('a').value=you[0];$('b').value=you[1]}
 $('a').oninput=$('b').oninput=()=>{if(phase!='copy')return sync();you=[+$('a').value,+$('b').value];draw()};for(const[i,s]of[['a',-1],['b',1]]){$(i).onfocus=()=>{ring=s;draw()};$(i).onblur=()=>{ring=0;draw()}}
 let held=0;const at=e=>{const r=$('c').getBoundingClientRect(),k=1200/r.width;return[(e.clientX-r.left)*k-900,(e.clientY-r.top)*k-510]};
