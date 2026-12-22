@@ -247,11 +247,11 @@ A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. 
 
 ### Just the feet
 
-![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
+![Two pairs of empty shoes walking along red floorboards in the dark, one pair above the other. The bottom pair's higher off the floor, and the turquoise one's up on its toe](pictures/just-the-feet.png)
 
-Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
+Two pairs of shoes and nobody in them. Which ones are happier? There's only ever one thing different. Do eight and you get your own happy ones, and you can send them to somebody and see if they get it. Then do cross, and look at the two together. I don't know what you'll say. It doesn't keep your answers or tell anybody, so I still won't.
 
-[Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
+[Say which are happier](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
 
 ### Your arm isn't long enough
 
