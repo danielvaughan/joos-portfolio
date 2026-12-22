@@ -194,9 +194,9 @@ Somebody's sent you some lace. Any key does one more go round. If it turns into 
 
 ### Until it stops
 
-![Tall stripes of green, some fat and some thin, with thin blue lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
+![A wide curtain on a black Spectrum screen, with eight bright green bands across it, fading to blue and then black in between. There are thin turquoise lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
 
-Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. You can do it with your eyes shut, or with the sound off. The stripes go wow for the same reason the strings do.
+Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. Every wow's a band going past. So you can do it with your eyes shut, or with the sound off.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
 
@@ -815,7 +815,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `two-sticks-each.tap` | `1c01e392716053fa94756956e24157716801793e91424e97510d346aa865a195` |
 | `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
-| `until-it-stops.tap` | `5181de782d0a95238dc64b50aee5e33bddf79ff5de024020226b2ce3c8c6e3d9` |
+| `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
 | `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
 | `one-speaker.tap` | `e4a1f4be3b904b6203bcb8a9cd49585f2cb3f15eb56a72db8c6831326d7ae8a1` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
