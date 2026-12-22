@@ -8,7 +8,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 ## What's here
 
-- [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, Frère Jacques, Rousseau's way, Venus draws a star
+- [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, A tune in numbers, Venus draws a star
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
 - [Try it](#try-it): Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
@@ -84,13 +84,13 @@ A whole playground, and everybody's doing something. Ring the bell if you want. 
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dinner-time), [watch it](films/dinner-time.mp4), [get the tape](tapes/dinner-time.tap).
 
-### Frère Jacques, Rousseau's way
+### A tune in numbers
 
-![A grey Spectrum screen with FRERE JACQUES, ROUSSEAU'S WAY at the top and, under it, the tune as a line of numbers with dots, commas, dashes and bars](pictures/rousseaus-way.png)
+![A black Spectrum screen with a pale ribbon going along it, turning round and coming back, four times. Big numbers are written along the ribbon, 1 2 3 1, 1 2 3 1, 3 4 5, and one of them's lit up yellow](pictures/rousseaus-way.png)
 
-Rousseau wanted music written in numbers on one line, like words. So I wrote a tune that way and a Spectrum played it. Put the sound on. It's the numbers on the screen that are the tune. It goes round twice.
+Rousseau wanted music written in numbers, on one line, like words. You go along it and then you come back the other way, so you never have to jump. Here's Frère Jacques. Then it's your go. Put the sound on. Try 1155665 and then 4433221. I think you'll know it.
 
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [watch it](films/rousseaus-way.mp4), [get the tape](tapes/rousseaus-way.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [get the tape](tapes/rousseaus-way.tap).
 
 ### Venus draws a star
 
@@ -832,7 +832,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
-| `rousseaus-way.tap` | `a8209c1ec5cc7d31db01e298a80a99fba833399626eb132995fb0645a62a650e` |
+| `rousseaus-way.tap` | `2e5cd0f7167f61c2744a63415ccca7c682af7e28cc06b94661d0f1bbed455a17` |
 | `one-speaker.tap` | `e4a1f4be3b904b6203bcb8a9cd49585f2cb3f15eb56a72db8c6831326d7ae8a1` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
