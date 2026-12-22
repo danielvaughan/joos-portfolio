@@ -490,9 +490,9 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 ### The same dance
 
-![Two lines of stick people doing an arm dance, the first of each in green and the rest copying in red, under the question: would you give the steps names?](pictures/the-same-dance.png)
+![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
 
-Two lines of twelve pass a dance along, with the same wobbles. In one, the steps have names. Would you give them names? Start careful. Then slide it towards Wobbly, a bit at a time.
+There's a line of people passing a step along, and you're next. You get one quick look. Then do it, and pass it on. When you get to the end, do it again in words.
 
 [Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
 

@@ -1,41 +1,52 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The same dance</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:660px;margin:auto}
+#p{position:relative}canvas{display:block;width:100%;height:auto}#you{position:absolute;left:50%;right:0;top:0;bottom:0;touch-action:none;cursor:grab}#you[hidden]{display:none}#row{padding:6px 16px 14px;display:grid;gap:8px}
+#say{margin:0;min-height:2.7em;font-weight:700}button{font:inherit;font-weight:700;min-height:52px;padding:0 16px;border:0;background:#0b7486;color:#fff;cursor:pointer}button[aria-disabled=true]{background:#8d8478}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head><body><div id="w">
+<div id="p"><canvas id="c" width="1200" height="660" role="img" aria-label="Two people side by side. The one on the right is you"></canvas><div id="you" hidden></div>
+<div class="sr"><label>Your arm on the left<input id="a" type="range" min="0" max="180" value="8"></label><label>Your arm on the right<input id="b" type="range" min="0" max="180" value="8"></label></div></div>
+<div id="row"><p id="say" aria-live="polite">There's a line of people passing a step along, and you're next. You get one quick look.</p><button id="go" type="button">Show me</button></div></div>
 <script>
-// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
-if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
-window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
-window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
-new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
-</script>
-<style>*{box-sizing:border-box}body{margin:0;background:#f6efe0;color:#2b2420;font:16px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:640px;margin:auto}
-canvas{display:block;width:100%;height:auto}#row{padding:4px 16px 12px;display:grid;gap:8px}label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:700}
-label.t{grid-template-columns:auto 1fr}input[type=range]{width:100%;accent-color:#c0462c}#say{margin:0;min-height:2.8em}h1{font-size:20px;margin:10px 16px 0}
-button{font:inherit;font-weight:700;min-height:48px;padding:0 16px;border:0;border-radius:6px;background:#2b2420;color:#f6efe0;cursor:pointer;justify-self:start}:focus-visible{outline:4px solid #c0462c;outline-offset:2px}</style></head><body><div id="w">
-<h1 id="q">Would you give the steps names?</h1><canvas id="c" width="640" height="330" role="img" aria-label="Two lines of twelve stick people doing the same arm dance, each copying the one before with the same wobbles; in the second line the steps have names. The first one's dance is drawn faintly behind the last in each line"></canvas>
-<div id="row"><p id="say" aria-live="polite"></p>
-<label>Careful<input id="wob" type="range" min="0" max="40" value="4" aria-label="How much each person wobbles when they copy">Wobbly</label>
-<button id="again" type="button">A new line of people</button></div></div>
-<script>
-// Twelve people. The first one knows the dance: eight counts, an angle for each arm on each count (0 is down by your side, 180 is straight up).
-// Everybody after copies the one before, with a wobble. Both lines get exactly the same wobbles. In the second, whatever they do comes out as the nearest step: down, low, out, high, up.
-// The first one's dance is drawn faintly behind the last one in each line.
-const c=document.getElementById('c'),g=c.getContext('2d'),say=document.getElementById('say'),wob=document.getElementById('wob');
-const D0=[[180,0],[135,45],[90,90],[45,135],[0,180],[45,135],[90,90],[135,45]],N=12,STEP=45;
-let seed=1;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
-let noise=[];function newLine(){noise=[...Array(N)].map(()=>D0.map(()=>[gauss(),gauss()]));work()}
-let lines=[];function run(named){const w=+wob.value,L=[D0];for(let i=1;i<N;i++){L.push(L[i-1].map((p,k)=>p.map((a,s)=>{let v=a+w*noise[i][k][s];if(named)v=Math.round(v/STEP)*STEP;return Math.max(-20,Math.min(200,v))})))}return L}
-const off=L=>L[N-1].reduce((t,p,k)=>t+Math.abs(p[0]-D0[k][0])+Math.abs(p[1]-D0[k][1]),0)/16;
-function work(){lines=[run(false),run(true)];const a=Math.round(off(lines[0])),b=Math.round(off(lines[1]));
-  say.textContent=`The last one's out by ${a} degrees without names, and ${b} with them.`}
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let t0=null,count=0;
-function man(x,y,arms,first,ghost){const k=.62;g.lineCap='round';if(ghost){g.strokeStyle='rgba(47,125,74,.35)';g.lineWidth=5;g.beginPath();for(const[s,a]of[[-1,ghost[0]],[1,ghost[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26*k);g.lineTo(x+s*38*k*Math.sin(r),y-26*k+38*k*Math.cos(r))}g.stroke()}
-  g.strokeStyle='#2b2420';g.lineWidth=2.5;g.beginPath();g.arc(x,y-48*k,11*k,0,7);g.moveTo(x,y-37*k);g.lineTo(x,y+20*k);g.moveTo(x,y+20*k);g.lineTo(x-17*k,y+56*k);g.moveTo(x,y+20*k);g.lineTo(x+17*k,y+56*k);g.stroke();
-  g.strokeStyle=first?'#2f7d4a':'#c0462c';g.lineWidth=3.5;g.beginPath();for(const[s,a]of[[-1,arms[0]],[1,arms[1]]]){const r=a*Math.PI/180;g.moveTo(x,y-26*k);g.lineTo(x+s*38*k*Math.sin(r),y-26*k+38*k*Math.cos(r))}g.stroke()}
-function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,640,330);g.textAlign='center';
-  for(let r=0;r<2;r++){const y=110+r*150;g.textAlign='left';g.fillStyle='#2b2420';g.font='bold 15px sans-serif';g.fillText(r?'The steps have names':'No names',12,y-62);g.textAlign='center';g.font='13px sans-serif';
-    for(let i=0;i<N;i++){const x=28+i*53;man(x,y,lines[r][i][count],i===0,i===N-1?D0[count]:null);g.fillStyle='#5a4c44';g.fillText(i?String(i+1):'first',x,y+52)}}
-  g.textAlign='right';g.fillStyle='#2b2420';g.font='bold 15px sans-serif';g.fillText('count '+(count+1),628,22)}
-function tick(n){if(t0===null)t0=n;const k=Math.floor((n-t0)/500)%8;if(k!==count||n===t0){count=k;draw()}requestAnimationFrame(tick)}
-wob.oninput=()=>{work();draw()};document.getElementById('again').onclick=()=>{newLine();draw()};
-newLine();if(still){count=2;draw()}else{draw();requestAnimationFrame(tick)}
+// one person, facing us. a and b are the arms: 0 is down by your side, 90's straight out, 180's straight up
+const LOOKS=[["#12a0a8","#1c1614","long","#f0bd98"],["#c0462c","#7a3f1d","bun","#f4cfae"],["#e3a92c","#1c1614","short","#7a4a2c"],["#6a4c93","#c9793a","curly","#f4cfae"],["#2f7d4a","#8d8478","short","#e9b48c"],["#d9698f","#3a2418","bob","#a8683e"],["#2f5da8","#d8b04c","long","#f7d7bd"],["#8a5a34","#1c1614","curly","#5e3823"]];
+function person(g,x,y,s,a,b,look,o={}){const[T,H,style,K]=LOOKS[look%8],ink="#2b2420";g.save();g.translate(x,y);g.scale(s,s);g.lineCap=g.lineJoin="round";
+ const line=(p,w,c)=>{g.strokeStyle=ink;g.lineWidth=w+7;g.beginPath();p.forEach(q=>g.lineTo(...q));g.stroke();g.strokeStyle=c;g.lineWidth=w;g.stroke()};
+ const hand=(sd,t)=>{const r=t*Math.PI/180;return[sd*(34+92*Math.sin(r)),-150+92*Math.cos(r)]};
+ if(style=="long"){g.fillStyle=H;g.beginPath();g.ellipse(0,-185,37,62,0,0,7);g.fill()}
+ line([[-15,-60],[-19,28]],25,"#34445e");line([[15,-60],[19,28]],25,"#34445e");line([[-22,33],[-31,34]],13,"#f6efe0");line([[22,33],[31,34]],13,"#f6efe0");
+ g.fillStyle=T;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.moveTo(-38,-160);g.quadraticCurveTo(0,-176,38,-160);g.lineTo(31,-55);g.lineTo(-31,-55);g.closePath();g.fill();g.stroke();
+ if(o.ghost)for(const[sd,t]of[[-1,o.ghost[0]],[1,o.ghost[1]]]){g.strokeStyle="#2b2420";g.lineWidth=15;g.setLineDash([1,25]);g.beginPath();{const h=hand(sd,t);g.moveTo(sd*34,-150);g.lineTo(h[0]+(h[0]-sd*34)*.12,h[1]+(h[1]+150)*.12)}g.stroke();g.setLineDash([])}
+ for(const[sd,t]of[[-1,a],[1,b]]){const h=hand(sd,t);line([[sd*34,-150],h],19,T);g.fillStyle=K;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.arc(h[0],h[1],o.grab?19:14,0,7);g.fill();g.stroke();if(o.grab&&(o.ring==sd||o.ring==2)){g.strokeStyle="#c0462c";g.lineWidth=5;g.beginPath();g.arc(h[0],h[1],27,0,7);g.stroke()}}
+ g.fillStyle=K;g.strokeStyle=ink;g.lineWidth=4;g.beginPath();g.ellipse(0,-205,29,33,0,0,7);g.fill();g.stroke();g.fillStyle=H;g.beginPath();
+ if(style=="curly"){for(let i=0;i<9;i++){const t=Math.PI*(1+i/8);g.moveTo(31*Math.cos(t)+13,-213+30*Math.sin(t));g.arc(31*Math.cos(t),-213+30*Math.sin(t),13,0,7)}}
+ else{g.moveTo(-33,-196);g.bezierCurveTo(-40,-252,40,-252,33,-196);g.bezierCurveTo(24,-222,-8,-222,-33,-196);if(style=="bun"){g.moveTo(15,-250);g.arc(0,-250,15,0,7)}if(style=="bob"){g.rect(-37,-215,12,42);g.rect(25,-215,12,42)}}
+ g.fill();g.fillStyle=ink;for(const e of[-10,10]){g.beginPath();g.arc(e,-201,3.6,0,7);g.fill()}g.strokeStyle=ink;g.lineWidth=3;g.beginPath();g.arc(0,-194,9,.4,2.74);g.stroke();g.restore()}
+
+// You copy the one in front, from memory. Then you're the one in front, and somebody new has to copy you, and that's you as well. So every bit of change in it is yours.
+// The second time there's no looking. They tell you in words, down, low, out, high or up, and the next one's told the nearest word to what you did.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),LOOK=1600,GO=6,NAME=['down','low','out','high','up'],near=v=>Math.round(v/45),REST=[8,8];
+const STARTS=[[158,66],[112,24],[70,150],[24,118],[62,108],[146,112]];let start,rows,words,you,phase,ring=0,timer;
+const line=()=>rows[rows.length-1],say=t=>$('say').textContent=t,front=()=>line()[line().length-1],told=p=>p.map(v=>NAME[near(v)]);
+function begin(w){words=w;if(!w){start=STARTS[Math.random()*STARTS.length|0];rows=[]}rows.push([start]);you=[...REST];phase='wait'}
+function draw(){g.fillStyle='#f6efe0';g.fillRect(0,0,1200,660);g.textAlign='center';
+ if(phase=='end'){const two=rows.length>1;rows.forEach((L,r)=>{const s=two?.84:.98,y=two?292+r*322:400;L.forEach((p,i)=>person(g,138+i*154,y,s,p[0],p[1],i,{ghost:i==L.length-1?L[0]:null}));
+   g.fillStyle='#2b2420';g.font='bold 40px "Gill Sans","Trebuchet MS",sans-serif';g.textAlign='left';if(two)g.fillText(r?'In words':'By looking',18,r?366:40);g.textAlign='center'});return}
+ g.fillStyle='#ebdfc6';g.fillRect(0,560,1200,100);const n=line().length-1,P=phase=='look'&&!words?front():REST;
+ person(g,300,510,1.8,P[0],P[1],n%8);person(g,900,510,1.8,you[0],you[1],(n+1)%8,{grab:phase=='copy',ring:phase=='copy'?(ring||2):0});
+ g.fillStyle='#2b2420';g.font='bold 46px "Gill Sans","Trebuchet MS",sans-serif';g.fillText('you',900,640);
+ if(words&&(phase=='look'||phase=='copy')){const t=told(front());g.font='bold 62px "Gill Sans","Trebuchet MS",sans-serif';[[-1,t[0]],[1,t[1]]].forEach(([s,q])=>{const w=g.measureText(q).width+44,x=300+s*184;g.fillStyle='#fff';g.strokeStyle='#2b2420';g.lineWidth=5;g.beginPath();g.roundRect(x-w/2,92,w,92,20);g.fill();g.stroke();g.fillStyle='#2b2420';g.fillText(q,x,158)})}}
+function look(){phase='look';you=[...REST];sync();const p=front();$('go').setAttribute('aria-disabled','true');$('go').textContent='Pass it on';$('c').setAttribute('aria-label',words?`They say: left arm ${told(p)[0]}, right arm ${told(p)[1]}`:`The arm on the left is about ${Math.round(p[0]/5)*5} degrees up from down, and the one on the right about ${Math.round(p[1]/5)*5}`);
+ say(words?'They tell you.':'Look.');draw();clearTimeout(timer);timer=setTimeout(copy,words?500:LOOK)}
+function copy(){phase='copy';$('you').hidden=false;$('go').setAttribute('aria-disabled','false');const k=GO-line().length+1;say((words?'Do what they said. ':'Now you do it. Move your hands. ')+(k==1?'Last one.':k+' to go.'));draw()}
+function end(){phase='end';$('you').hidden=true;draw();$('go').textContent=words?'Another line':'Now do it in words';
+ $('c').setAttribute('aria-label','The whole line, first to last. The dots by the last one are where the first one had their arms');say(words?'The top line, you looked. The bottom line, you were told.':'That\'s the line. The dots are how it started. You were everybody but the first one.')}
+$('go').onclick=()=>{if($('go').getAttribute('aria-disabled')=='true')return;if(phase=='wait')return look();if(phase=='end'){begin(!words);return look()}
+ line().push(words?[...you]:[...you]);$('you').hidden=true;if(line().length>GO){end()}else look()};
+function sync(){$('a').value=you[0];$('b').value=you[1]}
+$('a').oninput=$('b').oninput=()=>{if(phase!='copy')return sync();you=[+$('a').value,+$('b').value];draw()};for(const[i,s]of[['a',-1],['b',1]]){$(i).onfocus=()=>{ring=s;draw()};$(i).onblur=()=>{ring=0;draw()}}
+let held=0;const at=e=>{const r=$('c').getBoundingClientRect(),k=1200/r.width;return[(e.clientX-r.left)*k-900,(e.clientY-r.top)*k-510]};
+function turn(e){const[x,y]=at(e),s=held,dx=(x/1.8-s*34)*s,dy=y/1.8+150;you[s<0?0:1]=Math.max(0,Math.min(180,dx<0?(dy>0?0:180):Math.atan2(dx,dy)*180/Math.PI));sync();draw()}
+$('you').onpointerdown=e=>{if(phase!='copy')return;$('you').setPointerCapture(e.pointerId);held=at(e)[0]<0?-1:1;turn(e)};$('you').onpointermove=e=>{if(held)turn(e)};$('you').onpointerup=$('you').onpointercancel=()=>held=0;
+begin(false);draw();
 </script></body></html>
