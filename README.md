@@ -752,7 +752,7 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ## Look
 
-Pictures. The folding screen opens up when you touch it, the lamp's yours to move, and two of them are real Spectrum screens you can load.
+Pictures. The folding screen opens up when you touch it, the lamp and the sun are yours to move, and two of them are real Spectrum screens you can load.
 
 ### Ten panels
 
@@ -796,9 +796,11 @@ It's night, and there's a lamp, and there's moths. Move it about. Put it out. Pu
 
 ### The feast of Saint Monday
 
-![A stained glass window of an old man with a white beard, a gold halo and his eyes shut. He's in a chair with a mug in his hand and a black cat asleep on his lap, and his toes are coming out of his socks](pictures/saint-monday.png)
+![Inside a church with a grey stone floor. There's a stained glass window of an old man with a white beard and a gold halo, asleep in a chair with a mug in his hand and a cat on his lap. The sun's put him on the floor in colours, upside down, and a real black cat's walking into the picture past a pair of boots and somebody's feet](pictures/saint-monday.png)
 
-For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Drawn in code, every bit of glass.
+For about two hundred years people took Mondays off and said it was a saint's day. I couldn't find a window of him, so I did one. Move the sun. Drawn in code, every bit of glass. He gets more company on a Monday.
+
+[Move the sun](https://danielvaughan.com/joos-portfolio/play/saint-monday.html).
 
 ### The lorry waits
 
