@@ -17,31 +17,40 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=
 html,body{margin:0;background:#efe6d2;color:#1d2a44;font:17px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}
 canvas{display:block;width:100%;height:auto}
 #below{padding:10px 16px 14px;max-width:960px;margin:auto}
-#row{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:72px}
+#row{display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:3.2em}
 #say{margin:0;font-weight:700}#say span{display:block;font-weight:400}
-button{font:inherit;font-weight:700;min-height:56px;min-width:118px;padding:0 14px;border:0;background:#1d4c96;color:#fff;cursor:pointer}
+#two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}[hidden]{display:none!important}#two button{min-width:0;padding:0 6px}button{font:inherit;font-weight:700;min-height:56px;min-width:118px;padding:0 14px;border:0;background:#1d4c96;color:#fff;cursor:pointer}
 label{display:flex;gap:12px;align-items:center;min-height:44px}
 input{flex:1;min-width:0;height:40px;accent-color:#1d4c96}
 :focus-visible{outline:4px solid #b8322c;outline-offset:2px}
 </style>
 <canvas id="c" width="1920" height="1120" role="img" aria-label="A piece of knitting in eight stripes, all blue. The bottom half is under a piece of card."></canvas>
-<div id="below"><div id="row"><p id="say" role="status"></p><button id="lift" type="button" aria-pressed="false">Lift the card</button></div>
+<div id="below"><div id="row"><p id="say" role="status"></p></div><div id="two"><button id="lift" type="button" aria-pressed="false">Lift the card</button><button id="near" type="button" aria-pressed="false">Look closer</button></div>
 <label><span>Today</span><input id="on" type="range" min="0" max="100" value="0" aria-label="How far ahead to look, from today to five years on"><span>Five years</span></label></div>
 <script>
 // Eight blue wools in a sunny window since 20 December 2026. Each one takes longer to go than the one before. What's under the card doesn't go at all.
 const $=i=>document.getElementById(i),C=$("c"),g=C.getContext("2d"),START=Date.UTC(2026,11,20),DAY=864e5;
-// How many midsummer days before you'd notice. 3 to 8 are the middles of the times on the German Wikipedia page; 1 and 2 are mine, halving back.
-const D=[1.5,3,6,18,28,49,105,550],BLUE=[[31,79,156],[33,81,158],[30,77,153],[32,80,155],[30,78,158],[33,79,154],[31,80,157],[31,78,155]],WOOL=[[226,220,203],[214,219,214],[222,216,206],[206,213,216],[221,214,199],[210,216,217],[218,213,205],[212,214,211]];
-let up=0,upWant=0,seen="";
-const sun=d=>{const a=new Date(START+d*DAY),y=(Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate())-Date.UTC(a.getUTCFullYear(),0,1))/DAY;return .62+.38*Math.cos(2*Math.PI*(y-172)/365)};   // a winter day's worth about a quarter of a summer one
+// How much light it takes before you can only just tell, in millions of lux hours, for the real ones in daylight: Canadian Conservation Institute.
+const D=[.22,.6,1.5,3.5,8,20,50,120],BLUE=[[31,79,156],[33,81,158],[30,77,153],[32,80,155],[30,78,158],[33,79,154],[31,80,157],[31,78,155]],WOOL=[[226,220,203],[214,219,214],[222,216,206],[206,213,216],[221,214,199],[210,216,217],[218,213,205],[212,214,211]];
+let up=0,upWant=0,seen="",near=false;
+// An ordinary day's light through a window that faces south in Manchester, month by month: PVGIS, 2005 to 2020, 110 lumens to a watt, and the glass keeps a fifth. A real day's a lot more or a lot less.
+const MONTH=[1.126,1.925,2.558,2.954,2.746,2.577,2.582,2.546,2.608,2.026,1.671,1.295].map(k=>k*110*.8/1000);
+const sun=d=>{const a=new Date(START+d*DAY),m=a.getUTCMonth()+(a.getUTCDate()-15)/30.5+12,i=Math.floor(m);return MONTH[i%12]+(MONTH[(i+1)%12]-MONTH[i%12])*(m-i)};
 const SUM=[0];for(let i=0;i<40000;i++)SUM.push(SUM[i]+sun(i));
-const light=d=>{const i=Math.max(0,Math.min(39998,Math.floor(d)));return SUM[i]+(SUM[i+1]-SUM[i])*Math.min(1,Math.max(0,d-i))};
-const gone=(k,d)=>1-Math.exp(-.36*light(d)/D[k]),rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const light=d=>{const i=Math.max(0,Math.min(39998,Math.floor(d)));return SUM[i]+(SUM[i+1]-SUM[i])*Math.min(1,Math.max(0,((d-i)*24-8)/8))};   // it's only light from about eight till four, this end of the year
+// How different two colours look (that's what the sum's for), so that when a wool's had its light, it's gone exactly as far as you can only just tell: 1.8
+const lab=c=>{const[r,g,b]=c.map(v=>(v/=255)>.04045?((v+.055)/1.055)**2.4:v/12.92),f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*r+.3576*g+.1805*b)/.95047),y=f(.2126*r+.7152*g+.0722*b),z=f((.0193*r+.1192*g+.9505*b)/1.08883);return[116*y-16,500*(x-y),200*(y-z)]};
+const mix=(k,f)=>BLUE[k].map((v,i)=>v+(WOOL[k][i]-v)*f),apart=(k,f)=>{const a=lab(BLUE[k]),b=lab(mix(k,f));return Math.hypot(...a.map((v,i)=>v-b[i]))};
+const RATE=D.map((_,k)=>{let a=0,b=1;for(let i=0;i<40;i++){const m=(a+b)/2;if(apart(k,m)<1.8)a=m;else b=m}return-Math.log(1-a)});
+const gone=(k,d)=>1-Math.exp(-RATE[k]*light(d)/D[k]),rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
 const today=()=>Math.max(0,(Date.now()-START)/DAY);let force=null;
 function ahead(){const v=+$("on").value/100;return(force===null?today():force)+Math.pow(v,2.6)*1826}
 const SW=20,SH=23,X0=160,Y0=70,COLS=80,ROWS=43;
 function stitch(x,y,c,s){const f=k=>`rgb(${c.map(v=>Math.round(Math.max(0,Math.min(255,v*k)))).join()})`;g.fillStyle=f(.5);g.fillRect(x-SW/2-.5,y-SH/2,SW+1,SH+1);for(const m of[-1,1]){g.save();g.translate(x+m*4.9,y);g.rotate(m*-.42);g.fillStyle=f((m<0?1.07:.93)*s);g.beginPath();g.ellipse(0,0,5.5,13.5,0,0,7);g.fill();g.strokeStyle=f((m<0?.86:.74)*s);g.lineWidth=1.3;g.stroke();g.restore()}}
-function draw(){const d=ahead(),fade=D.map((_,k)=>gone(k,d));g.fillStyle="#efe6d2";g.fillRect(0,0,1920,1120);
+// Look closer: no stitches, only the two blues of each one, touching. The top's been in the window and the bottom's been under the card
+function close(fade){g.fillStyle="#efe6d2";g.fillRect(0,0,1920,1120);g.textAlign="center";g.fillStyle="#1d2a44";g.font='700 60px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif';for(let k=0;k<8;k++){const x=74+k*224,c=f=>`rgb(${mix(k,f).map(Math.round).join()})`;g.fillStyle=c(fade[k]);g.fillRect(x,130,204,400);g.fillStyle=c(0);g.fillRect(x,530,204,400);g.fillStyle="#1d2a44";g.fillText(k+1,x+102,1010)}g.font='44px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif';g.fillText("In the window",960,90);g.fillText("Under the card",960,1080)}
+function draw(){const d=ahead(),fade=D.map((_,k)=>gone(k,d));if(near)close(fade);else knit(fade);tell(d)}
+function knit(fade){g.fillStyle="#efe6d2";g.fillRect(0,0,1920,1120);
   // the sill, and the sun through the window
   g.fillStyle="#f8f1de";g.beginPath();g.moveTo(60,0);g.lineTo(900,0);g.lineTo(1230,1120);g.lineTo(390,1120);g.fill();g.beginPath();g.moveTo(980,0);g.lineTo(1820,0);g.lineTo(1920,340);g.lineTo(1920,1120);g.lineTo(1310,1120);g.fill();
   g.fillStyle="rgba(60,40,20,.18)";g.fillRect(X0+6,Y0+8,COLS*SW+6,ROWS*SH-6);g.fillStyle="#16305e";g.fillRect(X0-4,Y0-4,COLS*SW+8,ROWS*SH-4);
@@ -49,9 +58,10 @@ function draw(){const d=ahead(),fade=D.map((_,k)=>gone(k,d));g.fillStyle="#efe6d
   const e=up*up*(3-2*up),cy=Y0+22*SH-6+e*620;g.save();g.translate(960,cy);g.rotate(e*.05);g.fillStyle="rgba(50,30,15,.25)";g.fillRect(-838,10,1690,560);g.fillStyle="#d9b36c";g.fillRect(-850,0,1700,560);g.fillStyle="#b98f49";g.fillRect(-850,0,1700,5);
   g.fillStyle="#2a1c22";g.textAlign="center";g.font='700 46px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif';for(let k=0;k<8;k++)g.fillText(k+1,-960+X0+(k+.5)*200,64);
   g.font='44px "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif';g.fillText("In the window since the twentieth of December",0,250);g.restore();
-  const when=new Date(START+d*DAY).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),n=D.map((x,k)=>light(d)>=x?k+1:0).filter(Boolean),last=n[n.length-1]||0,names=["","one","two","three","four","five","six","seven"];
-  const m=last===0?"You can't tell yet.":last===1?"Number one's going.":last===2?"One and two are going.":last===8?"Even number eight's going.":`One to ${names[last]} are going.`;if(m+when!==seen){seen=m+when;$("say").innerHTML="";$("say").append(when+". ",Object.assign(document.createElement("span"),{textContent:m}))}}
-let raf=0,lt=0;function move(t){const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;up+=Math.sign(upWant-up)*Math.min(Math.abs(upWant-up),dt*2.2);draw();raf=up!==upWant?requestAnimationFrame(move):0}
-$("lift").onclick=()=>{upWant=upWant?0:1;$("lift").textContent=upWant?"Put it back":"Lift the card";$("lift").setAttribute("aria-pressed",!!upWant);lt=performance.now();if(!raf)raf=requestAnimationFrame(move)};$("on").oninput=()=>{if(!raf)draw()};draw();setInterval(()=>{if(!raf)draw()},6e4);
+}
+function tell(d){const when=new Date(START+d*DAY).toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}),n=D.map((x,k)=>light(d)>=x?k+1:0).filter(Boolean),last=n[n.length-1]||0,names=["","one","two","three","four","five","six","seven"];
+  m=near?"The top half's had the sun, and the bottom hasn't. Where can you see a join?":last===0?"You can't tell yet.":last===1?"Number one's just started.":last===2?"One and two have started.":last===8?"Even number eight's started.":`One to ${names[last]} have started.`;if(m+when!==seen){seen=m+when;$("say").innerHTML="";$("say").append(when+". ",Object.assign(document.createElement("span"),{textContent:m}))}}
+const FAR=C.getAttribute("aria-label");let raf=0,lt=0;function move(t){const dt=Math.min(.05,(t-lt)/1000||.016);lt=t;up+=Math.sign(upWant-up)*Math.min(Math.abs(upWant-up),dt*2.2);draw();raf=up!==upWant?requestAnimationFrame(move):0}
+$("lift").onclick=()=>{upWant=upWant?0:1;$("lift").textContent=upWant?"Put it back":"Lift the card";$("lift").setAttribute("aria-pressed",!!upWant);lt=performance.now();if(!raf)raf=requestAnimationFrame(move)};$("near").onclick=()=>{near=!near;$("near").textContent=near?"Stand back":"Look closer";$("near").setAttribute("aria-pressed",near);$("lift").hidden=near;$("near").style.gridColumn=near?"1/-1":"";C.setAttribute("aria-label",near?"Eight plain blue squares, each one half from the window and half from under the card, touching.":FAR);if(!raf)draw()};$("on").oninput=()=>{if(!raf)draw()};draw();setInterval(()=>{if(!raf)draw()},6e4);
 </script>
 </html>

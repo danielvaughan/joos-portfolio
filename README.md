@@ -530,9 +530,9 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 ### Eight blues
 
-![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left to nearly as blue as the bottom on the right](pictures/eight-blues.png)
+![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left, through paler blues, to a blue you can't tell from the bottom on the right](pictures/eight-blues.png)
 
-I knitted this, and it went in the window on the twentieth of December. They're all the same blue. Come back in a fortnight. Real ones are for measuring sunshine, and each one takes about twice as long to fade as the one before. If you can't wait, there's a slider.
+I knitted this, and it went in the window on the twentieth of December. They were all the same blue. Look closer, and see how many joins you can find. Come back, and there'll be more. Real ones are for measuring sunshine, and each one needs two or three times as much light as the one before. If you can't wait, there's a slider.
 
 [See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
 
