@@ -46,5 +46,7 @@ function step(dt){t+=dt;const was=lid;lid=cl(lid+(held?dt/.75:-dt/1.05));idle=he
   const away=!lap&&idle>9&&his>=1;look+=((away?1:0)-look)*Math.min(1,dt*4);if(away&&idle>10)say("It's rude to stare.")}
 const b=$("b");b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);press(1)};b.onpointerup=b.onpointercancel=()=>press(0);b.onkeydown=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!e.repeat)press(1)}};b.onkeyup=e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();press(0)}};b.onblur=()=>press(0);b.oncontextmenu=e=>e.preventDefault();b.onclick=e=>{if(!e.detail&&!e.pointerType){press(1);if(held)setTimeout(()=>press(0),1600)}};
 function loop(m){const dt=Math.min(.05,(m-last)/1000||0);last=m;if(!stop.on){step(dt);draw()}requestAnimationFrame(loop)}draw();requestAnimationFrame(loop);
+// On a phone, a finger going down isn't leave to make a noise. Coming up is. (And an iPhone stops the sound when it locks.)
+for(const k of['pointerup','touchend','click'])addEventListener(k,()=>{if(ac&&ac.state!=='running'&&ac.state!=='closed')ac.resume().catch(()=>{})},true);
 </script>
 </html>
