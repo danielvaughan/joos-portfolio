@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>It just closes</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#e9cf9a;color:#2f1d10;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:560px;margin:auto}#b{position:relative}canvas{display:block;width:100%;height:auto}
+#b button{position:absolute;width:12%;min-width:36px;aspect-ratio:1;min-height:0;padding:0;margin:0;border-radius:50%;background:#0b6f8055;border:3px solid #0b6f80;transform:translate(-50%,-50%)}#b button:hover{background:#0b6f80aa}
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:2fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-width:0;min-height:52px;border:0;background:#0b6f80;color:#fff;cursor:pointer;touch-action:manipulation}#x{background:#6b4226}button[aria-disabled=true]{opacity:.45;cursor:default}button:focus-visible{outline:4px solid #2f1d10;outline-offset:2px}</style></head><body>
+<main><div id="b"><canvas id="c" width="1120" height="1000" role="img"></canvas></div><div id="r"><p id="say" aria-live="polite"></p><div id="g"><button id="n" type="button">Join the next two</button><button id="x" type="button">Rub it out</button></div></div></main>
+<script>
+// The seed has sixteen ends, going round: the arms of the cross, the corners and the dots. Start at any gap and join the two ends beside it, then the next one out on each side, and so on, eight times.
+// Eight joins between nine separate bits make one bit, with no loop in it. So there's only one way round it, wherever you start.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),W=1120,H=1000,still=matchMedia('(prefers-reduced-motion:reduce)').matches,Q=Math.PI/2;
+const ENDS=[[0,-4],[2,-4],[4,-4],[4,-2],[4,0],[4,2],[4,4],[2,4],[0,4],[-2,4],[-4,4],[-4,2],[-4,0],[-4,-2],[-4,-4],[-2,-4]],NAME=['the top of the cross','a corner','a dot','a corner','the right arm of the cross','a corner','a dot','a corner','the bottom of the cross','a corner','a dot','a corner','the left arm of the cross','a corner','a dot','a corner'];
+const SEED=[[[0,-4],[0,4]],[[-4,0],[4,0]],...[[1,1],[1,-1],[-1,1],[-1,-1]].map(([a,b])=>[[2*a,4*b],[2*a,2*b],[4*a,2*b]])];
+let gap=-1,done=0,grow=0,view=null,path=null,at=0,way=0,seen=new Set,last=0,raf=0,near=true;
+// every gap is one of two drawings, turned round or flipped over
+const put=(q)=>{const r=gap%4,f=r>1,n=gap>>2;let[x,y]=q;if(f)[x,y]=[-y,-x];for(let i=0;i<n;i++)[x,y]=[-y,x];return[x,y]};
+function arc(k){const c=gap%4==0||gap%4==3?1:3,P=[],go=(cx,cy,r,a,b)=>{const n=Math.max(16,Math.ceil(r*Math.abs(b-a)*4));for(let i=0;i<=n;i++){const t=a+(b-a)*i/n;P.push([cx+r*Math.cos(t),cy+r*Math.sin(t)])}},R=1+2*k,l=-4-(c-R),r=c+R-4;
+ if(l>8)go(-4,4,l-8,0,Q);if(l>0)go(-4,-4,l,Q,2*Q);go(c,-4,R,2*Q,4*Q);if(r>0)go(4,-4,r,0,Q);if(r>8)go(4,4,r-8,Q,2*Q);return P.map(put)}
+const walls=()=>{const w=[...SEED];for(let k=0;k<done;k++)w.push(arc(k));return w};
+// the way in, down the middle of the gap between the lines: the cheapest walk from outside to the first gap, where being near a line costs a lot
+function walk(){const S=.25,O=21,N=2*O/S+1,D=new Float32Array(N*N).fill(9),I=p=>Math.round((p[1]+O)/S)*N+Math.round((p[0]+O)/S);
+ const dot=(x,y)=>{const m=6;const i0=Math.round((x+O)/S),j0=Math.round((y+O)/S);for(let j=-m;j<=m;j++)for(let i=-m;i<=m;i++){const a=i0+i,b=j0+j;if(a<0||b<0||a>=N||b>=N)continue;const d=Math.hypot(a*S-O-x,b*S-O-y);if(d<D[b*N+a])D[b*N+a]=d}};
+ for(const w of walls())for(let i=1;i<w.length;i++){const[a,b]=[w[i-1],w[i]],n=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])*8);for(let j=0;j<=n;j++)dot(a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n)}for(const i of[2,6,10,14])dot(...ENDS[i]);
+ const mid=(i,o)=>{const a=ENDS[(i+16)%16],b=ENDS[(i+17)%16],x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;return Math.abs(x)>=4&&Math.abs(y)<4?[x+Math.sign(x)*o,y]:[x,y+Math.sign(y)*o]},from=I(mid(gap+8,9)),to=I(mid(gap,.1));
+ const C=new Float64Array(N*N).fill(1e9),B=new Int32Array(N*N).fill(-1),heap=[[0,from]];C[from]=0;
+ while(heap.length){const t=heap[0],e=heap.pop();if(heap.length){heap[0]=e;let i=0;for(;;){let j=2*i+1;if(j>=heap.length)break;if(j+1<heap.length&&heap[j+1][0]<heap[j][0])j++;if(heap[i][0]<=heap[j][0])break;[heap[i],heap[j]]=[heap[j],heap[i]];i=j}}const[c,p]=t;if(c>C[p])continue;if(p==to)break;const x=p%N,y=p/N|0;
+  for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=N||Y>=N)continue;const q=Y*N+X,d=D[q];if(d<.3)continue;const v=c+Math.hypot(a,b)*S*(1+12*Math.max(0,1-d)**2);if(v<C[q]){C[q]=v;B[q]=p;let i=heap.push([v,q])-1;while(i){const j=i-1>>1;if(heap[j][0]<=heap[i][0])break;[heap[i],heap[j]]=[heap[j],heap[i]];i=j}}}}
+ let P=[];for(let p=to;p>=0;p=B[p])P.push([p%N*S-O,(p/N|0)*S-O]);P.reverse();for(let k=0;k<5;k++)P=P.map((p,i)=>i&&i<P.length-1?[(P[i-1][0]+2*p[0]+P[i+1][0])/4,(P[i-1][1]+2*p[1]+P[i+1][1])/4]:p);
+ let s=0;return P.map((p,i)=>{if(i)s+=Math.hypot(p[0]-P[i-1][0],p[1]-P[i-1][1]);return[...p,s]})}
+const spot=s=>{let a=0,b=path.length-1;if(s<=0)return path[0];if(s>=path[b][2])return path[b];while(b-a>1){const m=a+b>>1;path[m][2]<=s?a=m:b=m}const p=path[a],q=path[b],t=(s-p[2])/(q[2]-p[2]);return[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]};
+const PEOPLE=26,STEP=1.45,COAT=['#c0392b','#1f6f78','#7a3b8f','#d9822b','#2c5aa0','#3d7a3a','#b8336a'],HAIR=['#1b1210','#5a3620','#1b1210','#8a5a2b','#d8c7a8','#2b1a18'],SKIN=['#f0c39c','#8a5a3c','#e3b083','#5f3b28','#f4d2b4'];
+const inside=()=>path[path.length-1][2];
+// what's in the picture: close up on the seed to begin with, and further off as it grows
+function want(){let a=-6.6,b=6.6,c=-5.9,d=5.9;for(let k=0;k<done;k++)for(const[x,y]of arc(k)){a=Math.min(a,x-1.4);b=Math.max(b,x+1.4);c=Math.min(c,y-2);d=Math.max(d,y+1)}const s=Math.min(W/(b-a),H/(d-c));return[(a+b)/2,(c+d)/2,s]}
+function line(P,t=1){let n=0;const L=[0];for(let i=1;i<P.length;i++)L.push(n+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));g.beginPath();g.moveTo(...P[0]);for(let i=1;i<P.length;i++){if(L[i]>n*t){const f=(n*t-L[i-1])/(L[i]-L[i-1]);g.lineTo(P[i-1][0]+(P[i][0]-P[i-1][0])*f,P[i-1][1]+(P[i][1]-P[i-1][1])*f);break}g.lineTo(...P[i])}g.stroke()}
+function draw(){const v=view||(view=want());g.setTransform(1,0,0,1,0,0);g.fillStyle='#e9cf9a';g.fillRect(0,0,W,H);g.setTransform(v[2],0,0,v[2],W/2-v[0]*v[2],H/2-v[1]*v[2]);g.lineCap=g.lineJoin='round';
+ for(const[c,w,o]of[['#fbeccb',.62,.12],['#7c5230',.42,0]]){g.strokeStyle=g.fillStyle=c;g.lineWidth=w;g.save();g.translate(o,o);for(const s of SEED)line(s);for(const i of[2,6,10,14]){g.beginPath();g.arc(...ENDS[i],.38+(o?.06:0),0,7);g.fill()}for(let k=0;k<done;k++)line(arc(k),k==done-1?grow:1);g.restore()}
+ if(gap>=0&&done<8&&grow>=1)for(const i of[gap-done,gap+1+done]){const e=ENDS[(i+16)%16];g.strokeStyle='#0b6f80';g.lineWidth=.3;g.beginPath();g.arc(...e,.95,0,7);g.stroke()}
+ if(path&&way!=0||path&&at>0){const L=[];for(let i=0;i<PEOPLE;i++){const s=at-i*STEP;if(s>0)L.push([...spot(Math.min(s,inside())),i])}
+  g.strokeStyle='#2b1a18';g.lineWidth=.13;for(let i=1;i<L.length;i++){g.beginPath();g.moveTo(L[i-1][0],L[i-1][1]-.55);g.quadraticCurveTo((L[i-1][0]+L[i][0])/2,(L[i-1][1]+L[i][1])/2-.25,L[i][0],L[i][1]-.55);g.stroke()}
+  L.sort((a,b)=>a[1]-b[1]);for(const[x,y,i]of L){const h=still?0:Math.abs(Math.sin(at*2.2+i*1.57))*.14;g.save();g.translate(x,y-h);g.fillStyle='#2b1a18';g.fillRect(-.26,.18,.18,.42);g.fillRect(.08,.18,.18,.42);g.fillStyle=COAT[i%7];g.beginPath();g.moveTo(-.2,-.78);g.lineTo(.2,-.78);g.lineTo(.5,.32);g.lineTo(-.5,.32);g.fill();g.fillStyle=HAIR[i%6];g.beginPath();g.arc(0,-1.1,.42,0,7);g.fill();g.fillStyle=SKIN[i%5];g.beginPath();g.arc(0,-1.02,.31,0,7);g.fill();g.restore()}}}
+const say=t=>{if($('say').textContent!=t)$('say').textContent=t};
+function gaps(){for(const b of document.querySelectorAll('#b button'))b.remove();if(gap>=0)return;const v=want();ENDS.forEach((e,i)=>{const f=ENDS[(i+1)%16],b=document.createElement('button');let x=(e[0]+f[0])/2,y=(e[1]+f[1])/2;const o=.75;if(Math.abs(x)>=4&&Math.abs(y)<4)x+=Math.sign(x)*o;else y+=Math.sign(y)*o;b.type='button';b.setAttribute('aria-label',`Start between ${NAME[i]} and ${NAME[(i+1)%16]}`);b.style.left=((x-v[0])*v[2]+W/2)/W*100+'%';b.style.top=((y-v[1])*v[2]+H/2)/H*100+'%';b.onclick=()=>{gap=i;gaps();join();$('n').focus({preventScroll:true})};$('b').append(b)})}
+function label(){const n=$('n'),off=gap<0;n.setAttribute('aria-disabled',off);n.textContent=done<8?'Join the next two':way?(still?'A bit further':'Stop there'):at>0?(at>=full()&&!back?'And out again':'Carry on'):'Send them in';$('x').setAttribute('aria-disabled',off);
+ $('c').setAttribute('aria-label',done<8?`A cross, four corners and four dots, drawn in sand${done?`, with ${done} line${done>1?'s':''} joining the ends round the outside`:''}.`:'A labyrinth drawn in sand. Its path goes round and round, back and forth, without ever splitting, till it gets to the middle.'+(at>0?' A line of people holding hands is going along it.':''))}
+const full=()=>inside();let back=false;
+function join(){if(done>=8)return;done++;grow=still?1:0;if(done==8){path=walk();seen.add(gap);say(seen.size>1?'It closes again. It doesn\'t matter where you start.':'And it closes! There\'s one way in, and it goes everywhere.')}else say(done==1?'Now the next one out, on each side. Go round what\'s there.':done==7?'One more.':'And the next one out.');if(still)view=want();label();wake()}
+function rub(){gap=-1;done=0;path=null;at=way=0;back=false;view=null;gaps();say(seen.size?'Try a different gap.':'A cross, four corners and four dots. Press any gap.');label();draw()}
+function march(d){at+=d*way;if(way>0&&at>=full()){at=full();way=0;back=false;say('That\'s the middle. There isn\'t anything here. Now they have to come out.')}if(way<0&&at<=0){at=0;way=0;back=false;say('Everybody\'s out. Rub it out, and start from a different gap.')}}
+function press(){if(gap<0)return;if(done<8){grow=1;join();return}if(way&&!still){way=0;say('They\'ve stopped.')}else{if(!way){way=back?-1:at>=full()?-1:1;if(way<0)back=true;say(way>0?'In they go. Watch for when they go past each other.':'The last one in goes first.')}if(still)march(45)}label();draw();wake()}
+function tick(){raf=0;const t=performance.now(),d=Math.min(60,t-last)/1000;last=t;let on=false;if(grow<1&&done){grow=Math.min(1,grow+d*1.7);on=true}if(way&&!still){march(d*11);on=true;if(!way)label()}
+ const w=want();if(view&&Math.abs(view[2]-w[2])+Math.abs(view[0]-w[0])+Math.abs(view[1]-w[1])>.02){view=view.map((q,i)=>q+(w[i]-q)*Math.min(1,d*5));on=true}else if(view)view=w;draw();if(on)wake()}
+function wake(){if(!raf&&near&&!document.hidden){last=performance.now();raf=requestAnimationFrame(tick)}}
+$('n').onclick=press;$('x').onclick=()=>{if(gap>=0){rub();document.querySelector('#b button').focus({preventScroll:true})}};new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;if(near)wake()}).observe($('c'));document.addEventListener('visibilitychange',wake);
+view=want();rub();
+</script></body></html>
