@@ -254,9 +254,9 @@ A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes
 
 ### Dez's theme, two ways
 
-![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom, three coloured bars show how loud each voice is](pictures/three-voices.png)
+![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom are the tune, the bass, the chords and the drums, with a bar for how loud each one is and the word IN or OUT. The chords are out, and their dots have gone dark blue](pictures/three-voices.png)
 
-Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. I like the speaker better in some places. If you've got a real one it needs to be a 128.
+Dez's theme for Dalex After Hours again. It starts off on one speaker that's only on or off, and then it's on the chip in a Spectrum 128, and that's got three voices. Press 1 to swap over whenever you like. It never loses its place. And on the chip you can take somebody out, and hear what they were doing. I like the speaker better in some places. If you've got a real one it needs to be a 128.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
 
@@ -807,7 +807,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `after-hours.tap` | `96a8038b7857064dbb1c0d3bca8f25786c0b340d86f6b445e67312bc591fb3f1` |
-| `three-voices.tap` | `ad1be9ff2ff7e3b0297b665a347e930edfdd607e642be635171e7e0718f0c451` |
+| `three-voices.tap` | `844cf86765556d1a2e9b419f8b3bbc6d3a2be58b2629ddd13c2299c1e776b4c4` |
 | `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
 | `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
 | `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
