@@ -3,9 +3,11 @@
 <script>
 // Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
 if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
-window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
 window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
-new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
 </script>
 <style>*{box-sizing:border-box}body{margin:0;background:#f7c9c4;color:#2a1a22;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto}#row{display:grid;gap:8px;padding:10px 16px 14px}#say{margin:0;min-height:2.7em}label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;font-weight:700}input{width:100%;min-width:0;height:44px;accent-color:#b3202a}button{font:inherit;font-weight:700;min-height:52px;border:0;background:#b3202a;color:#fff;cursor:pointer}button:focus-visible,input:focus-visible{outline:4px solid #1b3f8f;outline-offset:2px}</style></head><body>
 <canvas id="c" width="1440" height="880" role="img"></canvas><div id="row"><p id="say" aria-live="polite"></p><label>Kind<input id="m" type="range" min="0" max="100" value="0" aria-label="How mean the ice cream man is">Mean</label><button id="b" type="button" aria-pressed="false">Cut it in half</button></div>
