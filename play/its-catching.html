@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>It's catching</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f7f2e7;color:#4a1512;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:560px;margin:auto}#b{position:relative}canvas{display:block;width:100%;height:auto}
+#g{position:absolute;inset:0;display:grid;grid-template:repeat(6,1fr)/repeat(6,1fr)}#g button{min-width:0;min-height:0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#g button:focus-visible{outline:5px solid #0b5f6e;outline-offset:-6px;border-radius:8px}
+#r{padding:10px 16px 14px}#say{margin:0 0 10px;min-height:4.05em;font-weight:700}#x{font:inherit;font-weight:700;width:100%;min-height:52px;border:0;background:#8f2b24;color:#fff;cursor:pointer;touch-action:manipulation}#x:focus-visible{outline:4px solid #0b5f6e;outline-offset:2px}</style></head><body>
+<main><div id="b"><canvas id="c" width="1200" height="1170" role="img" aria-label="Six rows of six faces, every other one red, all fitting together with no gaps"></canvas><div id="g" role="group" aria-label="Thirty-six people. Arrow keys move, Enter sets somebody off."></div></div><div id="r"><p id="say" aria-live="polite"></p><button id="x" type="button">Everybody stop</button></div></main>
+<script>
+// Six rows of six people trying not to laugh. If one person beside, above or below you is laughing you can hold it. If it's two you can't. That's my rule, I made it up. Nobody stops till you tell them.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),N=6,W=100,H=97.5,S=2,still=matchMedia('(prefers-reduced-motion:reduce)').matches,INK='#b0342c',BARE='#f7f2e7',FEWEST=6;
+let on=new Uint8Array(N*N),lev=new Float32Array(N*N),since=new Float32Array(N*N).fill(-9),mine=0,turn=0,due=0,raf=0,last=0,near=true,told=false,clock=0;
+let seed=9;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647,NOSE=[...Array(36)].map(rnd),LEAN=[...Array(36)].map(()=>rnd()*.56-.28);
+const next=i=>{const c=i%N,r=i/N|0;return[c?i-1:-1,c<N-1?i+1:-1,r?i-N:-1,r<N-1?i+N:-1].filter(j=>j>=0)},by=i=>next(i).filter(j=>on[j]).length;
+// How hard everybody's edges shake just here. It's one rule for the whole wall, so two neighbours can't come apart, and it dies off at the outside so the wall stays full.
+function shake(x,y){const u=Math.max(0,Math.min(N-1,x/W-.5)),v=Math.max(0,Math.min(N-1,y/H-.5)),a=Math.min(N-2,u|0),b=Math.min(N-2,v|0),p=u-a,q=v-b,k=(lev[b*N+a]*(1-p)+lev[b*N+a+1]*p)*(1-q)+(lev[b*N+N+a]*(1-p)+lev[b*N+N+a+1]*p)*q,e=Math.min(x,N*W-x,y,N*H-y);return 6*k*Math.max(0,Math.min(1,e/22))}
+const bend=(x,y)=>{const k=shake(x,y);return[x+k*Math.sin(y*.152+.012*x),y+k*Math.sin(x*.126+1.1)*.95]};
+function cell(i){const x=i%N*W,y=(i/N|0)*H,P=[],go=(a,b,c,d)=>{for(let j=0;j<30;j++)P.push(bend(a+(c-a)*j/30,b+(d-b)*j/30))};go(x,y,x+W,y);go(x+W,y,x+W,y+H);go(x+W,y+H,x,y+H);go(x,y+H,x,y);return P}
+const trace=P=>{g.beginPath();P.forEach((p,j)=>j?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]))};
+function curve(P,shut){g.beginPath();const n=P.length,a=j=>shut?P[(j+n)%n]:P[Math.max(0,Math.min(n-1,j))];g.moveTo(...P[0]);for(let j=0;j<(shut?n:n-1);j++){const[p,q,r,s]=[a(j-1),a(j),a(j+1),a(j+2)];g.bezierCurveTo(q[0]+(r[0]-p[0])/6,q[1]+(r[1]-p[1])/6,r[0]-(s[0]-q[0])/6,r[1]-(s[1]-q[1])/6,r[0],r[1])}}
+function face(i){const red=(i%N+(i/N|0))%2,no=red?BARE:INK,me=red?INK:BARE,L=lev[i],t=clock-since[i],bob=on[i]&&!still&&t<2.4?Math.sin(t*19)*2.6*(1-t/2.4):0,near1=next(i).filter(j=>on[j]);
+ g.save();g.translate(i%N*W+50,(i/N|0)*H+48.5+bob);g.rotate(LEAN[i]*L);g.translate(-50,-50);g.strokeStyle=g.fillStyle=no;g.lineWidth=2.8;g.lineCap=g.lineJoin='round';const l=(P,s)=>{curve(P,s);g.stroke()},dot=(x,y,r)=>{g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+ const hold=!on[i]&&near1.length;let ex=0,ey=0;if(hold){const j=near1[0];ex=(j%N-i%N)*4;ey=((j/N|0)-(i/N|0))*3.5}
+ for(const x of[31,69]){const z=x>50?1:-1;if(L>.5){l([[x-10,44],[x-5,33],[x+5,33],[x+10,44]]);l([[x-9,20],[x,15.5],[x+9,20]])}else if(hold){dot(x+ex,41+ey,4.8);l([[x-9,24-z*5],[x+9,24+z*5]])}else{dot(x,42,4.6);l([[x-9,28],[x+9,28]])}}
+ const z=NOSE[i]>.5?1:-1,k=NOSE[i]*7;l([[50-z*2,40],[50+z*(5+k*.5),53+k*.3],[50-z,55+k*.3]]);
+ if(L>.5){const d=(12+17*L)*(.55+.45*L);g.beginPath();g.moveTo(22,62);g.quadraticCurveTo(50,69,78,62);g.bezierCurveTo(76,62+d*1.32,24,62+d*1.32,22,62);g.closePath();g.fill();if(NOSE[i]>.25){g.strokeStyle=me;g.lineWidth=2.4;l([[29,70.5],[50,74.5],[71,70.5]])}}
+ else if(hold){l([[41,70],[46,66],[50,71],[54,66],[59,70]]);l([[24,60],[19,68],[24,76]]);l([[76,60],[81,68],[76,76]])}else l([[34,70],[66,70]]);g.restore()}
+function draw(){g.setTransform(S,0,0,S,0,0);g.fillStyle=BARE;g.fillRect(0,0,N*W,N*H);for(let i=0;i<N*N;i++)if((i%N+(i/N|0))%2){g.fillStyle=INK;trace(cell(i));g.fill()}for(let i=0;i<N*N;i++)face(i)}
+const n=()=>on.reduce((a,b)=>a+b,0),say=t=>{if($('say').textContent!==t)$('say').textContent=t};
+function names(){for(let i=0;i<N*N;i++)B[i].setAttribute('aria-label',`Row ${(i/N|0)+1}, number ${i%N+1}: ${on[i]?'laughing':by(i)?'holding it in':'straight face'}`)}
+function go(i){on[i]=1;since[i]=clock;if(still)lev[i]=1}
+function words(caught){const k=n();if(k==N*N)say(mine==FEWEST?`That's everybody, and you only started ${mine}. It can't be done with fewer.`:`That's everybody. You started ${mine} of them, and the rest caught it. It can be done with fewer.`);
+ else if(caught)say(`${told?'':'One person laughing next to you, you can hold it. Two, and you\'ve had it. '}It's stopped at ${k}. Set somebody else off.`);
+ else say(mine==1?'Everybody next to them\'s holding it in. Set somebody else off.':`That's ${mine} you've started. They're holding it in.`);if(caught)told=true}
+let caught=0;
+function round(){const L=[];for(let i=0;i<N*N;i++)if(!on[i])if(by(i)>1)L.push(i);
+ for(const i of L)go(i);caught+=L.length;turn=L.length>0;if(turn)due=clock+.42;else words(caught);names()}
+function hit(i){if(on[i])return;go(i);mine++;if(!turn)caught=0;turn=1;due=clock+.5;names();wake()}
+function stop(){on.fill(0);if(still)lev.fill(0);mine=0;turn=0;names();say('They\'re all trying not to laugh. Set somebody off.');wake()}
+function frame(t){raf=0;const d=last?Math.min(.05,(t-last)/1e3):.016;last=t;clock+=d;let busy=turn;for(let i=0;i<N*N;i++){const w=on[i],e=lev[i];if(e!==w){lev[i]=Math.abs(w-e)<.02?w:e+(w-e)*(1-Math.exp(-d*9));busy=1}if(!still&&on[i]&&clock-since[i]<2.4)busy=1}
+ if(turn&&clock>=due)round();draw();if((busy||turn)&&near&&!document.hidden)raf=requestAnimationFrame(frame);else last=0}
+const wake=()=>{if(!raf&&near&&!document.hidden)raf=requestAnimationFrame(frame)};
+const B=[...Array(N*N)].map((_,i)=>{const b=document.createElement('button');b.type='button';b.tabIndex=i?-1:0;b.onclick=()=>{roam(i,false);hit(i)};$('g').append(b);return b});let here=0;
+function roam(i,f=true){B[here].tabIndex=-1;here=i;B[i].tabIndex=0;if(f)B[i].focus()}
+$('g').addEventListener('keydown',e=>{const c=here%N,r=here/N|0,m={ArrowLeft:c&&here-1,ArrowRight:c<N-1&&here+1,ArrowUp:r&&here-N,ArrowDown:r<N-1&&here+N,Home:r*N,End:r*N+N-1},k=e.key;if(k in m){e.preventDefault();if(m[k]!==false&&!(k=='ArrowLeft'&&!c)&&!(k=='ArrowUp'&&!r))roam(m[k])}});
+$('x').onclick=stop;new IntersectionObserver(e=>{near=e[e.length-1].isIntersecting;wake()}).observe($('b'));document.addEventListener('visibilitychange',wake);stop();draw();
+</script></body></html>
