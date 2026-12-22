@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, A tune in numbers, Venus draws a star
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
-- [Try it](#try-it): Turn it till it's a tune, It just closes, Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
+- [Try it](#try-it): Call for the cup, Turn it till it's a tune, It just closes, Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
 - [Meet somebody](#meet-somebody): From the bridge, It's catching, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -319,6 +319,14 @@ At the end of a demo they say hello to everybody they know, by name, in big lett
 ## Try it
 
 How things work. Push them and see.
+
+### Call for the cup
+
+![A big blue-green kettle with its lid on, a brown cat sitting next to it with his ears out sideways, and an empty white cup. Rings of dots spread out over the top of it, yellow near the kettle and tiny and pale blue at the edge](pictures/call-for-the-cup.png)
+
+There's a kettle on, and you can't see in it. Press when it's boiling. Put the sound on. The dots are the noise, in case you can't hear it. The deep bits are the big yellow ones. The words at the bottom of the hill are from a poem somebody in China wrote, nearly eight hundred years ago, about listening to the water.
+
+[Put the kettle on](https://danielvaughan.com/joos-portfolio/play/call-for-the-cup.html).
 
 ### Turn it till it's a tune
 
