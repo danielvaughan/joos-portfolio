@@ -203,7 +203,7 @@ How things work. Push them and see.
 
 Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
 
-[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
+[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html), [get the page to print](play/lazy-soap.pdf).
 
 ### Stir the cat
 
