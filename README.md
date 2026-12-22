@@ -721,9 +721,9 @@ A Spectrum, doing things I didn't think it could.
 
 ### After hours
 
-![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
+![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top, with a 1 at one end and a 9 at the other. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
 
-Everybody's gone home, and somebody's left the music on. Every light in the mill's a note, and Percy's in the tune. Put the sound on. It's one evening, one night and one morning, in forty-eight seconds, and then it goes round again. If you've got a real one it needs to be a 128.
+Everybody's gone home, and somebody's left the music on. Every light in the mill's a note, and Percy's in the tune. Watch it, and then you play. The top windows are 1 to 9. Put the sound on. You can't get a wrong one, they're all out of Dez's tune. When you play, everybody plays. Leave it alone and his comes back. If you've got a real one it needs to be a 128.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?after-hours), [get the tape](tapes/after-hours.tap).
 
@@ -857,7 +857,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
-| `after-hours.tap` | `96a8038b7857064dbb1c0d3bca8f25786c0b340d86f6b445e67312bc591fb3f1` |
+| `after-hours.tap` | `75fb10b9908a403442b236732131ae3d7ff3f64554fd8f1fb40f9aec2aa62e5b` |
 | `three-voices.tap` | `3e77cf3b2fdd9ce3cd630d4e1f8fb3d98b7880778cc0e52e69c3ed033e177840` |
 | `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
 | `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
