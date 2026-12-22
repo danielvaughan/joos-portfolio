@@ -848,7 +848,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
-| `rousseaus-way.tap` | `2e5cd0f7167f61c2744a63415ccca7c682af7e28cc06b94661d0f1bbed455a17` |
+| `rousseaus-way.tap` | `43e05414a612ee829c11e68b8466201f9f50946412f158b5c9c857f0b9d92d19` |
 | `one-speaker.tap` | `e4a1f4be3b904b6203bcb8a9cd49585f2cb3f15eb56a72db8c6831326d7ae8a1` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
