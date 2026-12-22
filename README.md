@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, Frère Jacques, Rousseau's way, Venus draws a star
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
-- [Try it](#try-it): Up or down?, It's in the lights, There's no tune on it, Frying, Turn it over, Did it push it?, Just the feet, Lazy soap, Come back, The longest night, Can he get across?, A penny lick, There's something in there, One candle, Your arm isn't long enough, Say it on a bobbin, It isn't black, One tick of cat, There's something in there, by Christmas, Eating the ship, Nineteen, then look up, Feet this way, Eight blues, Nobody's up yet, The same dance, Stir the cat
+- [Try it](#try-it): Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
 - [Meet somebody](#meet-somebody): From the bridge, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -328,6 +328,22 @@ There's somebody singing behind the curtain, two notes. Did it go up, or down? S
 
 [Listen](https://danielvaughan.com/joos-portfolio/play/up-or-down.html).
 
+### Turn it over
+
+![A thin bridge of grey stones in a lopsided hump between two brick walls, over a canal. Percy, a dark brown cat, is sitting where it bends, on the left](pictures/turn-it-over.png)
+
+It's stones on a string. Hang Percy on it wherever you like, and turn it over. It's a bridge! Now walk him along it. The yellow dots are where the pushing goes. He's a very heavy cat.
+
+[Hang him up](https://danielvaughan.com/joos-portfolio/play/turn-it-over.html).
+
+### There's something in there, by Christmas
+
+![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
+
+The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. It goes by the date where you are, and there's a slider to look back.
+
+[See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
+
 ### It's in the lights
 
 ![A knitted Christmas tree on a dark blue night with a gold star, snow, and rows of coloured lights in twos. The lights say SAVE ME A MINCE PIE](pictures/in-the-lights.png)
@@ -336,29 +352,13 @@ Say something to somebody, and it turns into the lights on a tree. You get a lin
 
 [Send somebody some lights](https://danielvaughan.com/joos-portfolio/play/in-the-lights.html).
 
-### There's no tune on it
+### The same dance
 
-![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
+![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
 
-Dez did his bass and his chords and his drums, and he left the tune off. So you do it. Five notes, and they're the only five his own tune uses. Put the sound on. A dot on a key means it's in the chord he's playing. You don't have to.
+There's a line of people passing a step along, and you're next. You get one quick look. Then do it, and pass it on. When you get to the end, do it again in words.
 
-[Put a tune on it](https://danielvaughan.com/joos-portfolio/play/no-tune-on-it.html).
-
-### Frying
-
-![A sandy sea floor with fifty little orange shrimps on it, each with one big claw, and a few white oyster shells in among them. Tiny round babies are drifting past up above. There's a strip along the bottom with a line in it for every snap](pictures/frying.png)
-
-It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the sound on. The little ones going past are baby oysters. They're looking for somewhere to live.
-
-[Put a shrimp down](https://danielvaughan.com/joos-portfolio/play/frying.html).
-
-### Turn it over
-
-![A thin bridge of grey stones in a lopsided hump between two brick walls, over a canal. Percy, a dark brown cat, is sitting where it bends, on the left](pictures/turn-it-over.png)
-
-It's stones on a string. Hang Percy on it wherever you like, and turn it over. It's a bridge! Now walk him along it. The yellow dots are where the pushing goes. He's a very heavy cat.
-
-[Hang him up](https://danielvaughan.com/joos-portfolio/play/turn-it-over.html).
+[Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
 
 ### Did it push it?
 
@@ -368,37 +368,13 @@ A red ball rolls up to a white one and the white one goes. Did the red one push 
 
 [Have a go](https://danielvaughan.com/joos-portfolio/play/did-it-push-it.html).
 
-### Just the feet
+### There's no tune on it
 
-![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
+![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
 
-Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
+Dez did his bass and his chords and his drums, and he left the tune off. So you do it. Five notes, and they're the only five his own tune uses. Put the sound on. A dot on a key means it's in the chord he's playing. You don't have to.
 
-[Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
-
-### Lazy soap
-
-![Five coloured pins standing up, joined by shiny stripy walls of soap that meet in threes](pictures/lazy-soap.png)
-
-Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
-
-[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
-
-### Come back
-
-![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
-
-A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. Then turn the water round. You can draw your own. You can poke it on its way home as well, and it doesn't mind as much as you'd think.
-
-[Let go of the tree](https://danielvaughan.com/joos-portfolio/play/pond.html).
-
-### The longest night
-
-![Knitting with yellow at both sides and dark blue in the middle. The blue leans over: it bulges out to the left near the top and to the right lower down](pictures/longest-night.png)
-
-When do the evenings start getting lighter? And the mornings? Put a pin in for each, and then I'll knit it. It's Manchester this winter. A row's a night and a stitch is a minute.
-
-[Put a pin in](https://danielvaughan.com/joos-portfolio/play/longest-night.html).
+[Put a tune on it](https://danielvaughan.com/joos-portfolio/play/no-tune-on-it.html).
 
 ### Can he get across?
 
@@ -408,6 +384,30 @@ There's a lake in Japan, and when it freezes, a god walks over it to see his wif
 
 [Tie the knots](https://danielvaughan.com/joos-portfolio/play/can-he-get-across.html).
 
+### Come back
+
+![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
+
+A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. Then turn the water round. You can draw your own. You can poke it on its way home as well, and it doesn't mind as much as you'd think.
+
+[Let go of the tree](https://danielvaughan.com/joos-portfolio/play/pond.html).
+
+### Frying
+
+![A sandy sea floor with fifty little orange shrimps on it, each with one big claw, and a few white oyster shells in among them. Tiny round babies are drifting past up above. There's a strip along the bottom with a line in it for every snap](pictures/frying.png)
+
+It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the sound on. The little ones going past are baby oysters. They're looking for somewhere to live.
+
+[Put a shrimp down](https://danielvaughan.com/joos-portfolio/play/frying.html).
+
+### Just the feet
+
+![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
+
+Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
+
+[Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
+
 ### A penny lick
 
 ![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
@@ -415,6 +415,22 @@ There's a lake in Japan, and when it freezes, a god walks over it to see his wif
 Two ice creams. They look the same, and there's half as much in one of them. You be the ice cream man, and see how mean you can be before it shows. It's the glass. It bends the light, so what's inside looks half as wide again. You had to give it back when you'd licked it.
 
 [Be the ice cream man](https://danielvaughan.com/joos-portfolio/play/penny-lick.html).
+
+### The longest night
+
+![Knitting with yellow at both sides and dark blue in the middle. The blue leans over: it bulges out to the left near the top and to the right lower down](pictures/longest-night.png)
+
+When do the evenings start getting lighter? And the mornings? Put a pin in for each, and then I'll knit it. It's Manchester this winter. A row's a night and a stitch is a minute.
+
+[Put a pin in](https://danielvaughan.com/joos-portfolio/play/longest-night.html).
+
+### Your arm isn't long enough
+
+![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
+
+A page that gets smaller all the way down, and a lump of glass to read it with. Push it about. There's somebody under it. People had lumps of glass like this before they had spectacles. Make it rounder and the words get bigger, and bendier.
+
+[Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
 
 ### There's something in there
 
@@ -424,21 +440,29 @@ I've knitted you something. It looks plain, but it's eight different blues, and 
 
 [See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
 
-### One candle
+### Lazy soap
 
-![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
+![Five coloured pins standing up, joined by shiny stripy walls of soap that meet in threes](pictures/lazy-soap.png)
 
-Three people making lace in the dark, and they've only got one candle. Move the bottles of water till they can all see. There's one left over for the cat. Lacemakers really did this. The water doesn't make any light, it pinches it from either side of you.
+Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
 
-[Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
+[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
 
-### Your arm isn't long enough
+### Stir the cat
 
-![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
+![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
 
-A page that gets smaller all the way down, and a lump of glass to read it with. Push it about. There's somebody under it. People had lumps of glass like this before they had spectacles. Make it rounder and the words get bigger, and bendier.
+Stir him till you can't see him. Then don't stop. And then try it with the cat one dot wider. Nothing's thrown away. Every dot of him is always in there, it's only been moved. 149's worth waiting for.
 
-[Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
+[Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
+
+### One tick of cat
+
+![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
+
+It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
+
+[Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
 
 ### Say it on a bobbin
 
@@ -455,22 +479,6 @@ Lacemakers had things drilled in the bone, in little red dots. Somebody really h
 Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
 
 [See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
-
-### One tick of cat
-
-![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
-
-It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
-
-[Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
-
-### There's something in there, by Christmas
-
-![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
-
-The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. It goes by the date where you are, and there's a slider to look back.
-
-[See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
 
 ### Eating the ship
 
@@ -496,14 +504,6 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 
 [Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
 
-### Eight blues
-
-![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left to nearly as blue as the bottom on the right](pictures/eight-blues.png)
-
-I knitted this, and it went in the window on the twentieth of December. They're all the same blue. Come back in a fortnight. Real ones are for measuring sunshine, and each one takes about twice as long to fade as the one before. If you can't wait, there's a slider.
-
-[See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
-
 ### Nobody's up yet
 
 ![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
@@ -512,21 +512,21 @@ It's a garden and it knows what time it is where you are. If they're all shut, c
 
 [See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
 
-### The same dance
+### Eight blues
 
-![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
+![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left to nearly as blue as the bottom on the right](pictures/eight-blues.png)
 
-There's a line of people passing a step along, and you're next. You get one quick look. Then do it, and pass it on. When you get to the end, do it again in words.
+I knitted this, and it went in the window on the twentieth of December. They're all the same blue. Come back in a fortnight. Real ones are for measuring sunshine, and each one takes about twice as long to fade as the one before. If you can't wait, there's a slider.
 
-[Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
+[See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
 
-### Stir the cat
+### One candle
 
-![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
+![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
 
-Stir him till you can't see him. Then don't stop. And then try it with the cat one dot wider. Nothing's thrown away. Every dot of him is always in there, it's only been moved. 149's worth waiting for.
+Three people making lace in the dark, and they've only got one candle. Move the bottles of water till they can all see. There's one left over for the cat. Lacemakers really did this. The water doesn't make any light, it pinches it from either side of you.
 
-[Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
+[Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
 
 ## Meet somebody
 
