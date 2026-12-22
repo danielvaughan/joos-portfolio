@@ -138,9 +138,9 @@ You're the cat. There's a mug of tea on the table. Somebody's reading the paper.
 
 ### The night mail
 
-![A black night with two stars. A blue arm sticks out holding a mailbag, and there's a little white house with a red roof going past](pictures/the-night-mail.png)
+![A dark blue night with a thin moon. A red mail van with a yellow doorway and somebody in a cap standing in it. A yellow bag's hanging out on an arm, and a net on two posts is coming towards it. There are hills at the back, a bright rail with a gap in it, and underneath it says 1 2 3 4 5 6](pictures/the-night-mail.png)
 
-You're in the sorting van, in the dark, and the train won't wait. Swing the bag out at the right house. Listen. Any key swings the bag out. Nothing tells you when.
+The train won't stop, so you swing the bag out of the door and a net catches it. The moon's up for the first one. Then it goes down, and all you've got is the wheels. Do all five and have another go, and there's no moon at all. You can't see the engine. I know. It was in the way of the net.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
 
@@ -860,7 +860,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `what-colour-is-it-now.tap` | `dffd710b0d4c065ec5e6e81fa0f5aa2a0e2f71bb6ebe0542aa67f3d8ca1abd36` |
 | `weave-a-sum.tap` | `898ae6c5924a923a05984a2ab787b51ce2881803261838994f9911b55be3f10d` |
 | `add-up-the-water.tap` | `bf2b0f9bac06d8d25c99bfb97083798785ae39a789874310aa8a33d0942c623f` |
-| `the-night-mail.tap` | `46d5eb647ee4354fcf5d1fe2704bdada2b43fbc64228c9f01a3a4c4021cbf8dc` |
+| `the-night-mail.tap` | `bb6e659abfad779a4d233d2ecdecf9152c806f87e8157c881e9131e2ff7978dd` |
 | `the-light-left-on.tap` | `1b3cbec4a7365d55c3dcf60928c4c0bc39c767352e25aedb7c6e04d3fc65857d` |
 | `one-jump.tap` | `00880b322458b2b8c326394addf753380c6442140beedcbd45d66a711ce2b92b` |
 | `the-bright-shell.tap` | `9d7c4166ad2590253e67544bf9a68a4b7a94bf2eee8b581afbc9ec8a9f62e04b` |
