@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Turn it till it's a tune</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#1d3b36;color:#fbf3e2;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:min(100%,520px);height:auto;margin:auto}
+#r{padding:4px 16px 14px}#say{margin:0 0 6px;min-height:2.7em;font-weight:700;text-align:center}.ends{display:flex;justify-content:space-between;margin:0 0 8px}
+input{display:block;width:100%;height:48px;margin:0;accent-color:#f0c64a;cursor:pointer;touch-action:pan-y}.g{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+button{font:inherit;font-weight:700;min-width:0;min-height:52px;padding:4px;border:0;background:#35605a;color:#fff;cursor:pointer;touch-action:manipulation}#on{background:#f0c64a;color:#1d3b36}button:focus-visible,input:focus-visible{outline:4px solid #fff;outline-offset:2px}.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}</style></head><body>
+<main><canvas id="c" width="1040" height="1040" role="img"></canvas><div id="r"><p id="say"></p><p class="off" id="tell" aria-live="polite"></p>
+<input id="v" aria-label="How fast it goes round" type="range" min="0" max="120" value="12" step="1"><div class="ends" aria-hidden="true"><span>Slower</span><span>Faster</span></div>
+<div class="g"><button id="on" type="button">Put it on</button><button id="mix" type="button">Mix the notes up</button><button id="what" type="button">What is it?</button><button id="next" type="button">Another one</button></div></div></main>
+<script>
+// One whistle that never stops. It only changes note. The record says when, and the slider says how fast the record goes.
+const HZ={C:523.25,D:587.33,E:659.26,F:698.46,G:783.99,A:880};
+const TUNES=[['London Bridge','G A G F E F G - D E F - E F G -'],['Frère Jacques','C D E C C D E C E F G - E F G -'],['Jingle Bells','E E E - E E E - E G C D E - - -'],['Twinkle, Twinkle, Little Star','C C G G A A G - F F E E D D C -'],['Ode to Joy','E E F G G F E D C C D E E - D -']];
+const YEARS=639,SEC=365.2425*86400,$=i=>document.getElementById(i),g=$('c').getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+let which=0,order=null,going=false,pos=0,rate=0,ac=null,box=null,gain=null,last=0,raf=0,power=new Float64Array(121),note='';
+const step=()=>{const v=+$('v').value;return v==0?YEARS*SEC/16:20*Math.pow(1/48000/20,(v-1)/119)};   // how many seconds each note lasts
+function cut(s){const o=[];s.split(' ').forEach((x,i)=>x=='-'?o[o.length-1].n++:o.push({f:HZ[x],n:1}));return o}
+function hz(){const f=[],hit=[];order.forEach(q=>{for(let i=0;i<q.n;i++){f.push(q.f);hit.push(i?0:1)}});return{f,hit}}
+let now=null;function load(o){order=o;now=hz();if(box)box.port.postMessage(now)}
+
+// The sound. It adds up exactly how far the whistle's got between one sample and the next, even when a whole lot of notes go by in between.
+const CODE=`class W extends AudioWorkletProcessor{constructor(o){super();this.set(o.processorOptions);this.p=o.processorOptions.pos;this.r=this.to=o.processorOptions.rate;this.ph=0;this.port.onmessage=e=>{const d=e.data;if(d.f)this.set(d);if(d.rate)this.to=d.rate;if(d.ask)this.port.postMessage(this.p)}}
+set(d){this.f=d.f;this.hit=d.hit;this.sum=[0];for(const x of d.f)this.sum.push(this.sum[this.sum.length-1]+x)}
+at(p){const n=this.f.length,k=Math.floor(p/n);p-=k*n;const i=Math.min(n-1,Math.floor(p));return k*this.sum[n]+this.sum[i]+this.f[i]*(p-i)}
+process(_,out){const o=out[0][0],n=this.f.length,ease=1-Math.exp(-1/(.03*sampleRate));for(let j=0;j<o.length;j++){this.r*=Math.exp(Math.log(this.to/this.r)*ease);const q=this.p+this.r/sampleRate;this.ph+=(this.at(q)-this.at(this.p))/this.r;this.ph-=Math.floor(this.ph);this.p=q%n;
+const i=Math.floor(this.p),t=(this.p-i)/this.r,deep=Math.max(0,Math.min(1,(1/this.r-.06)/.06)),dip=this.hit[i]&&t<.04?deep*(1-t/.04)**2:0,a=2*Math.PI*this.ph;o[j]=.2*(1-dip)*(Math.sin(a)+.2*Math.sin(2*a)+.08*Math.sin(3*a))}return true}}registerProcessor('whistle',W)`,MOD='data:text/javascript,'+encodeURIComponent(CODE);
+async function sound(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(ac){if(ac.state!='running')ac.resume().catch(()=>{});return}
+ ac=new A();ac.resume().catch(()=>{});gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination);if(!ac.audioWorklet)return;
+ try{await ac.audioWorklet.addModule(MOD);box=new AudioWorkletNode(ac,'whistle',{numberOfInputs:0,outputChannelCount:[1],processorOptions:{...now,pos,rate:1/step()}});box.port.onmessage=e=>{if(1/step()<4)pos=e.data};box.connect(gain);hush()}catch(e){}}
+function hush(){if(gain)gain.gain.setTargetAtTime(going?1:0,ac.currentTime,.03)}
+function start(){sound();if(going)return;going=true;last=performance.now();hush();$('on').textContent='Take it off';words();raf=raf||requestAnimationFrame(tick)}
+function stop(){going=false;hush();$('on').textContent='Put it on';words();draw()}
+
+// What's in the sound this minute: a tenth of a second of the whistle, and how much of it is at each pitch from 400 to 1,000.
+const M=512,LOW=400,HOP=5;
+function listen(dt){const f=now.f,n=f.length,sum=[0];f.forEach(x=>sum.push(sum[sum.length-1]+x));const s=step(),mean=sum[n]/n,at=p=>{const k=Math.floor(p/n);p-=k*n;const i=Math.min(n-1,Math.floor(p));return k*sum[n]+sum[i]+f[i]*(p-i)};
+ const re=new Float64Array(M),im=new Float64Array(M),W=.1,p0=pos-W/2/s,a0=at(p0);for(let j=0;j<M;j++){const t=W*(j+.5)/M,a=2*Math.PI*((at(p0+t/s)-a0)*s-mean*t),h=(1-Math.cos(2*Math.PI*(j+.5)/M))/M;re[j]=Math.cos(a)*h;im[j]=Math.sin(a)*h}
+ const slow=s>.2?.05:.35,k=1-Math.exp(-dt/slow);for(let b=0;b<power.length;b++){const d=2*Math.PI*(LOW+b*HOP-mean)*W/M,c=Math.cos(d),z=Math.sin(d);let x=1,y=0,A=0,B=0;for(let j=0;j<M;j++){A+=re[j]*x+im[j]*y;B+=im[j]*x-re[j]*y;const X=x*c-y*z;y=x*z+y*c;x=X}power[b]+=((A*A+B*B)-power[b])*k}}
+const R=f=>150+(f-LOW)/600*340;
+function draw(){const s=step(),n=16,turn=2*Math.PI/n,w=1/s*turn,open=going?2*Math.PI*Math.min(1,(w/2/Math.PI/2.2)**1.5):0,spin=calm.matches?0:-(pos*turn)-Math.PI/2;g.setTransform(1,0,0,1,0,0);g.fillStyle='#1d3b36';g.fillRect(0,0,1040,1040);g.translate(520,520);
+ g.fillStyle='#120f14';g.beginPath();g.arc(0,0,508,0,7);g.fill();g.lineWidth=1.5;g.strokeStyle='#2c2731';for(let r=165;r<505;r+=11){g.beginPath();g.arc(0,0,r,0,7);g.stroke()}
+ // the notes, smeared the way your eye does it
+ let a=0;g.lineWidth=17;for(const q of order){const x=spin+a*turn+.04,len=q.n*turn-.08;a+=q.n;if(open>=6.28||(calm.matches&&going&&s<.1)){g.strokeStyle=`rgba(143,196,186,${.16+.3*len/6.28})`;g.beginPath();g.arc(0,0,R(q.f),0,6.2832);g.stroke();continue}
+  const K=Math.max(1,Math.ceil(open/.035)),thin=.16+.3*len/6.28,lit=1-(1-thin)*open/6.28;g.lineCap='butt';g.strokeStyle=`rgba(143,196,186,${1-Math.pow(1-Math.min(.98,lit),1/Math.max(1,Math.min(K,len/.035)))})`;if(K==1)g.strokeStyle='#8fc4ba';for(let i=0;i<K;i++){g.beginPath();g.arc(0,0,R(q.f),x+open*(i/K-.5),x+len+open*(i/K-.5));g.stroke()}}
+ // and what you can hear
+ if(going){g.globalCompositeOperation='lighter';g.lineWidth=7;for(let b=0;b<power.length;b++){const v=Math.min(1,Math.sqrt(power[b])*1.15);if(v<.06)continue;g.strokeStyle=`rgba(${240*v|0},${190*v|0},${60*v|0},1)`;g.beginPath();g.arc(0,0,R(LOW+b*HOP),0,7);g.stroke()}g.globalCompositeOperation='source-over'}
+ if(!calm.matches){g.strokeStyle='#fbf3e2';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(0,-150);g.lineTo(0,-512);g.stroke()}
+ g.fillStyle='#c0462c';g.beginPath();g.arc(0,0,142,0,7);g.fill();cat(going&&+$('v').value>=116)}
+// Percy, from above, asleep in the middle
+function cat(awake){const B='#6b4226',D='#3d2415',ink='#1c100a';g.save();g.lineJoin=g.lineCap='round';g.fillStyle=B;g.strokeStyle=ink;g.lineWidth=6;g.beginPath();g.arc(0,4,112,0,7);g.fill();g.stroke();
+ g.strokeStyle=ink;g.lineWidth=36;g.beginPath();g.arc(0,4,92,.1,2.35);g.stroke();g.strokeStyle=D;g.lineWidth=26;g.beginPath();g.arc(0,4,92,.1,2.35);g.stroke();
+ g.strokeStyle=ink;g.lineWidth=5;g.beginPath();g.arc(-8,-2,64,-2.5,.5);g.stroke();
+ g.translate(-20,38);g.rotate(-.18);g.fillStyle=D;g.lineWidth=6;for(const s of[-1,1]){g.beginPath();g.moveTo(s*50,-22);g.lineTo(s*47,-72);g.lineTo(s*12,-46);g.closePath();g.fill();g.stroke()}
+ g.fillStyle=B;g.beginPath();g.ellipse(0,-6,56,46,0,0,7);g.fill();g.stroke();g.fillStyle=D;g.beginPath();g.ellipse(0,12,25,19,0,0,7);g.fill();
+ for(const s of[-1,1]){if(awake&&s==1){g.fillStyle='#e8b93c';g.beginPath();g.ellipse(24,-12,12,11,0,0,7);g.fill();g.lineWidth=4;g.stroke();g.fillStyle=ink;g.beginPath();g.ellipse(24,-12,4,9,0,0,7);g.fill()}else{g.lineWidth=5;g.beginPath();g.arc(s*25,-16,12,.3,2.84);g.stroke()}}
+ g.fillStyle=ink;g.beginPath();g.moveTo(-7,3);g.lineTo(7,3);g.lineTo(0,11);g.fill();g.restore()}
+
+function pace(){const s=step(),n=1/s;if(+$('v').value==0)return`The next note's in ${new Date().getFullYear()+Math.round(YEARS/16)}.`;if(s>=1.5)return`Each note lasts ${s<9.5?s.toFixed(s<3?1:0).replace('.0',''):Math.round(s)} seconds.`;if(s>.6)return'Each note lasts about a second.';if(n<1000)return`${n<10?n.toFixed(1).replace('.0',''):Math.round(n)} notes a second.`;return`${(+n.toPrecision(2)).toLocaleString('en-GB')} notes a second.`}
+function words(){const p=pace(),t=note||(going?(step()>1.5||step()<.02?'How many can you hear?':''):'There\'s a tune on here. Turn it till you can hear it.');$('say').textContent=(going?p+' ':'')+t;$('v').setAttribute('aria-valuetext',p)}
+const tell=t=>{note=t;$('tell').textContent=t;words()};
+function tick(t){raf=0;if(!going)return;t=performance.now();const dt=Math.min(.1,Math.max(0,(t-last)/1000));last=t;pos=(pos+dt/step())%16;if(box&&step()>.25)box.port.postMessage({ask:1});listen(dt);draw();raf=requestAnimationFrame(tick)}
+$('v').oninput=()=>{if(note)note='';if(box)box.port.postMessage({rate:1/step()});start();words()};$('v').onchange=$('v').onpointerup=()=>{if(going)sound()};
+$('on').onclick=()=>going?stop():start();
+$('mix').onclick=()=>{if($('mix').dataset.m){delete $('mix').dataset.m;load(cut(TUNES[which][1]));$('mix').textContent='Mix the notes up';tell('They\'re back where they were.')}else{const o=[...order],was=o.map(q=>q.f).join();do{for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}}while(o.map(q=>q.f).join()==was);load(o);$('mix').dataset.m=1;$('mix').textContent='Put them back';tell('Same notes, wrong order.')}start()};
+$('what').onclick=()=>tell(($('mix').dataset.m?'It was ':'It\'s ')+TUNES[which][0]+'.');
+$('next').onclick=()=>{which=(which+1)%TUNES.length;delete $('mix').dataset.m;$('mix').textContent='Mix the notes up';load(cut(TUNES[which][1]));$('v').value=12;pos=0;if(box)box.port.postMessage({rate:1/step()});tell('Here\'s another one.');start()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&going)stop()});
+new IntersectionObserver(e=>{if(!e[e.length-1].isIntersecting&&going)stop()}).observe($('c'));
+$('c').setAttribute('aria-label','A record from above, with sixteen notes marked on it, the high ones near the edge. Percy, a brown cat, is asleep in the middle. Rings light up for whatever you can hear.');
+load(cut(TUNES[0][1]));words();draw();
+// for the check: the same whistle, as numbers
+async function hear(v,sec,o=order,from=0){const was=order,old=$('v').value;order=o;$('v').value=v;const c=new OfflineAudioContext(1,48000*sec,48000);await c.audioWorklet.addModule(MOD);const w=new AudioWorkletNode(c,'whistle',{numberOfInputs:0,outputChannelCount:[1],processorOptions:{...hz(),pos:from,rate:1/step()}});w.connect(c.destination);order=was;$('v').value=old;return Array.from((await c.startRendering()).getChannelData(0))}
+</script></body></html>
