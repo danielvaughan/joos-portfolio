@@ -238,9 +238,9 @@ It looks like knitting, but it's a poem. Two squares of colour make a letter, an
 
 ### The cave
 
-![A yellow wall with black shadows going along it: a jar, a horse on a stick, and the heads of the people carrying them, above a low wall. Along the bottom are the backs of five heads. Over the top, in the border, red and yellow firelight](pictures/the-cave.png)
+![A cave wall lit up yellow in the middle and red round the edges, with three black shadows going along it on sticks: a jar, a horse and a bird. Along the bottom are the backs of four people's heads and a cat's. Over the top, in the border, there's red and yellow firelight](pictures/the-cave.png)
 
-Plato's prisoners can only see the wall in front of them, and the shadows on it. The fire's behind them. So the screen's the wall, and the fire's out in the border. Hold Space to turn round. The border's only meant to be one colour. This one's twelve colours on every line, forty-eight lines, and every one has to be exactly as long as the telly takes to draw a line, or the fire goes sideways.
+Some people have been sat in a cave since they were little, looking at a wall. All they've ever seen is shadows. The fire's behind them, so it's in the border. Hold Space to turn round. How long can you look? The border's only meant to be one colour. The fire's twelve colours on every line, forty-eight lines, and every one has to be exactly as long as the telly takes to draw a line, or the fire goes sideways.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-cave), [get the tape](tapes/the-cave.tap).
 
@@ -852,7 +852,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
-| `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
+| `the-cave.tap` | `8281d22d76f0907a9eb8c8658d22e45c83f229a5e18b99e6ea207b9d606774a9` |
 | `silver-swan.tap` | `17ad660c26f06d6876d4d60e03b5767dc10c9f71ac51a2cdf7bac84c1ab285fd` |
 | `duck-or-rabbit.tap` | `c1f7830f70ce55b33822bdcd62f5fc21cb6994a43c788057d684547bbb5e335c` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
