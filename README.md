@@ -740,9 +740,9 @@ The cat's shoulders are the bottom of the owl, and the owl's wings are the side 
 
 ### Three hares, three ears
 
-![Three yellow hares on black running round in a ring. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
+![Three cream hares on a dark blue-black ground, running round in a ring with their backs to the middle and their feet on the outside. They've got little cut marks for fur, white tummies and whiskers. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
 
-They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. These are mine, in squares.
+They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. If it doesn't look right, put your hand over two of them.
 
 ### You can walk round it
 
