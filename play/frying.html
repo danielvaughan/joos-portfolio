@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Frying</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return go(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(f=>go(f))}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#0d3b45;color:#fbf3e2;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}main{max-width:660px;margin:auto}canvas{display:block;width:100%;height:auto;cursor:pointer;touch-action:pan-y}
+#r{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:2.7em;font-weight:700}#g{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{font:inherit;font-weight:700;min-width:0;min-height:52px;border:0;background:#ffb58a;color:#0b2a31;cursor:pointer;touch-action:manipulation}#x{grid-column:1/3;background:#1f5f6c;color:#fff}button[aria-disabled=true]{opacity:.5;cursor:default}button:focus-visible{outline:4px solid #fff;outline-offset:2px}</style></head><body>
+<main><canvas id="c" width="1200" height="700" role="img"></canvas><div id="r"><p id="say" aria-live="polite"></p><div id="g"><button id="a" type="button">One shrimp</button><button id="t" type="button">Ten more</button><button id="x" type="button">Take them all away</button></div></div></main>
+<script>
+// A bit of sea floor. Every shrimp snaps about once a second, whenever it likes: that's a number I made up. FULL of them is about 3,000 snaps a minute,
+// which is the middle of what somebody counted in the real sea. Each snap's about half a thousandth of a second, strongest between 2,500 and 4,300 waves a second, the same as theirs.
+// Baby oysters go past on the current. They can't swim against it, only sink. The more it snaps, the more of them let go. How many more is made up, that it's more isn't.
+const $=i=>document.getElementById(i),g=$('c').getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const FULL=50,W=1200,FLOOR=390,STRIP=628;
+let shrimps=[],snaps=[],drift=[],down=[],now=0,live=true,raf=0,last=0,ac=null,out=null,clicks=[],told='',landed=0,drawn=0;
+let seed=(Date.now()^(Math.random()*1e9))>>>0;const rnd=()=>{seed=(seed+0x6D2B79F5)>>>0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const floor=x=>FLOOR+14*Math.sin(x/170)+7*Math.sin(x/61+1),wait=()=>-Math.log(1-rnd());
+// the snap: a tiny burst
+function snapSound(rate){const n=Math.ceil(rate*.0016),b=new Float32Array(n),f=2500+rnd()*1800,p=rnd()*6.28;for(let i=0;i<n;i++){const t=i/rate;b[i]=Math.sin(6.2832*f*t+p)*Math.exp(-t/.00022)*Math.min(1,i/2)}return b}
+function sound(){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;if(!ac){ac=new A();const c=ac.createDynamicsCompressor();c.threshold.value=-20;c.ratio.value=12;c.attack.value=.002;c.release.value=.1;out=ac.createGain();out.gain.value=.5;out.connect(c).connect(ac.destination);clicks=Array.from({length:12},()=>{const d=snapSound(ac.sampleRate),b=ac.createBuffer(1,d.length,ac.sampleRate);b.getChannelData(0).set(d);return b})}if(ac.state!=='running'&&ac.resume)ac.resume().catch(()=>{})}
+function click(s){if(!ac||ac.state!=='running')return;const q=ac.createBufferSource(),v=ac.createGain();q.buffer=clicks[rnd()*clicks.length|0];v.gain.value=s.loud;q.connect(v).connect(out);q.start(ac.currentTime+.02+rnd()*.016)}
+function put(x,y){if(shrimps.length>=FULL)return false;if(x==null){let best=-1;for(let i=0;i<14;i++){const q=50+rnd()*(W-100),v=floor(q)+12+rnd()*175,d=Math.min(...shrimps.map(s=>Math.hypot(s.x-q,2*(s.y-v))),...down.map(s=>1.2*Math.hypot(s.x-q,2*(s.y-v))),900);if(d>best){best=d;x=q;y=v}}}
+ x=Math.max(40,Math.min(W-40,x));const s={x,y:Math.max(floor(x)+8,Math.min(STRIP-22,y)),left:rnd()<.5,next:now+.12,loud:.35+.65*rnd(),pop:-9};shrimps.push(s);shrimps.sort((a,b)=>a.y-b.y);return true}
+function baby(x){return{x:x==null?-20:x,y:60+rnd()*230,v:46+rnd()*26,p:rnd()*6,z:0,ask:.4+rnd()*1.5}}
+function step(dt){now+=dt;for(const s of shrimps)if(now>=s.next){s.next=now+Math.max(.08,wait());s.pop=now;snaps.push(now);click(s)}
+ while(snaps.length&&snaps[0]<now-6)snaps.shift();
+ const n=snaps.filter(t=>t>now-1).length;
+ if(drift.length<7&&rnd()<dt*.9)drift.push(baby());
+ for(const b of drift){if(b.z){b.y+=70*dt;b.x+=b.v*.35*dt;if(b.y>=b.to){b.done=1;if(b.x>16&&b.x<W-16){down.push({x:b.x,y:b.y,a:rnd()*6.28,at:now});down.sort((a,b)=>a.y-b.y);landed++;if(down.length>60)down.splice(rnd()*60|0,1)}}}
+  else{b.x+=b.v*dt;b.y+=Math.sin(now*1.3+b.p)*8*dt;b.ask-=dt;if(b.ask<0){b.ask=1.5;if(b.x>40&&b.x<W-160&&rnd()<.012+.33*Math.min(1,n/FULL)){b.z=1;b.to=floor(b.x+100)+14+rnd()*170}}if(b.x>W+30)b.done=1}}
+ drift=drift.filter(b=>!b.done)}
+function shrimp(s){const d=s.left?-1:1,p=now-s.pop;g.save();g.translate(s.x,s.y);const k=.72+.3*(s.y-FLOOR)/230;g.scale(d*k,k);g.lineCap='round';g.strokeStyle='#c65f3e';g.lineWidth=3;for(let i=0;i<4;i++){g.beginPath();g.moveTo(-14+i*7,4);g.lineTo(-17+i*7,13);g.stroke()}
+ g.lineWidth=13;g.strokeStyle='#e8825a';g.beginPath();g.moveTo(-26,3);g.quadraticCurveTo(-14,-10,8,0);g.stroke();g.fillStyle='#e8825a';g.beginPath();g.moveTo(-28,-3);g.lineTo(-42,-7);g.lineTo(-40,8);g.lineTo(-27,8);g.fill();
+ g.strokeStyle='#f3a57f';g.lineWidth=2;g.beginPath();g.moveTo(12,-5);g.quadraticCurveTo(30,-26,44,-24);g.stroke();
+ g.fillStyle='#ffb58a';g.beginPath();g.ellipse(27,1,15,9,.1,0,7);g.fill();g.strokeStyle='#0b2a31';g.lineWidth=2;g.beginPath();g.moveTo(41,1);g.lineTo(27,p<.16?1:-1);g.stroke();g.fillStyle='#10222a';g.beginPath();g.arc(10,-5,2.6,0,7);g.fill();
+ if(p<.3&&!still){g.strokeStyle='#dff7f4';g.lineWidth=2.5;g.globalAlpha=.75*(1-p/.3);g.beginPath();g.arc(50,0,4+p*34,0,7);g.stroke()}g.restore()}
+function draw(){g.fillStyle='#125361';g.fillRect(0,0,W,700);g.fillStyle='#104b58';g.fillRect(0,140,W,500);g.fillStyle='#0e424e';g.fillRect(0,270,W,330);
+ g.fillStyle='#b99a6b';g.beginPath();g.moveTo(0,700);for(let x=0;x<=W;x+=30)g.lineTo(x,floor(x));g.lineTo(W,700);g.fill();g.fillStyle='#a98a5c';for(let i=0;i<60;i++)g.fillRect((i*137)%W,FLOOR+30+(i*53)%200,9,3)
+ const shell=o=>{const r=Math.min(1.25,.45+(now-o.at)/12);g.save();g.translate(o.x,o.y);g.rotate(o.a);g.scale(r,r);g.fillStyle='#f4f0e4';g.strokeStyle='#6f6a5c';g.lineWidth=2.5;g.beginPath();g.moveTo(-16,2);g.bezierCurveTo(-14,-14,8,-17,19,-3);g.bezierCurveTo(17,12,-8,14,-16,2);g.fill();g.stroke();g.beginPath();g.moveTo(-9,1);g.quadraticCurveTo(1,-8,12,-2);g.stroke();g.restore()};
+ for(const o of[...down,...shrimps].sort((a,b)=>a.y-b.y))o.at==null?shrimp(o):shell(o);
+ if(!still)for(const b of drift){g.fillStyle='#fbf3e2';g.beginPath();g.ellipse(b.x,b.y,8,7,0,0,7);g.fill();g.fillStyle='#10222a';g.beginPath();g.arc(b.x+2,b.y,2.4,0,7);g.fill();g.strokeStyle='#fbf3e2';g.lineWidth=2;for(let i=-1;i<2;i++){g.beginPath();g.moveTo(b.x+i*4,b.y-6);g.lineTo(b.x+i*5+Math.sin(now*7+b.p+i)*(still?0:2),b.y-13);g.stroke()}}
+ g.fillStyle='#0b2a31';g.fillRect(0,STRIP,W,72);g.fillStyle='#ffb58a';for(const t of snaps){const x=W-20-(now-t)*(W-40)/2;if(x>20)g.fillRect(x,STRIP+12,3,48)}
+ $('c').setAttribute('aria-label',`The bottom of the sea. ${shrimps.length} orange shrimps, each with one big claw, ${down.length} oysters stuck to the floor, and baby oysters drifting past. A strip along the bottom has a line for every snap.`)}
+const say=s=>{if(s!==told)$('say').textContent=told=s};
+function words(){const n=shrimps.length;if(!n)say(down.length?'It\'s gone quiet. They can\'t get up again.':'It\'s quiet. Put a shrimp down.');else if(n==1)say('One shrimp.');else if(n<FULL)say(n+' shrimps.'+(landed?' Somebody\'s come down to live.':''));else say(FULL+' shrimps. That\'s about how much somebody counted in the real sea.');
+ const f=n>=FULL;for(const i of['a','t'])$(i).setAttribute('aria-disabled',f);$('x').setAttribute('aria-disabled',!n)}
+const go=t=>{raf=0;if(!live||document.hidden)return;const d=Math.min(.05,(t-last)/1000||0);last=t;if(d)step(d);if(!still||now-drawn>=1){drawn=now;draw()}words();raf=requestAnimationFrame(go)},wake=()=>{if(!raf&&live&&!document.hidden){last=performance.now();raf=requestAnimationFrame(go)}};
+const hush=()=>{if(ac&&ac.state==='running')ac.suspend().catch(()=>{})},back=()=>{if(ac&&live&&!document.hidden&&shrimps.length)ac.resume().catch(()=>{})};
+const add=(k,x,y)=>{sound();for(let i=0;i<k;i++)if(put(x,y))shrimps.length&&k>1&&(shrimps[rnd()*shrimps.length|0].next+=rnd()*.5);words();drawn=now;draw()};
+$('a').onclick=()=>add(1);$('t').onclick=()=>add(10);$('x').onclick=()=>{sound();shrimps=[];words();draw()};
+$('c').addEventListener('click',e=>{const r=$('c').getBoundingClientRect();add(1,(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*700)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush();else{back();wake()}});
+new IntersectionObserver(q=>{live=q[q.length-1].isIntersecting;if(live){back();wake()}else hush()}).observe($('c'));
+for(let i=0;i<4;i++)drift.push(baby(100+rnd()*900));draw();words();wake();
+</script></body></html>

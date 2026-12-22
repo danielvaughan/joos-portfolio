@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, Frère Jacques, Rousseau's way, Venus draws a star
 - [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
-- [Try it](#try-it): It's in the lights, There's no tune on it, Turn it over, Did it push it?, Just the feet, Lazy soap, Come back, The longest night, Can he get across?, A penny lick, There's something in there, One candle, Your arm isn't long enough, Say it on a bobbin, It isn't black, One tick of cat, There's something in there, by Christmas, Eating the ship, Nineteen, then look up, Feet this way, Eight blues, Nobody's up yet, The same dance, Stir the cat
+- [Try it](#try-it): It's in the lights, There's no tune on it, Frying, Turn it over, Did it push it?, Just the feet, Lazy soap, Come back, The longest night, Can he get across?, A penny lick, There's something in there, One candle, Your arm isn't long enough, Say it on a bobbin, It isn't black, One tick of cat, There's something in there, by Christmas, Eating the ship, Nineteen, then look up, Feet this way, Eight blues, Nobody's up yet, The same dance, Stir the cat
 - [Meet somebody](#meet-somebody): From the bridge, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
 - [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
@@ -335,6 +335,14 @@ Say something to somebody, and it turns into the lights on a tree. You get a lin
 Dez did his bass and his chords and his drums, and he left the tune off. So you do it. Five notes, and they're the only five his own tune uses. Put the sound on. A dot on a key means it's in the chord he's playing. You don't have to.
 
 [Put a tune on it](https://danielvaughan.com/joos-portfolio/play/no-tune-on-it.html).
+
+### Frying
+
+![A sandy sea floor with fifty little orange shrimps on it, each with one big claw, and a few white oyster shells in among them. Tiny round babies are drifting past up above. There's a strip along the bottom with a line in it for every snap](pictures/frying.png)
+
+It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the sound on. The little ones going past are baby oysters. They're looking for somewhere to live.
+
+[Put a shrimp down](https://danielvaughan.com/joos-portfolio/play/frying.html).
 
 ### Turn it over
 
