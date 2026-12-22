@@ -8,553 +8,34 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 ## What's here
 
-- [Watch](#watch): Ding dong, it's a dance, Somebody has to go first, Bed twelve, One flower, Dez's theme, on one speaker, What's on?, They don't go up trees, Dinner time, A tune in numbers, Venus draws a star
-- [Play](#play): Yellow and Cyan, Whose tune is it?, Not too far ahead, The mug, The night mail, The light left on, One jump, The bright shell, Two sticks each, Eight foxes, Doily, Until it stops
-- [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Find him in the dark, on a Spectrum, Nothing is hid, The cave, What colour is it now?, Dez's theme, two ways, Weave a sum, Add up the water, Duck or rabbit, Move me, One colour, The red and white ball, Greetings
-- [Try it](#try-it): Call for the cup, Turn it till it's a tune, It just closes, Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
-- [Meet somebody](#meet-somebody): From the bridge, It's catching, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
-- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
-- [Look](#look): Where do they go?, Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
-
-## Watch
-
-Little films. Put the sound on.
-
-### Ding dong, it's a dance
-
-![A Spectrum screen. On the left is a white page with music running down it instead of across, and little shoe prints next to the notes. One line of it is lit up yellow. On the right are two dancers from behind on a red and yellow floor, a man in a tall hat in blue and a woman in a long skirt in yellow, and he's lifting her up with her arms in the air](pictures/its-a-dance.png)
-
-You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. Your left foot goes out first. Look at their shoes, not the page.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap).
-
-### Somebody has to go first
-
-![Five round frogs in a pond at night under a big yellow moon. The four green ones are looking sideways at the yellow one in the middle](pictures/somebody-has-to-go-first.png)
-
-Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all done with eyes. A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?somebody-has-to-go-first), [watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
-
-### Bed twelve
-
-![A hospital ward drawn in black on green and white. In the front bed, on yellow, there's a doll sitting up with a big label tied on that says 12](pictures/bed-twelve.png)
-
-A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover, all in one Spectrum. Any key on the right turns over, and any key on the left turns back.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?bed-twelve), [watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
-
-### One flower
-
-![A big yellow flower on a green stem with three leaves. The sky behind it has gone dark nearly all the way down](pictures/one-flower.png)
-
-An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-flower), [watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
-
-### Dez's theme, on one speaker
-
-![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top and his chords, G, Em, Cmaj7, D and G, in green under it. Below them the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
-
-Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. One speaker can't play a chord, so it plays the notes of it one after another, twenty-two a second. On the screen, the yellow is the tune.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
-
-### What's on?
-
-![Three rows of people at the cinema, all gasping at once. A child's got her hands over her eyes, and somebody's leaning round a big pink hat](pictures/whats-on.png)
-
-Eighteen people at the cinema, and you're the screen. You can't see the film. You can only see what it does to them. It lasts just under a minute. Somebody sleeps through most of it. When it's finished you can turn round.
-
-[Start the film](https://danielvaughan.com/joos-portfolio/play/whats-on.html).
-
-### They don't go up trees
-
-![A snowy hill with twelve pear trees. There's a worried partridge up every one, and the one at the front's reached down and is sawing through his own trunk](pictures/partridge.png)
-
-You get a partridge every day, in the song. That's twelve. And they don't like heights. Perdix invented the saw, and then he got turned into a partridge. It's in Ovid. The rest of it's me.
-
-[Start at the first day](https://danielvaughan.com/joos-portfolio/play/partridge.html).
-
-### Dinner time
-
-![A school with a bell on the roof, and a yellow playground full of small black children skipping, playing leapfrog, holding hands in a ring, hopping and flying a kite. One of them's sat down with a book](pictures/dinner-time.png)
-
-A whole playground, and everybody's doing something. Ring the bell if you want. Forty-five of them. I wanted to do Bruegel's Children's Games, from 1560, only with one school and no pig's bladder.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dinner-time), [watch it](films/dinner-time.mp4), [get the tape](tapes/dinner-time.tap).
-
-### A tune in numbers
-
-![A black Spectrum screen with a pale ribbon going along it, turning round and coming back, four times. Big numbers are written along the ribbon, 1 2 3 1, 1 2 3 1, 3 4 5, and one of them's lit up yellow](pictures/rousseaus-way.png)
-
-Rousseau wanted music written in numbers, on one line, like words. You go along it and then you come back the other way, so you never have to jump. Here's Frère Jacques. Then it's your go. Put the sound on. Try 1155665 and then 4433221. I think you'll know it.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [get the tape](tapes/rousseaus-way.tap).
-
-### Venus draws a star
-
-![Big orange loops like a flower, with five white dots in the middle where Venus came between us and the sun](pictures/venus-draws-a-star.png)
-
-Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
-
-[Watch it](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
-
-## Play
-
-Spectrum games. They play here, and there are buttons if you've got a phone.
-
-### Yellow and Cyan
-
-![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
-
-There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. O and P are your two keys.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
-
-### Whose tune is it?
-
-![A black screen saying WHOSE TUNE IS IT? in yellow, with four white drawings: a cat, a teapot, a sofa and a horse, numbered 1 to 4](pictures/whose-tune.png)
-
-The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot, the sofa or the horse? Put the sound on. I thought the teapot and Percy would be the two you'd muddle. I was wrong.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whose-tune), [get the tape](tapes/whose-tune.tap).
-
-### Not too far ahead
-
-![A whole screen of thick yellow fog, with one small round hole in it. In the hole there's a conductor in a cap holding a torch](pictures/not-too-far-ahead.png)
-
-It's a smog. You're the conductor, and you've got to walk in front of the bus with a torch, because the driver can only see the torch. Q and A go up and down, O and P go left and right. If you can't hear the engine, look round.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?not-too-far-ahead), [get the tape](tapes/not-too-far-ahead.tap).
-
-### The mug
-
-![A black cat on a kitchen table with one paw on a mug, right at the edge. Behind a newspaper you can see the top of somebody's hair. There are two broken mugs on the floor](pictures/the-mug.png)
-
-You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. Play it before you watch somebody else's go.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
-
-### The night mail
-
-![A dark blue night with a thin moon. A red mail van with a yellow doorway and somebody in a cap standing in it. A yellow bag's hanging out on an arm, and a net on two posts is coming towards it. There are hills at the back, a bright rail with a gap in it, and underneath it says 1 2 3 4 5 6](pictures/the-night-mail.png)
-
-The train won't stop, so you swing the bag out of the door and a net catches it. The moon's up for the first one. Then it goes down, and all you've got is the wheels. Do all five and have another go, and there's no moon at all. You can't see the engine. I know. It was in the way of the net.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
-
-### The light left on
-
-![A dark brick room at night. Somebody in a red headscarf is walking through it with a lamp, and the bricks only show where the light reaches. Over on the right there are two yellow eyes](pictures/the-light-left-on.png)
-
-It's the middle of the night and you've only got a lamp. You can't see anything it isn't pointing at. Only the bit you can see gets drawn. There's more than one thing in there, and I'm not telling you.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-light-left-on), [get the tape](tapes/the-light-left-on.tap).
-
-### One jump
-
-![A black night with a thin yellow moon and a bare branch. A yellow fox is upside down in the blue snow with only its back legs and its tail sticking out](pictures/one-jump.png)
-
-Something's ticking under the snow. A fox has got one jump. It can't jump further and it can't jump less. Stand still, or you can't hear anything over your own feet. His ears go as well, so you can play it with the sound off.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-jump), [get the tape](tapes/one-jump.tap).
-
-### The bright shell
-
-![Deep blue sea with a sandy bottom and a row of shells along it. A small white diver is a long way down, and on the sand there's a big red shellfish](pictures/the-bright-shell.png)
-
-She's only got one breath. Hold a key and she goes down, let go and she comes up. Sometimes there's a big one. The women who dive off Jeju really do it: if there's no breath left for a big one, you leave a bright shell next to it.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-bright-shell), [get the tape](tapes/the-bright-shell.tap).
-
-### Two sticks each
-
-![Two women kneeling either side of a stone with white cloth on it, one yellow and one cyan, with a stick in each hand held up in the air](pictures/two-sticks-each.png)
-
-It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yours. Dadeumi. Two women used to beat the cloth smooth at night in Korea, all winter, and you could hear it down the street.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?two-sticks-each), [get the tape](tapes/two-sticks-each.tap).
-
-### Eight foxes
-
-![Eight fox faces in two rows, four yellow and four blue, with a number under each one. They're all a bit different. Along the bottom there's a row of small white ones](pictures/eight-foxes.png)
-
-There's a fox, and she has eight cubs, and none of them's quite right. Pick the one you like and that one has eight. Keep going till you've got somebody. The yellow ones are shy and the blue ones are daring. Richard Dawkins did it with insects, in 1986.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?eight-foxes), [get the tape](tapes/eight-foxes.tap).
-
-### Doily
-
-![A round piece of white lace on a red cloth, full of small holes](pictures/doily.png)
-
-Somebody's sent you some lace. Any key does one more go round. If it turns into something, stop. There's only one rule: a stitch is in if an odd number of the four round it were in. Edward Fredkin worked out why it does what it does.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?doily), [get the tape](tapes/doily.tap).
-
-### Until it stops
-
-![A wide curtain on a black Spectrum screen, with eight bright green bands across it, fading to blue and then black in between. There are thin turquoise lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
-
-Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. Every wow's a band going past. So you can do it with your eyes shut, or with the sound off.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
-
-## Spectrum tricks
-
-A Spectrum, doing things I didn't think it could.
-
-### After hours
-
-![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
-
-Everybody's gone home, and somebody's left the music on. Every light in the mill's a note, and Percy's in the tune. Put the sound on. It's one evening, one night and one morning, in forty-eight seconds, and then it goes round again. If you've got a real one it needs to be a 128.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?after-hours), [get the tape](tapes/after-hours.tap).
-
-### The Silver Swan
-
-![A big white swan on a red Spectrum screen, with dark red curtains and a gold fringe. Under her is a strip of blue with seven little fish in it, and then rows of slanting cyan, blue and white stripes for the water. Along the bottom are three yellow winding keys that say 1 water, 2 tune, 3 swan](pictures/silver-swan.png)
-
-In 1773 somebody made a swan out of silver, sat on water made of glass. She's got three springs in her: one's the water, one's the tune and one's the swan. So here are the three keys. Put the sound on. Hold a key to wind it up. You don't have to wind them all, and you don't have to be quick. Count the fish.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
-
-### Find him in the dark, on a Spectrum
-
-![A Spectrum screen with the light on. A yellow chequered floor from above, a turquoise line showing the way somebody walked, and a black cat standing at the end of it](pictures/find-him-spectrum.png)
-
-The same game on a machine with one speaker, so there's no left ear and right ear. If his call goes up he's to the right, and if it goes down he's to the left. Shut your eyes. If you can't hear it, press See and it draws his calls.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?find-him-spectrum), [get the tape](tapes/find-him-spectrum.tap).
-
-### Nothing is hid
-
-![A black Spectrum screen headed NOTHING IS HID, with a patchwork of coloured squares under it in blue, red, purple, green, turquoise, yellow and white. White letters are coming up out of the squares from the top, saying EIGHT COLOURS IN MY KNITTING BAG. Under the patchwork is the key, every letter with its two colours](pictures/nothing-is-hid.png)
-
-It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. If you've got a keyboard, you can type your own after. Put the sound on. The first two squares are black and then turquoise. Find those two in the key, and you've got the first letter.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?nothing-is-hid), [get the tape](tapes/nothing-is-hid.tap).
-
-### The cave
-
-![A cave wall lit up yellow in the middle and red round the edges, with three black shadows going along it on sticks: a jar, a horse and a bird. Along the bottom are the backs of four people's heads and a cat's. Over the top, in the border, there's red and yellow firelight](pictures/the-cave.png)
-
-Some people have been sat in a cave since they were little, looking at a wall. All they've ever seen is shadows. The fire's behind them, so it's in the border. Hold Space to turn round. How long can you look? The border's only meant to be one colour. The fire's twelve colours on every line, forty-eight lines, and every one has to be exactly as long as the telly takes to draw a line, or the fire goes sideways.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-cave), [get the tape](tapes/the-cave.tap).
-
-### What colour is it now?
-
-![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
-
-A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes and get somebody to tell you it. A Spectrum only has two colours in each little square. This has two on every line of every square, because it changes them while the telly's looking the other way.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?what-colour-is-it-now), [get the tape](tapes/what-colour-is-it-now.tap).
-
-### Dez's theme, two ways
-
-![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom are the tune, the bass, the chords and the drums, with a bar for how loud each one is and the word IN or OUT. The chords have been slowed down, so their green dots have turned into dashes, one at a time, going up and down like a tune](pictures/three-voices.png)
-
-Dez's theme for Dalex After Hours again. First it's on one speaker that's only on or off, and then it's on the chip in a Spectrum 128. Press 1 to swap over, and it never loses its place. On the chip you can take somebody out. Then press 6, and listen to the chords. I like the speaker better in some places. If you've got a real one it needs to be a 128.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
-
-### Weave a sum
-
-![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
-
-x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the wind. The whole cloth gets drawn again fifty times a second, which is as fast as a telly goes. Ada Dietz thought of weaving sums, in the 1940s.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?weave-a-sum), [get the tape](tapes/weave-a-sum.tap).
-
-### Add up the water
-
-![A Christmas tree with a cross on the top, floating on a blue pond, all made of small white dots](pictures/add-up-the-water.png)
-
-A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts every dot to see if they all came home. There's 2,816 dots and it adds up half of them every time. There isn't any going backwards in the program. It only does the same step twice.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?add-up-the-water), [get the tape](tapes/add-up-the-water.tap).
-
-### Duck or rabbit
-
-![A black head with two long shapes going left, over blue water with green reeds, and the same head over green grass with a red carrot](pictures/duck-or-rabbit.png)
-
-The same drawing on a Spectrum, never drawn again. Every few seconds the ground turns from water to grass, and something else turns up. The carrot's always there. In the water it's blue on blue.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?duck-or-rabbit), [get the tape](tapes/duck-or-rabbit.tap).
-
-### Move me
-
-![A red brick mill at night with yellow lit windows, a tall chimney with smoke, a big moon, a little fire on the towpath, and a blue canal with a white weir falling in the middle](pictures/move-me.png)
-
-A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. It's 768 squares, and each one knows if it's meant to move. If it is, it changes to the next colour. That's all that's happening.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?move-me), [get the tape](tapes/move-me.tap).
-
-### One colour
-
-![A round kaleidoscope pattern on black: red spirals, cyan knots, yellow loops and magenta circles, all folded eight ways round the middle](pictures/one-colour.png)
-
-The man who invented the kaleidoscope said it looks best with only one colour in. Nobody's listened for two hundred years. So here's one where you can try it, with his own shapes in. O and P turn it. 1 is one colour, 2 is two that go together, 3 is the lot. A Spectrum's colours come in squares, and a square turned over is still a square, so the colours fold up with the picture and can't clash.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-colour), [get the tape](tapes/one-colour.tap).
-
-### The red and white ball
-
-![A red and white checked ball in the air over a white floor, with a grey shadow under it](pictures/the-red-and-white-ball.png)
-
-The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I looked how they did it. It's eight pictures of a ball, and each one's turned a bit further. The shadow's always there, white on white, till the ball comes over it.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-red-and-white-ball), [get the tape](tapes/the-red-and-white-ball.tap).
-
-### Greetings
-
-![Big letters striped red, yellow, green and cyan going across a black screen, saying HELLO MUM. Underneath it says ANY KEY PUTS SOMEBODY ELSE IN](pictures/greetings.png)
-
-At the end of a demo they say hello to everybody they know, by name, in big letters. Who would you say hello to? Put them in, and they'll go past first. Then it's mine. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours. Nobody else sees who you put.
-
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
-
-## Try it
-
-How things work. Push them and see.
-
-### Call for the cup
-
-![A big blue-green kettle with its lid on, a brown cat sitting next to it with his ears out sideways, and an empty white cup. Rings of dots spread out over the top of it, yellow near the kettle and tiny and pale blue at the edge](pictures/call-for-the-cup.png)
-
-There's a kettle on, and you can't see in it. Press when it's boiling. Put the sound on. The dots are the noise, in case you can't hear it. The deep bits are the big yellow ones. The words at the bottom of the hill are from a poem somebody in China wrote, nearly eight hundred years ago, about listening to the water.
-
-[Put the kettle on](https://danielvaughan.com/joos-portfolio/play/call-for-the-cup.html).
-
-### Turn it till it's a tune
-
-![A black record from above with Percy, a brown cat, curled up asleep in the middle. Short pale green lines go round it at different distances from the middle, and four thin rings are lit up yellow](pictures/till-its-a-tune.png)
-
-There's a tune on this record, and it's going round far too slowly. Speed it up till you know what it is. Then keep going. Put the sound on. The yellow rings are what you can hear, in case you can't. High notes are near the edge.
-
-[Turn it](https://danielvaughan.com/joos-portfolio/play/till-its-a-tune.html).
-
-### It just closes
-
-![A labyrinth drawn in sand, brown lines going round and round from a small cross. A long line of little people in bright coats, all holding hands, is winding in along the path and doubling back past itself](pictures/it-just-closes.png)
-
-It's how you draw a labyrinth, and you could do it on a beach. Start at any gap you like, and keep joining the next two. Then send somebody in. A labyrinth isn't a maze. You can't get lost in this one, you can only stop.
-
-[Draw one](https://danielvaughan.com/joos-portfolio/play/it-just-closes.html).
-
-### Up or down?
-
-![Three people in a row on a stage with coloured dots over their heads, and every dot goes up. There's a gap between them with the dotted yellow outline of somebody who isn't there, and her dot goes down](pictures/up-or-down.png)
-
-There's somebody singing behind the curtain, two notes. Did it go up, or down? Say, and then get somebody else to have a go. Put the sound on. People really don't hear the same thing. You're not wrong.
-
-[Listen](https://danielvaughan.com/joos-portfolio/play/up-or-down.html).
-
-### Turn it over
-
-![A thin bridge of grey stones in a lopsided hump between two brick walls, over a canal. Percy, a dark brown cat, is sitting where it bends, on the left](pictures/turn-it-over.png)
-
-It's stones on a string. Hang Percy on it wherever you like, and turn it over. It's a bridge! Now walk him along it. The yellow dots are where the pushing goes. He's a very heavy cat.
-
-[Hang him up](https://danielvaughan.com/joos-portfolio/play/turn-it-over.html).
-
-### There's something in there, by Christmas
-
-![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
-
-The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. It goes by the date where you are, and there's a slider to look back.
-
-[See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
-
-### It's in the lights
-
-![A knitted Christmas tree on a dark blue night with a gold star, snow, and rows of coloured lights in twos. The lights say SAVE ME A MINCE PIE](pictures/in-the-lights.png)
-
-Say something to somebody, and it turns into the lights on a tree. You get a link to send them. The lights are off when it gets there, so they get to put them on. Two lights make a letter. Every colour's got its own mark as well, so you don't need the colours. The words are only in the link, so they never come to me.
-
-[Send somebody some lights](https://danielvaughan.com/joos-portfolio/play/in-the-lights.html).
-
-### The same dance
-
-![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
-
-There's a dance going down a line, and you're in the line. Nobody's got it written down. When you get to the end, do it again in words.
-
-[Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
-
-### Did it push it?
-
-![A green cloth with a red ball that has just rolled up against a white one](pictures/did-it-push-it.png)
-
-A red ball rolls up to a white one and the white one goes. Did the red one push it? Say what you saw, and it finds your own number. It's the same two balls every time. The only thing that changes is how long the white one waits.
-
-[Have a go](https://danielvaughan.com/joos-portfolio/play/did-it-push-it.html).
-
-### There's no tune on it
-
-![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
-
-Dez did his bass and his chords and his drums, and he left the tune off. So you do it. Five notes, and they're the only five his own tune uses. Put the sound on. A dot on a key means it's in the chord he's playing. You don't have to.
-
-[Put a tune on it](https://danielvaughan.com/joos-portfolio/play/no-tune-on-it.html).
-
-### Can he get across?
-
-![A lake with a red gate on each side and mountains behind. Under it hang twelve coloured strings, a string for every fifty winters, with a knot for every winter the lake froze. Eleven are nearly solid with knots. The last one's mostly bare](pictures/can-he-get-across.png)
-
-There's a lake in Japan, and when it freezes, a god walks over it to see his wife. They've been writing it down since 1443. Every winter it freezes gets a knot. Say when you think it's stopped freezing the way it did. The pale loops are winters where nobody's note survives. The knots at the bottom of each string are its total, the way the Inca tied numbers: tens at the top, ones underneath. It stops at 2020 because the list does.
-
-[Tie the knots](https://danielvaughan.com/joos-portfolio/play/can-he-get-across.html).
-
-### Come back
-
-![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
-
-A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. Then turn the water round. You can draw your own. You can poke it on its way home as well, and it doesn't mind as much as you'd think.
-
-[Let go of the tree](https://danielvaughan.com/joos-portfolio/play/pond.html).
-
-### Frying
-
-![A sandy sea floor with fifty little orange shrimps on it, each with one big claw, and a few white oyster shells in among them. Tiny round babies are drifting past up above. There's a strip along the bottom with a line in it for every snap](pictures/frying.png)
-
-It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the sound on. The little ones going past are baby oysters. They're looking for somewhere to live.
-
-[Put a shrimp down](https://danielvaughan.com/joos-portfolio/play/frying.html).
-
-### Just the feet
-
-![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
-
-Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
-
-[Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
-
-### A penny lick
-
-![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
-
-Two ice creams. They look the same, and there's half as much in one of them. You be the ice cream man, and see how mean you can be before it shows. It's the glass. It bends the light, so what's inside looks half as wide again. You had to give it back when you'd licked it.
-
-[Be the ice cream man](https://danielvaughan.com/joos-portfolio/play/penny-lick.html).
-
-### The longest night
-
-![Knitting with yellow at both sides and dark blue in the middle. The blue leans over: it bulges out to the left near the top and to the right lower down](pictures/longest-night.png)
-
-When do the evenings start getting lighter? And the mornings? Put a pin in for each, and then I'll knit it. It's Manchester this winter. A row's a night and a stitch is a minute.
-
-[Put a pin in](https://danielvaughan.com/joos-portfolio/play/longest-night.html).
-
-### Your arm isn't long enough
-
-![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
-
-A page that gets smaller all the way down, and a lump of glass to read it with. Push it about. There's somebody under it. People had lumps of glass like this before they had spectacles. Make it rounder and the words get bigger, and bendier.
-
-[Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
-
-### There's something in there
-
-![Plain blue knitting hung up in the sun](pictures/something-in-there.png)
-
-I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
-
-[See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
-
-### Lazy soap
-
-![Five coloured pins standing up, joined by shiny stripy walls of soap that meet in threes](pictures/lazy-soap.png)
-
-Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
-
-[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
-
-### Stir the cat
-
-![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
-
-Stir him till you can't see him. Then don't stop. And then try it with the cat one dot wider. Nothing's thrown away. Every dot of him is always in there, it's only been moved. 149's worth waiting for.
-
-[Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
-
-### One tick of cat
-
-![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
-
-It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
-
-[Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
-
-### Say it on a bobbin
-
-![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
-
-Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
-
-[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
-
-### It isn't black
-
-![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
-
-Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
-
-[See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
-
-### Eating the ship
-
-![A wooden plank full of long winding tunnels, with pink and cream shipworms asleep at the ends of them, each with a little white shell on its head](pictures/eating-the-ship.png)
-
-It's a plank with shipworms in. They never go through each other's walls. Let some more in, and then take the wood away. They aren't worms. They're clams, and that's their shell on their heads.
-
-[Let some in](https://danielvaughan.com/joos-portfolio/play/eating-the-ship.html).
-
-### Nineteen, then look up
-
-![A fox sitting in the snow outside a window, and underneath it a lace pillow with the first few rows done. There are two ears in the lace](pictures/nineteen-pins.png)
-
-Children who made lace weren't allowed to look up until they'd put all their pins in. So you do nineteen, and you get one look out of the window. Tap for one, or hold it down. It's 494 pins and it plays a tune. If you looked up too soon, everybody sang at you.
-
-[Put a pin in](https://danielvaughan.com/joos-portfolio/play/nineteen-pins.html).
-
-### Feet this way
-
-![A fish tank with twelve shrimps and a big red magnet held over the top. Most of them are swimming upside down with their feet up towards it, and one isn't](pictures/feet-this-way.png)
-
-A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
-
-[Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
-
-### Nobody's up yet
-
-![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower, and nine of them are open: yellow, pink, orange, and white ones with purple middles, and a big white water lily. Two bees are on the pink ones, and there's a dandelion clock nobody's blown yet](pictures/nobodys-up-yet.png)
-
-It's a garden and it knows what time it is where you are. If they're all shut, there's still one clock that works. Blow on it. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June. When you've watched a whole day, keep the bees off and watch another one.
-
-[See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
-
-### Eight blues
-
-![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left, through paler blues, to a blue you can't tell from the bottom on the right](pictures/eight-blues.png)
-
-I knitted this, and it went in the window on the twentieth of December. They were all the same blue. Look closer, and see how many joins you can find. Come back, and there'll be more. Real ones are for measuring sunshine, and each one needs two or three times as much light as the one before. If you can't wait, there's a slider.
-
-[See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
-
-### One candle
-
-![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
-
-Three people making lace in the dark, and they've only got one candle. Move the bottles of water till they can all see. There's one left over for the cat. Lacemakers really did this. The water doesn't make any light, it pinches it from either side of you.
-
-[Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
+- [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
+- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker
+- [Try it](#try-it): Lazy soap, Stir the cat, A penny lick, Turn it over, It just closes, Come back, Just the feet, Your arm isn't long enough, Did it push it?, Feet this way, One tick of cat, Eating the ship, One candle, It isn't black
+- [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
+- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
+- [Look](#look): Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
+- [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
+- [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
 
 There's somebody in all of these, and most of them know you're there.
+
+### Don't stop
+
+![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
+
+Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
+
+[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
+
+### Shut your eyes at him
+
+![A dark brown cat sitting on a red rug, close to, with his eyes shut. The top and the bottom of the picture are dark, like somebody's just opening their eyes](pictures/shut-your-eyes.png)
+
+That's Percy, over there. If you shut your eyes at a cat, slowly, he does it back. But you never see it, do you? Somebody tested it, and it even works with a cat you've never met.
+
+[Shut your eyes](https://danielvaughan.com/joos-portfolio/play/shut-your-eyes.html).
 
 ### From the bridge
 
@@ -572,22 +53,6 @@ They're all trying not to laugh. Set somebody off. Can you get everybody? How ma
 
 [Set somebody off](https://danielvaughan.com/joos-portfolio/play/its-catching.html).
 
-### Find him in the dark
-
-![A chequered floor from above with the light on. A teal line shows somebody's way across it, and at the end of it there's a dark brown cat](pictures/find-him-in-the-dark.png)
-
-Shut your eyes. Percy's in here somewhere, and you've only got your ears. The light goes on when you find him. You can see the sounds instead, if you can't hear them.
-
-[Find him](https://danielvaughan.com/joos-portfolio/play/find-him-in-the-dark.html).
-
-### Don't stop
-
-![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
-
-Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
-
-[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
-
 ### Everybody at the pictures
 
 ![Six animals in red cinema seats, all in glasses with one blue lens and one green. The mantis is on a pile of cushions and she's grabbing at a fly that's blue on one side and green on the other](pictures/at-the-pictures.png)
@@ -595,38 +60,6 @@ Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll w
 Somebody made 3D glasses for a praying mantis, and stuck them on with beeswax. She tried to catch the film. You're the fly. Move about, and go near the mantis. Then go and see the toad.
 
 [Be the fly](https://danielvaughan.com/joos-portfolio/play/at-the-pictures.html).
-
-### Shut your eyes at him
-
-![A dark brown cat sitting on a red rug, close to, with his eyes shut. The top and the bottom of the picture are dark, like somebody's just opening their eyes](pictures/shut-your-eyes.png)
-
-That's Percy, over there. If you shut your eyes at a cat, slowly, he does it back. But you never see it, do you? Somebody tested it, and it even works with a cat you've never met.
-
-[Shut your eyes](https://danielvaughan.com/joos-portfolio/play/shut-your-eyes.html).
-
-### Till you can just feel them
-
-![A diver in a brass helmet has come up out of the sea, holding up a yellow teapot. There's a black cat in the helmet, with its eyes shut. Somebody with long black hair is in a red boat, holding the rope](pictures/just-felt.png)
-
-There's somebody under the water, and all you've got is a rope. Hold it for a pull, tap it for a tug. They'll send it back. It's what divers really use. The book I got it from is from 1911, and it says to pull up the slack "till the diver can be just felt".
-
-[Take the rope](https://danielvaughan.com/joos-portfolio/play/just-felt.html).
-
-### What's on the end?
-
-![Somebody with long black hair and a turquoise top is leaning right back with their arms out, pulling hard on nothing. The end of a bath is just coming into the room](pictures/no-rope.png)
-
-I'm pulling on a rope, and I haven't drawn one. Hold the button. There's four things. I won't say.
-
-[Have a pull](https://danielvaughan.com/joos-portfolio/play/no-rope.html).
-
-### Whose idea was it?
-
-![A wooden floor at night. A hat stand in a red hat and a yellow scarf is falling over backwards, and it's pulling somebody with long black hair along with it. Their heels are dug in and their mouth's open](pictures/whose-idea.png)
-
-I'm dancing with a hat stand. It's the same dance every time, and all you can change is who goes first. Fred Astaire did it with a hat rack in 1951, because his partner didn't turn up.
-
-[Have a dance](https://danielvaughan.com/joos-portfolio/play/whose-idea.html).
 
 ### Never sneeze
 
@@ -636,6 +69,22 @@ It thinks that's its mum. So you can't ever talk, and you can't ever sneeze. You
 
 [Tickle them](https://danielvaughan.com/joos-portfolio/play/never-sneeze.html).
 
+### The same dance
+
+![Two rows of seven people in bright jumpers with one arm up and one arm out. One row says By looking and the other says In words, and the arms aren't quite the same all the way along](pictures/the-same-dance.png)
+
+There's a dance going down a line, and you're in the line. Nobody's got it written down. When you get to the end, do it again in words.
+
+[Pass it on](https://danielvaughan.com/joos-portfolio/play/the-same-dance.html).
+
+### Find him in the dark
+
+![A chequered floor from above with the light on. A teal line shows somebody's way across it, and at the end of it there's a dark brown cat](pictures/find-him-in-the-dark.png)
+
+Shut your eyes. Percy's in here somewhere, and you've only got your ears. The light goes on when you find him. You can see the sounds instead, if you can't hear them.
+
+[Find him](https://danielvaughan.com/joos-portfolio/play/find-him-in-the-dark.html).
+
 ### Who are you looking at?
 
 ![Twelve things on coloured squares: a coconut, a front door, a cassette, a coat hook, a car, a washing machine, two taps, a radio, a house, a bowling ball, a satchel and a socket. Most of them seem to be looking at you](pictures/turn-them-over.png)
@@ -643,6 +92,30 @@ It thinks that's its mum. So you can't ever talk, and you can't ever sneeze. You
 Two things at the top and one underneath, and there's somebody in there. Turn them over and see if they go. Baby tortoises walk towards three squares like that, and they've never seen a face.
 
 [Turn them over](https://danielvaughan.com/joos-portfolio/play/turn-them-over.html).
+
+### Whose idea was it?
+
+![A wooden floor at night. A hat stand in a red hat and a yellow scarf is falling over backwards, and it's pulling somebody with long black hair along with it. Their heels are dug in and their mouth's open](pictures/whose-idea.png)
+
+I'm dancing with a hat stand. It's the same dance every time, and all you can change is who goes first. Fred Astaire did it with a hat rack in 1951, because his partner didn't turn up.
+
+[Have a dance](https://danielvaughan.com/joos-portfolio/play/whose-idea.html).
+
+### What's on the end?
+
+![Somebody with long black hair and a turquoise top is leaning right back with their arms out, pulling hard on nothing. The end of a bath is just coming into the room](pictures/no-rope.png)
+
+I'm pulling on a rope, and I haven't drawn one. Hold the button. There's four things. I won't say.
+
+[Have a pull](https://danielvaughan.com/joos-portfolio/play/no-rope.html).
+
+### Till you can just feel them
+
+![A diver in a brass helmet has come up out of the sea, holding up a yellow teapot. There's a black cat in the helmet, with its eyes shut. Somebody with long black hair is in a red boat, holding the rope](pictures/just-felt.png)
+
+There's somebody under the water, and all you've got is a rope. Hold it for a pull, tap it for a tug. They'll send it back. It's what divers really use. The book I got it from is from 1911, and it says to pull up the slack "till the diver can be just felt".
+
+[Take the rope](https://danielvaughan.com/joos-portfolio/play/just-felt.html).
 
 ### Eighty miles
 
@@ -659,6 +132,264 @@ In March 1780 somebody dug a tortoise up, put her in a box and took her home in 
 There's two of you. You're the blue one. The threads are sums I made up. It isn't a proof of anything.
 
 [Hold her hand](https://danielvaughan.com/joos-portfolio/play/hold-on.html).
+
+## Put the sound on
+
+These are for listening to. You can see what's going on as well, if you can't hear it.
+
+### Call for the cup
+
+![A big blue-green kettle with its lid on, a brown cat sitting next to it with his ears out sideways, and an empty white cup. Rings of dots spread out over the top of it, yellow near the kettle and tiny and pale blue at the edge](pictures/call-for-the-cup.png)
+
+There's a kettle on, and you can't see in it. Press when it's boiling. Put the sound on. The dots are the noise, in case you can't hear it. The deep bits are the big yellow ones. The words at the bottom of the hill are from a poem somebody in China wrote, nearly eight hundred years ago, about listening to the water.
+
+[Put the kettle on](https://danielvaughan.com/joos-portfolio/play/call-for-the-cup.html).
+
+### Turn it till it's a tune
+
+![A black record from above with Percy, a brown cat, curled up asleep in the middle. Short pale green lines go round it at different distances from the middle, and four thin rings are lit up yellow](pictures/till-its-a-tune.png)
+
+There's a tune on this record, and it's going round far too slowly. Speed it up till you know what it is. Then keep going. Put the sound on. The yellow rings are what you can hear, in case you can't. High notes are near the edge.
+
+[Turn it](https://danielvaughan.com/joos-portfolio/play/till-its-a-tune.html).
+
+### There's no tune on it
+
+![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
+
+Dez did his bass and his chords and his drums, and he left the tune off. So you do it. Five notes, and they're the only five his own tune uses. Put the sound on. A dot on a key means it's in the chord he's playing. You don't have to.
+
+[Put a tune on it](https://danielvaughan.com/joos-portfolio/play/no-tune-on-it.html).
+
+### Up or down?
+
+![Three people in a row on a stage with coloured dots over their heads, and every dot goes up. There's a gap between them with the dotted yellow outline of somebody who isn't there, and her dot goes down](pictures/up-or-down.png)
+
+There's somebody singing behind the curtain, two notes. Did it go up, or down? Say, and then get somebody else to have a go. Put the sound on. People really don't hear the same thing. You're not wrong.
+
+[Listen](https://danielvaughan.com/joos-portfolio/play/up-or-down.html).
+
+### Nineteen, then look up
+
+![A fox sitting in the snow outside a window, and underneath it a lace pillow with the first few rows done. There are two ears in the lace](pictures/nineteen-pins.png)
+
+Children who made lace weren't allowed to look up until they'd put all their pins in. So you do nineteen, and you get one look out of the window. Tap for one, or hold it down. It's 494 pins and it plays a tune. If you looked up too soon, everybody sang at you.
+
+[Put a pin in](https://danielvaughan.com/joos-portfolio/play/nineteen-pins.html).
+
+### Frying
+
+![A sandy sea floor with fifty little orange shrimps on it, each with one big claw, and a few white oyster shells in among them. Tiny round babies are drifting past up above. There's a strip along the bottom with a line in it for every snap](pictures/frying.png)
+
+It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the sound on. The little ones going past are baby oysters. They're looking for somewhere to live.
+
+[Put a shrimp down](https://danielvaughan.com/joos-portfolio/play/frying.html).
+
+### Dez's theme, on one speaker
+
+![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top and his chords, G, Em, Cmaj7, D and G, in green under it. Below them the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
+
+Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. One speaker can't play a chord, so it plays the notes of it one after another, twenty-two a second. On the screen, the yellow is the tune.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
+
+## Try it
+
+How things work. Push them and see.
+
+### Lazy soap
+
+![Five coloured pins standing up, joined by shiny stripy walls of soap that meet in threes](pictures/lazy-soap.png)
+
+Soap joins the pins up with as little soap as it can. Move them about. Put more in. And do six, and blow on it. It isn't clever. Every corner only goes where its own three bits are pulling. So sometimes it gets comfy in the wrong place.
+
+[Play with the soap](https://danielvaughan.com/joos-portfolio/play/lazy-soap.html).
+
+### Stir the cat
+
+![Four pictures of the same ginger cat in a red bobble hat: as he ought to be, stretched into slanting bits, all stripes, and a sort of tweed](pictures/stir-the-cat.png)
+
+Stir him till you can't see him. Then don't stop. And then try it with the cat one dot wider. Nothing's thrown away. Every dot of him is always in there, it's only been moved. 149's worth waiting for.
+
+[Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
+
+### A penny lick
+
+![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
+
+Two ice creams. They look the same, and there's half as much in one of them. You be the ice cream man, and see how mean you can be before it shows. It's the glass. It bends the light, so what's inside looks half as wide again. You had to give it back when you'd licked it.
+
+[Be the ice cream man](https://danielvaughan.com/joos-portfolio/play/penny-lick.html).
+
+### Turn it over
+
+![A thin bridge of grey stones in a lopsided hump between two brick walls, over a canal. Percy, a dark brown cat, is sitting where it bends, on the left](pictures/turn-it-over.png)
+
+It's stones on a string. Hang Percy on it wherever you like, and turn it over. It's a bridge! Now walk him along it. The yellow dots are where the pushing goes. He's a very heavy cat.
+
+[Hang him up](https://danielvaughan.com/joos-portfolio/play/turn-it-over.html).
+
+### It just closes
+
+![A labyrinth drawn in sand, brown lines going round and round from a small cross. A long line of little people in bright coats, all holding hands, is winding in along the path and doubling back past itself](pictures/it-just-closes.png)
+
+It's how you draw a labyrinth, and you could do it on a beach. Start at any gap you like, and keep joining the next two. Then send somebody in. A labyrinth isn't a maze. You can't get lost in this one, you can only stop.
+
+[Draw one](https://danielvaughan.com/joos-portfolio/play/it-just-closes.html).
+
+### Come back
+
+![Four pictures of a pond. A Christmas tree drawn in light on the water, the tree coming apart into ripples, ripples everywhere with no tree in them, and the tree again](pictures/pond.png)
+
+A pond with a Christmas tree on it. Let go, and wait till there isn't any tree. Then turn the water round. You can draw your own. You can poke it on its way home as well, and it doesn't mind as much as you'd think.
+
+[Let go of the tree](https://danielvaughan.com/joos-portfolio/play/pond.html).
+
+### Just the feet
+
+![Two empty shoes walking along red floorboards in the dark. The turquoise one's flat on the floor and the white one's just peeling off it, bent at the toe](pictures/just-the-feet.png)
+
+Two shoes and nobody in them. Are they late? Are they tired? Change how far, how high, and how long they're both on the floor, and see who turns up. See if you can make them happy. I haven't.
+
+[Walk them](https://danielvaughan.com/joos-portfolio/play/just-the-feet.html).
+
+### Your arm isn't long enough
+
+![A page of writing that gets smaller line by line, with a round lump of clear glass on the bottom lines. Through it you can read: Hello. You've got good glass](pictures/reading-stone.png)
+
+A page that gets smaller all the way down, and a lump of glass to read it with. Push it about. There's somebody under it. People had lumps of glass like this before they had spectacles. Make it rounder and the words get bigger, and bendier.
+
+[Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
+
+### Did it push it?
+
+![A green cloth with a red ball that has just rolled up against a white one](pictures/did-it-push-it.png)
+
+A red ball rolls up to a white one and the white one goes. Did the red one push it? Say what you saw, and it finds your own number. It's the same two balls every time. The only thing that changes is how long the white one waits.
+
+[Have a go](https://danielvaughan.com/joos-portfolio/play/did-it-push-it.html).
+
+### Feet this way
+
+![A fish tank with twelve shrimps and a big red magnet held over the top. Most of them are swimming upside down with their feet up towards it, and one isn't](pictures/feet-this-way.png)
+
+A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
+
+[Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
+
+### One tick of cat
+
+![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
+
+It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
+
+[Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
+
+### Eating the ship
+
+![A wooden plank full of long winding tunnels, with pink and cream shipworms asleep at the ends of them, each with a little white shell on its head](pictures/eating-the-ship.png)
+
+It's a plank with shipworms in. They never go through each other's walls. Let some more in, and then take the wood away. They aren't worms. They're clams, and that's their shell on their heads.
+
+[Let some in](https://danielvaughan.com/joos-portfolio/play/eating-the-ship.html).
+
+### One candle
+
+![A dark room from above. A candle's in the middle with a round bottle of water on each side of it, and each bottle throws a bright beam onto somebody's lace. The fourth beam lands on a ginger cat](pictures/one-candle.png)
+
+Three people making lace in the dark, and they've only got one candle. Move the bottles of water till they can all see. There's one left over for the cat. Lacemakers really did this. The water doesn't make any light, it pinches it from either side of you.
+
+[Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
+
+### It isn't black
+
+![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
+
+Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
+
+[See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
+
+## Come back tomorrow
+
+Things that take their time. Some of them won't be the same tomorrow.
+
+### There's something in there, by Christmas
+
+![Plain blue knitting with a scattering of little bits of felt sewn on in red, green, cream, mustard, plum and grey](pictures/by-christmas.png)
+
+The same blue knitting in a sunny window all December. Every morning a bit more felt goes on to keep the sun off, and on Christmas Eve you lift it all. I'm not saying what's under it. It goes by the date where you are, and there's a slider to look back.
+
+[See this morning's](https://danielvaughan.com/joos-portfolio/play/by-christmas.html).
+
+### It's in the lights
+
+![A knitted Christmas tree on a dark blue night with a gold star, snow, and rows of coloured lights in twos. The lights say SAVE ME A MINCE PIE](pictures/in-the-lights.png)
+
+Say something to somebody, and it turns into the lights on a tree. You get a link to send them. The lights are off when it gets there, so they get to put them on. Two lights make a letter. Every colour's got its own mark as well, so you don't need the colours. The words are only in the link, so they never come to me.
+
+[Send somebody some lights](https://danielvaughan.com/joos-portfolio/play/in-the-lights.html).
+
+### The longest night
+
+![Knitting with yellow at both sides and dark blue in the middle. The blue leans over: it bulges out to the left near the top and to the right lower down](pictures/longest-night.png)
+
+When do the evenings start getting lighter? And the mornings? Put a pin in for each, and then I'll knit it. It's Manchester this winter. A row's a night and a stitch is a minute.
+
+[Put a pin in](https://danielvaughan.com/joos-portfolio/play/longest-night.html).
+
+### Nobody's up yet
+
+![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower, and nine of them are open: yellow, pink, orange, and white ones with purple middles, and a big white water lily. Two bees are on the pink ones, and there's a dandelion clock nobody's blown yet](pictures/nobodys-up-yet.png)
+
+It's a garden and it knows what time it is where you are. If they're all shut, there's still one clock that works. Blow on it. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June. When you've watched a whole day, keep the bees off and watch another one.
+
+[See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
+
+### A year of Manchester, so far
+
+![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
+
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,480 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
+
+### Can he get across?
+
+![A lake with a red gate on each side and mountains behind. Under it hang twelve coloured strings, a string for every fifty winters, with a knot for every winter the lake froze. Eleven are nearly solid with knots. The last one's mostly bare](pictures/can-he-get-across.png)
+
+There's a lake in Japan, and when it freezes, a god walks over it to see his wife. They've been writing it down since 1443. Every winter it freezes gets a knot. Say when you think it's stopped freezing the way it did. The pale loops are winters where nobody's note survives. The knots at the bottom of each string are its total, the way the Inca tied numbers: tens at the top, ones underneath. It stops at 2020 because the list does.
+
+[Tie the knots](https://danielvaughan.com/joos-portfolio/play/can-he-get-across.html).
+
+### One flower
+
+![A big yellow flower on a green stem with three leaves. The sky behind it has gone dark nearly all the way down](pictures/one-flower.png)
+
+An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-flower), [watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
+
+### There's something in there
+
+![Plain blue knitting hung up in the sun](pictures/something-in-there.png)
+
+I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
+
+[See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
+
+### Venus draws a star
+
+![Big orange loops like a flower, with five white dots in the middle where Venus came between us and the sun](pictures/venus-draws-a-star.png)
+
+Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
+
+[Watch it](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
+
+### Eight blues
+
+![A piece of knitting. The bottom half's all one blue. The top half's in eight stripes, and they go from cream on the left, through paler blues, to a blue you can't tell from the bottom on the right](pictures/eight-blues.png)
+
+I knitted this, and it went in the window on the twentieth of December. They were all the same blue. Look closer, and see how many joins you can find. Come back, and there'll be more. Real ones are for measuring sunshine, and each one needs two or three times as much light as the one before. If you can't wait, there's a slider.
+
+[See how it is getting on](https://danielvaughan.com/joos-portfolio/play/eight-blues.html).
 
 ## Patterns
 
@@ -680,6 +411,18 @@ Type a name and it turns into stripes. Two stripes make a letter, so you could r
 
 [Make it say something](https://danielvaughan.com/joos-portfolio/play/scarf-that-says.html).
 
+### Only cats
+
+![A pattern with no background, only ginger, black and cream cats in rows. Every cat looks out from between the front legs of the cat above](pictures/only-cats.png)
+
+There isn't a floor. There's only cats. They're all exactly the same shape, and everybody's got their head between somebody else's legs. Pick one, and find out whose legs its head's between.
+
+### Three hares, three ears
+
+![Three cream hares on a dark blue-black ground, running round in a ring with their backs to the middle and their feet on the outside. They've got little cut marks for fur, white tummies and whiskers. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
+
+They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. If it doesn't look right, put your hand over two of them.
+
 ### It doesn't stop
 
 ![A ring of cream paper with a dark red pattern going round it. Bells are turning into Christmas trees, and there are little white birds in the gaps between the trees](pictures/paper-chain.png)
@@ -687,28 +430,6 @@ Type a name and it turns into stripes. Two stripes make a letter, so you could r
 It's a paper chain. Everything on it turns into the next thing, and it ends up where it started. Give it a push. Hearts, bells, trees, birds, stars, snowballs. The idea's M. C. Escher's, he did one nearly seven metres long.
 
 [See it go round](https://danielvaughan.com/joos-portfolio/play/paper-chain.html).
-
-### The snow was birds
-
-![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
-
-Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
-
-[See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
-
-### A tree in one snip
-
-![On green, a piece of white paper folded up like a fan, with a pair of scissors about to cut along one straight red line. Next to it is what opens out: a white paper Christmas tree with three tiers and a trunk, with the creases still in it](pictures/tree-one-snip.png)
-
-Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and it's a Christmas tree. There's a page to print, and it tells you where. The sums say it's exact. A computer's folded it, over and over. Nobody's folded a paper one yet, so if yours comes out wonky, it might be me.
-
-[Get the page to print](play/tree-one-snip.pdf).
-
-### Christmas floor
-
-![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
-
-The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
 
 ### He's in the wool
 
@@ -718,11 +439,35 @@ It's one long thread with bits of colour on. Change how many stitches you knit i
 
 [Find the cat](https://danielvaughan.com/joos-portfolio/play/in-the-wool.html).
 
-### Only cats
+### A tree in one snip
 
-![A pattern with no background, only ginger, black and cream cats in rows. Every cat looks out from between the front legs of the cat above](pictures/only-cats.png)
+![On green, a piece of white paper folded up like a fan, with a pair of scissors about to cut along one straight red line. Next to it is what opens out: a white paper Christmas tree with three tiers and a trunk, with the creases still in it](pictures/tree-one-snip.png)
 
-There isn't a floor. There's only cats. They're all exactly the same shape, and everybody's got their head between somebody else's legs. Pick one, and find out whose legs its head's between.
+Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and it's a Christmas tree. There's a page to print, and it tells you where. The sums say it's exact. A computer's folded it, over and over. Nobody's folded a paper one yet, so if yours comes out wonky, it might be me.
+
+[Get the page to print](play/tree-one-snip.pdf).
+
+### Say it on a bobbin
+
+![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
+
+Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
+
+[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
+
+### The snow was birds
+
+![Rows of dark green Christmas trees in white snow, with stars and baubles on. Going up the picture the white gaps between the trees turn into white birds flying, and the trees turn into dark sky](pictures/snow-was-birds.png)
+
+Christmas trees in the snow. Watch the gaps go up. I drew one side of one tree. The birds were what was left. The idea's M. C. Escher's, he did it with fish.
+
+[See it move](https://danielvaughan.com/joos-portfolio/play/snow-was-birds.html).
+
+### A cat, an owl, a cat
+
+![Black cats and cream owls fitted together like a draughts board with nothing left over. Each cat's tail curls round across the owl next door](pictures/cat-and-owl.png)
+
+The cat's shoulders are the bottom of the owl, and the owl's wings are the side of the cat. Two shapes out of four lines, and each line gets used twice.
 
 ### There's no cat
 
@@ -732,17 +477,11 @@ It's only mouse wallpaper. Look straight through it, at something a long way beh
 
 [Look through it](https://danielvaughan.com/joos-portfolio/play/theres-no-cat.html).
 
-### A cat, an owl, a cat
+### Christmas floor
 
-![Black cats and cream owls fitted together like a draughts board with nothing left over. Each cat's tail curls round across the owl next door](pictures/cat-and-owl.png)
+![Rows of green Christmas trees with baubles, and in every gap between them a smiling Father Christmas with a pointed beard. A small black cat sits in one of the trees](pictures/christmas-floor.png)
 
-The cat's shoulders are the bottom of the owl, and the owl's wings are the side of the cat. Two shapes out of four lines, and each line gets used twice.
-
-### Three hares, three ears
-
-![Three cream hares on a dark blue-black ground, running round in a ring with their backs to the middle and their feet on the outside. They've got little cut marks for fur, white tummies and whiskers. Their ears meet in the middle and make a triangle, and there are only three ears altogether](pictures/three-hares.png)
-
-They've all got two ears. Count them. It's hundreds of years old. It's on a cave ceiling in China and a church roof in Devon, and nobody knows why. If it doesn't look right, put your hand over two of them.
+The side of the tree's the side of his beard. The bottom of the tree's the top of his hat. There's nothing left over. Two shapes out of two lines. There's one cat, because there's always one.
 
 ### You can walk round it
 
@@ -752,7 +491,7 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ## Look
 
-Pictures. The geese go when you touch them, the folding screen opens up, the lamp and the sun are yours to move, and two of them are real Spectrum screens you can load.
+Pictures, and some little films. The geese go when you touch them, the folding screen opens up, and the lamp and the sun are yours to move.
 
 ### Where do they go?
 
@@ -762,37 +501,13 @@ There's geese on the beach all winter, and then there isn't. Touch one, and see 
 
 [See where they go](https://danielvaughan.com/joos-portfolio/play/where-do-they-go.html).
 
-### Ten panels
+### Bed twelve
 
-![Ten tall pictures side by side with a red thread running through them all: Venus's path over dark roofs, a cup of tea the right way up in an upside-down kitchen, three hares, a grey scarf, two shoes on the stairs, two mittens, somebody playing a game on a telly, a person dancing with a hat stand, two eyes in the dark, and a house with a light on](pictures/ten-panels.png)
+![A hospital ward drawn in black on green and white. In the front bed, on yellow, there's a doll sitting up with a big label tied on that says 12](pictures/bed-twelve.png)
 
-It's a folding screen, and it's one day. It starts before it's light. Follow the red thread, and touch one to look closer. They're ten things I'd want in front of me every day. Most of them are other things on this wall. The scarf's twenty days of August.
+A picture book with no words in it. A doll goes to hospital. Watch it before anybody tells you about it. Twelve pages and a cover, all in one Spectrum. Any key on the right turns over, and any key on the left turns back.
 
-[Look closer](https://danielvaughan.com/joos-portfolio/play/ten-panels.html).
-
-### Where've you been?
-
-![A big pale furry moth flat against a dark kitchen window, seen from indoors, under a red checked curtain. It looks straight out with round black eyes, and its chest is covered in yellow, orange, white, purple and green pollen](pictures/whereve-you-been.png)
-
-People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
-
-### A year of Manchester, so far
-
-![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
-
-Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,480 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
-
-### Shall I eat it?
-
-![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)
-
-An apple only goes red where the sun gets to it. So if you stick a bit of paper on one while it's still on the tree, you get a picture. They really did this near Paris. They stuck them on with snail slime, and they grew one with the Tsar's face on and gave it to him.
-
-### Just the cup
-
-![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
-
-Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?bed-twelve), [watch it](films/bed-twelve.mp4), [get the tape](tapes/bed-twelve.tap).
 
 ### Which way's up?
 
@@ -810,6 +525,64 @@ For two hundred years and more, people took Mondays off and said it was a saint'
 
 [Move the sun](https://danielvaughan.com/joos-portfolio/play/saint-monday.html).
 
+### Somebody has to go first
+
+![Five round frogs in a pond at night under a big yellow moon. The four green ones are looking sideways at the yellow one in the middle](pictures/somebody-has-to-go-first.png)
+
+Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all done with eyes. A cartoon, a minute and a half long. There are fourteen pairs of eyes and seven mouths, and any of them goes with any.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?somebody-has-to-go-first), [watch it](films/somebody-has-to-go-first.mp4), [get the tape](tapes/somebody-has-to-go-first.tap).
+
+### Ding dong, it's a dance
+
+![A Spectrum screen. On the left is a white page with music running down it instead of across, and little shoe prints next to the notes. One line of it is lit up yellow. On the right are two dancers from behind on a red and yellow floor, a man in a tall hat in blue and a woman in a long skirt in yellow, and he's lifting her up with her arms in the air](pictures/its-a-dance.png)
+
+You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. Your left foot goes out first. Look at their shoes, not the page.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap).
+
+### Just the cup
+
+![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
+
+Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
+
+### What's on?
+
+![Three rows of people at the cinema, all gasping at once. A child's got her hands over her eyes, and somebody's leaning round a big pink hat](pictures/whats-on.png)
+
+Eighteen people at the cinema, and you're the screen. You can't see the film. You can only see what it does to them. It lasts just under a minute. Somebody sleeps through most of it. When it's finished you can turn round.
+
+[Start the film](https://danielvaughan.com/joos-portfolio/play/whats-on.html).
+
+### Ten panels
+
+![Ten tall pictures side by side with a red thread running through them all: Venus's path over dark roofs, a cup of tea the right way up in an upside-down kitchen, three hares, a grey scarf, two shoes on the stairs, two mittens, somebody playing a game on a telly, a person dancing with a hat stand, two eyes in the dark, and a house with a light on](pictures/ten-panels.png)
+
+It's a folding screen, and it's one day. It starts before it's light. Follow the red thread, and touch one to look closer. They're ten things I'd want in front of me every day. Most of them are other things on this wall. The scarf's twenty days of August.
+
+[Look closer](https://danielvaughan.com/joos-portfolio/play/ten-panels.html).
+
+### Shall I eat it?
+
+![Twelve red apples in blue tissue in a wooden box. Each one has a pale yellow picture on it: a cat, a teapot, a moon, a duck, a goose, a diver's helmet with a cat in it, a hedgehog, a hat, a roller skate, a moth, a bucket and a snail](pictures/apples.png)
+
+An apple only goes red where the sun gets to it. So if you stick a bit of paper on one while it's still on the tree, you get a picture. They really did this near Paris. They stuck them on with snail slime, and they grew one with the Tsar's face on and gave it to him.
+
+### They don't go up trees
+
+![A snowy hill with twelve pear trees. There's a worried partridge up every one, and the one at the front's reached down and is sawing through his own trunk](pictures/partridge.png)
+
+You get a partridge every day, in the song. That's twelve. And they don't like heights. Perdix invented the saw, and then he got turned into a partridge. It's in Ovid. The rest of it's me.
+
+[Start at the first day](https://danielvaughan.com/joos-portfolio/play/partridge.html).
+
+### Where've you been?
+
+![A big pale furry moth flat against a dark kitchen window, seen from indoors, under a red checked curtain. It looks straight out with round black eyes, and its chest is covered in yellow, orange, white, purple and green pollen](pictures/whereve-you-been.png)
+
+People wanted to know where moths go all night, so they looked at their tongues. It was all down their fronts. About 66,000 hairs, and every one's a line.
+
 ### The lorry waits
 
 ![A huge blue lorry fills the top of the screen. In front of it, small and yellow, is a lollipop lady with one arm out and a round sign that says STOP. Children in all different colours are crossing, holding hands](pictures/the-lorry-waits.png)
@@ -825,6 +598,238 @@ One person with a stick. A real Spectrum screen: two colours to every square.
 A party. Everything's ready, and the door's open. A real Spectrum screen: two colours to every square.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?i-shall-expect-you), [get the tape](tapes/i-shall-expect-you.tap).
+
+## Play
+
+These are all on a Spectrum. They play here, and there are buttons if you've got a phone.
+
+### The mug
+
+![A black cat on a kitchen table with one paw on a mug, right at the edge. Behind a newspaper you can see the top of somebody's hair. There are two broken mugs on the floor](pictures/the-mug.png)
+
+You're the cat. There's a mug of tea on the table. Somebody's reading the paper. Hold any key to push. If the paper rustles, let go. Play it before you watch somebody else's go.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-mug), [watch it](films/the-mug.mp4), [get the tape](tapes/the-mug.tap).
+
+### Whose tune is it?
+
+![A black screen saying WHOSE TUNE IS IT? in yellow, with four white drawings: a cat, a teapot, a sofa and a horse, numbered 1 to 4](pictures/whose-tune.png)
+
+The Spectrum plays the top edge of one of these, left to right, high up is a high note. Is it Percy, the teapot, the sofa or the horse? Put the sound on. I thought the teapot and Percy would be the two you'd muddle. I was wrong.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whose-tune), [get the tape](tapes/whose-tune.tap).
+
+### The night mail
+
+![A dark blue night with a thin moon. A red mail van with a yellow doorway and somebody in a cap standing in it. A yellow bag's hanging out on an arm, and a net on two posts is coming towards it. There are hills at the back, a bright rail with a gap in it, and underneath it says 1 2 3 4 5 6](pictures/the-night-mail.png)
+
+The train won't stop, so you swing the bag out of the door and a net catches it. The moon's up for the first one. Then it goes down, and all you've got is the wheels. Do all five and have another go, and there's no moon at all. You can't see the engine. I know. It was in the way of the net.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-night-mail), [get the tape](tapes/the-night-mail.tap).
+
+### One jump
+
+![A black night with a thin yellow moon and a bare branch. A yellow fox is upside down in the blue snow with only its back legs and its tail sticking out](pictures/one-jump.png)
+
+Something's ticking under the snow. A fox has got one jump. It can't jump further and it can't jump less. Stand still, or you can't hear anything over your own feet. His ears go as well, so you can play it with the sound off.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-jump), [get the tape](tapes/one-jump.tap).
+
+### The bright shell
+
+![Deep blue sea with a sandy bottom and a row of shells along it. A small white diver is a long way down, and on the sand there's a big red shellfish](pictures/the-bright-shell.png)
+
+She's only got one breath. Hold a key and she goes down, let go and she comes up. Sometimes there's a big one. The women who dive off Jeju really do it: if there's no breath left for a big one, you leave a bright shell next to it.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-bright-shell), [get the tape](tapes/the-bright-shell.tap).
+
+### Dinner time
+
+![A school with a bell on the roof, and a yellow playground full of small black children skipping, playing leapfrog, holding hands in a ring, hopping and flying a kite. One of them's sat down with a book](pictures/dinner-time.png)
+
+A whole playground, and everybody's doing something. Ring the bell if you want. Forty-five of them. I wanted to do Bruegel's Children's Games, from 1560, only with one school and no pig's bladder.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dinner-time), [watch it](films/dinner-time.mp4), [get the tape](tapes/dinner-time.tap).
+
+### Eight foxes
+
+![Eight fox faces in two rows, four yellow and four blue, with a number under each one. They're all a bit different. Along the bottom there's a row of small white ones](pictures/eight-foxes.png)
+
+There's a fox, and she has eight cubs, and none of them's quite right. Pick the one you like and that one has eight. Keep going till you've got somebody. The yellow ones are shy and the blue ones are daring. Richard Dawkins did it with insects, in 1986.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?eight-foxes), [get the tape](tapes/eight-foxes.tap).
+
+### Doily
+
+![A round piece of white lace on a red cloth, full of small holes](pictures/doily.png)
+
+Somebody's sent you some lace. Any key does one more go round. If it turns into something, stop. There's only one rule: a stitch is in if an odd number of the four round it were in. Edward Fredkin worked out why it does what it does.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?doily), [get the tape](tapes/doily.tap).
+
+### Not too far ahead
+
+![A whole screen of thick yellow fog, with one small round hole in it. In the hole there's a conductor in a cap holding a torch](pictures/not-too-far-ahead.png)
+
+It's a smog. You're the conductor, and you've got to walk in front of the bus with a torch, because the driver can only see the torch. Q and A go up and down, O and P go left and right. If you can't hear the engine, look round.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?not-too-far-ahead), [get the tape](tapes/not-too-far-ahead.tap).
+
+### Until it stops
+
+![A wide curtain on a black Spectrum screen, with eight bright green bands across it, fading to blue and then black in between. There are thin turquoise lines along the top and yellow ones along the bottom](pictures/until-it-stops.png)
+
+Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops, and then leave it alone. Every wow's a band going past. So you can do it with your eyes shut, or with the sound off.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?until-it-stops), [get the tape](tapes/until-it-stops.tap).
+
+### Two sticks each
+
+![Two women kneeling either side of a stone with white cloth on it, one yellow and one cyan, with a stick in each hand held up in the air](pictures/two-sticks-each.png)
+
+It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yours. Dadeumi. Two women used to beat the cloth smooth at night in Korea, all winter, and you could hear it down the street.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?two-sticks-each), [get the tape](tapes/two-sticks-each.tap).
+
+### The light left on
+
+![A dark brick room at night. Somebody in a red headscarf is walking through it with a lamp, and the bricks only show where the light reaches. Over on the right there are two yellow eyes](pictures/the-light-left-on.png)
+
+It's the middle of the night and you've only got a lamp. You can't see anything it isn't pointing at. Only the bit you can see gets drawn. There's more than one thing in there, and I'm not telling you.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-light-left-on), [get the tape](tapes/the-light-left-on.tap).
+
+### Yellow and Cyan
+
+![A black room with a white wall down the middle and a gap in it. There's a small yellow square on the left and a small cyan one on the right](pictures/yellow-and-cyan.png)
+
+There are two squares, two keys and a doorway. You're Yellow. Cyan's shy. You'd like to be friends. That's all I'm saying. O and P are your two keys.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?yellow-and-cyan), [get the tape](tapes/yellow-and-cyan.tap).
+
+### A tune in numbers
+
+![A black Spectrum screen with a pale ribbon going along it, turning round and coming back, four times. Big numbers are written along the ribbon, 1 2 3 1, 1 2 3 1, 3 4 5, and one of them's lit up yellow](pictures/rousseaus-way.png)
+
+Rousseau wanted music written in numbers, on one line, like words. You go along it and then you come back the other way, so you never have to jump. Here's Frère Jacques. Then it's your go. Put the sound on. Try 1155665 and then 4433221. I think you'll know it.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [get the tape](tapes/rousseaus-way.tap).
+
+## Spectrum tricks
+
+A Spectrum, doing things I didn't think it could.
+
+### After hours
+
+![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
+
+Everybody's gone home, and somebody's left the music on. Every light in the mill's a note, and Percy's in the tune. Put the sound on. It's one evening, one night and one morning, in forty-eight seconds, and then it goes round again. If you've got a real one it needs to be a 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?after-hours), [get the tape](tapes/after-hours.tap).
+
+### The Silver Swan
+
+![A big white swan on a red Spectrum screen, with dark red curtains and a gold fringe. Under her is a strip of blue with seven little fish in it, and then rows of slanting cyan, blue and white stripes for the water. Along the bottom are three yellow winding keys that say 1 water, 2 tune, 3 swan](pictures/silver-swan.png)
+
+In 1773 somebody made a swan out of silver, sat on water made of glass. She's got three springs in her: one's the water, one's the tune and one's the swan. So here are the three keys. Put the sound on. Hold a key to wind it up. You don't have to wind them all, and you don't have to be quick. Count the fish.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
+
+### Duck or rabbit
+
+![A black head with two long shapes going left, over blue water with green reeds, and the same head over green grass with a red carrot](pictures/duck-or-rabbit.png)
+
+The same drawing on a Spectrum, never drawn again. Every few seconds the ground turns from water to grass, and something else turns up. The carrot's always there. In the water it's blue on blue.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?duck-or-rabbit), [get the tape](tapes/duck-or-rabbit.tap).
+
+### The cave
+
+![A cave wall lit up yellow in the middle and red round the edges, with three black shadows going along it on sticks: a jar, a horse and a bird. Along the bottom are the backs of four people's heads and a cat's. Over the top, in the border, there's red and yellow firelight](pictures/the-cave.png)
+
+Some people have been sat in a cave since they were little, looking at a wall. All they've ever seen is shadows. The fire's behind them, so it's in the border. Hold Space to turn round. How long can you look? The border's only meant to be one colour. The fire's twelve colours on every line, forty-eight lines, and every one has to be exactly as long as the telly takes to draw a line, or the fire goes sideways.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-cave), [get the tape](tapes/the-cave.tap).
+
+### Dez's theme, two ways
+
+![A black Spectrum screen headed DEZ'S THEME, TWO WAYS, and THREE VOICES, FROM A CHIP. The tune's drawn in yellow dashes going up and down, the chords in little green dots, the drums in white and the bass in turquoise. A blue stripe shows where it's got to. Along the bottom are the tune, the bass, the chords and the drums, with a bar for how loud each one is and the word IN or OUT. The chords have been slowed down, so their green dots have turned into dashes, one at a time, going up and down like a tune](pictures/three-voices.png)
+
+Dez's theme for Dalex After Hours again. First it's on one speaker that's only on or off, and then it's on the chip in a Spectrum 128. Press 1 to swap over, and it never loses its place. On the chip you can take somebody out. Then press 6, and listen to the chords. I like the speaker better in some places. If you've got a real one it needs to be a 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?three-voices), [get the tape](tapes/three-voices.tap).
+
+### Greetings
+
+![Big letters striped red, yellow, green and cyan going across a black screen, saying HELLO MUM. Underneath it says ANY KEY PUTS SOMEBODY ELSE IN](pictures/greetings.png)
+
+At the end of a demo they say hello to everybody they know, by name, in big letters. Who would you say hello to? Put them in, and they'll go past first. Then it's mine. Every little square's got a left half and a right half, and each half's only one colour. So the letters go along four dots at a time and not one dot moves. It's only the colours. Nobody else sees who you put.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?greetings), [get the tape](tapes/greetings.tap).
+
+### Move me
+
+![A red brick mill at night with yellow lit windows, a tall chimney with smoke, a big moon, a little fire on the towpath, and a blue canal with a white weir falling in the middle](pictures/move-me.png)
+
+A mill at night with the canal going past. The water glitters, the weir falls, the smoke drifts and the fire flickers, and not one dot moves. It's only the colours. It's 768 squares, and each one knows if it's meant to move. If it is, it changes to the next colour. That's all that's happening.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?move-me), [get the tape](tapes/move-me.tap).
+
+### What colour is it now?
+
+![A square wire with a soap film in it, all wavy stripes of pink, green, purple and gold. Underneath it says, Pink and green. Lots of it](pictures/what-colour-is-it-now.png)
+
+A soap film on a wire, on a Spectrum. Watch it till it goes. Then shut your eyes and get somebody to tell you it. A Spectrum only has two colours in each little square. This has two on every line of every square, because it changes them while the telly's looking the other way.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?what-colour-is-it-now), [get the tape](tapes/what-colour-is-it-now.tap).
+
+### One colour
+
+![A round kaleidoscope pattern on black: red spirals, cyan knots, yellow loops and magenta circles, all folded eight ways round the middle](pictures/one-colour.png)
+
+The man who invented the kaleidoscope said it looks best with only one colour in. Nobody's listened for two hundred years. So here's one where you can try it, with his own shapes in. O and P turn it. 1 is one colour, 2 is two that go together, 3 is the lot. A Spectrum's colours come in squares, and a square turned over is still a square, so the colours fold up with the picture and can't clash.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-colour), [get the tape](tapes/one-colour.tap).
+
+### The red and white ball
+
+![A red and white checked ball in the air over a white floor, with a grey shadow under it](pictures/the-red-and-white-ball.png)
+
+The ball that bounced on an Amiga in 1984, on a Spectrum. I had a go before I looked how they did it. It's eight pictures of a ball, and each one's turned a bit further. The shadow's always there, white on white, till the ball comes over it.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-red-and-white-ball), [get the tape](tapes/the-red-and-white-ball.tap).
+
+### Weave a sum
+
+![Red and white cloth with a pattern of little checks and steps. It's rippling, and there's a bright band where the light catches a fold](pictures/weave-a-sum.png)
+
+x + y, and then squared, and then cubed, on a loom, on a Spectrum. Wait for the wind. The whole cloth gets drawn again fifty times a second, which is as fast as a telly goes. Ada Dietz thought of weaving sums, in the 1940s.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?weave-a-sum), [get the tape](tapes/weave-a-sum.tap).
+
+### Add up the water
+
+![A Christmas tree with a cross on the top, floating on a blue pond, all made of small white dots](pictures/add-up-the-water.png)
+
+A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts every dot to see if they all came home. There's 2,816 dots and it adds up half of them every time. There isn't any going backwards in the program. It only does the same step twice.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?add-up-the-water), [get the tape](tapes/add-up-the-water.tap).
+
+### Nothing is hid
+
+![A black Spectrum screen headed NOTHING IS HID, with a patchwork of coloured squares under it in blue, red, purple, green, turquoise, yellow and white. White letters are coming up out of the squares from the top, saying EIGHT COLOURS IN MY KNITTING BAG. Under the patchwork is the key, every letter with its two colours](pictures/nothing-is-hid.png)
+
+It looks like knitting, but it's a poem. Two squares of colour make a letter, and every colour's a note, so it's a tune as well. The Spectrum reads it back off its own screen. If you've got a keyboard, you can type your own after. Put the sound on. The first two squares are black and then turquoise. Find those two in the key, and you've got the first letter.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?nothing-is-hid), [get the tape](tapes/nothing-is-hid.tap).
+
+### Find him in the dark, on a Spectrum
+
+![A Spectrum screen with the light on. A yellow chequered floor from above, a turquoise line showing the way somebody walked, and a black cat standing at the end of it](pictures/find-him-spectrum.png)
+
+The same game on a machine with one speaker, so there's no left ear and right ear. If his call goes up he's to the right, and if it goes down he's to the left. Shut your eyes. If you can't hear it, press See and it draws his calls.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?find-him-spectrum), [get the tape](tapes/find-him-spectrum.tap).
 
 ## How I did it
 
