@@ -394,7 +394,7 @@ Two ice creams. They look the same, and there's half as much in one of them. You
 
 ### There's something in there
 
-![Knitting in blues and creams. A dark blue cat with cream eyes and whiskers is sitting on a windowsill at night, with stars and a moon](pictures/something-in-there.png)
+![Plain blue knitting hung up in the sun](pictures/something-in-there.png)
 
 I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
 

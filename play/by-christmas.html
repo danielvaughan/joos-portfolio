@@ -30,49 +30,9 @@ input{flex:1;min-width:0;height:40px;accent-color:#1d4c96}
 // of felt goes on it, and the felt keeps the sun off. Everything still out in the sun has had the same days of it,
 // so it's all one blue and there's nothing to see. On Christmas Eve the felt comes off, and every bit is as pale as
 // the days it was out. It goes by the date where you are, and it only knows today and the days before.
-const CHART=`edbdeeddcegdefbcbfggffgdiechdecgbddggdifgfddhkjgljiillkljllijjhkkjifbfhfheggaeeb
-hdhddhgdceaaeeebbbggfebgcieeafadeehbffadhiigijkhikllnjlnmmlldljljlgghcegebeffdfd
-cbicbbgfdhbfaiaedddgcffabhafedfegfhiefgfhhfjhijjkklmnnmmnmlnolnkjkiejiegfgehgdbd
-decuwwxuxwedabdeacaaafcbecfbbefabdecbdgjfhigkkjkmkmnpoopoonooolnlkkihifchfgeddeb
-eacfdbabddbfeggebdibbbfcdacgfecfbgdhgfdhdhgjijlljooowwwxvwvuooookmlkfiiihggdheef
-fgafcebalecgbccibdibddaahfebbbccdebicighggkhilllopuvvwvvvxxwvvnplmmjjigehiffhece
-efccebccmeceeahecgcfdfbabedcfceebdehfhjiefhilmloqvxuwwwwuwwvvvvonmmlmggdfhfeggfb
-gegbddbbmdbbccbaeghgadffcbdhffeadefddefgifhklmmqwuxxxvxvxuvxuwxtonjnkjiihegjhebf
-eedbbfeambdggebdfcagdgbgabfddceffdehhdgfhhjmlnouuvuvuxuwwwxwwvuftmhlhilihhgecdff
-abbbbbbcmehafddefcecebchdcdheggbjfcfcfghkikmmnovvvuuvvxuxvtsvvxvghomlkhjhfhkegbd
-gcdabebamehcbefedbdchhbfccghegeefdedehgkdkkknnwvtvttvtvuvvtutuvweffkkkdgffkcfggf
-dedbdcfdofdafdegchbhcccbedhddedheefcdfijklimmptxtvttuuwuwhxvvvwffuomklkjjhifdhei
-dfecadaenbgbeifccffdccgccehceaaeciidhgfhiijknoxuxvtuuvvwxxdegcchwvnnmmjikhfhgegf
-hbfeaaddncbcdacecefcdcdfbbdcfffeceggheiijilmoouvhuwwxwwxwfdgchjdxwoonjligfhkeehf
-fgfgaafbndegdefgceggfgggddfdhcfcdeggfihfjjkkmovhgvxvvxwxhxgwxwwgwwqmmmkhijigfhdd
-fhbfebcdldegchhhhceceggfeddcgfchcedijeeiiklnopwdjexikxwhweuwxvxweuonljhigiffidgd
-gcfgeebdlffhfchbggdagfdedgdedfcegbgceahgkjlnnovilfcbihxxutuwvuwwuvnomjkidjddgfhb
-dfdhaaabpdeffddgjgfdicfdhbdfgcebhhcggjhfjgjlmgwigheghexxutuuxuxxvwpmlmkfghfdbghc
-hcgdcbcboegdedjgeifidgjifigcfeggffhfhghghikknhgbggfhdggvtxtuwwvxuommgkjifjdhheli
-djdhdeacmcdieigfcgffhdcjgaifgieffgidifehijkjknedhgidjdxwwxuwxwtvunlmgkjhiggehihf
-ggajcbdandeikcfgfhhehgheidkdfghghgiififkhiljkmmhwuvugvvxxvxwwwwvomlmgiiikfjhbggi
-chhfcccancbgggiieefiegfbfibijgjeeggdgdfeihkjlidgggahbdgfvwxxxxwqomlljmediighfffh
-uvwvtvvwuuuwsvstughjfijijhihjfiheijidhdhggkhhilmnpvtxwwvwvxwwvopnnlhkhhghgiiijhj
-ecabcbgcfdgcecbgbeifgkhifhiijihfighigihjgikikknmnnnnvuwwsuuvonmnlkkkhhjjlijjihei
-bxwcxwdbbbvvdvwbfijhjfhihighlkkgfidjhjhhhhjhlfiknnmnpoonopnonolklhkhfgihjggihgjh
-fxvfvwdedcuvcwuackhjiigkjehihlijkiegtskkhfgighjjjmlmlnnpnolnmkjljjkiihjjgehgkhii
-gdccaccdeaeacbbbakjkikghihikjhhkihjjifljkjijljjgjklmknmmmlmntsilhdhikikkijgjikii
-acdbccbabdxwaafcajijjhkjvvijijmijiugfajiililiijkuslikjjkkmmkaeljijiljlijsvhhijjg
-aebbacbaahxubadaajklijkfcdkjlikihteuabklkkijhjjjfblfkhkjkjujbbhkkkkjjjlkdaijjiij
-ceceadbhecbfbdeablilhksjabkkjjlsvddgadjkiilliiskfcjkijjkmtcuafhkjgjjiktkackljkim
-aaeevvdddcvwaaaaakjmjvdueahjklucgaaebvtkmlkliuascbhkljlstbgbaakkkklkjtdtbhkiklkm
-fddcuwdfeexxbbcfaljvuaababklmtcebaaabcbvljlttccadgljkmvacaaaauukkjkwudabbbjkjjlk
-afaffegaddabgbefeltadbcbauumuciecebecceetluccabcatslkuaacaceccawjkvcbaadafumljlm
-egcaacbbbaabcccccucabdccbbdvmbebgddaecgcjvabafbbcbettbcebbaccccavvadaaaacacuvkkl
-dbaabacceeabdgcdtchcdfbaafabsaxxdabevwedufdcbfcfgifduadcaaddafeeufgcahedccgfctnk
-llommmjnklkklmkmladebebhacbejbxxgfedxwgdlacdcaicbabhjbxxcbddcegfldbcaeeagbfcdnml
-llmmlmjnnllnmmlmnexxcaffvudemgadfgddgebglfxwbdccwvcanfxxaeebceaalcwwecdbbuweclll
-onmnlnnklmomnmmkmdxxcaaavvdbmbcfddcbdfefncwvbecavwbcmaffbbeadaeancwxdbcectucamnm
-mlnloonknnmmnmmmmceefcbbfgbdlcadbbecdcefnddcccfffdhdneeabedbfdcflfedbcgahgfafnlm
-sstspqqqsqtsqrroqrpqqrrrqqrsssqqpqrpstrrqqqrptsrrsqqrrqsrrqropqqtrrqrpsqrtsrqqpq
-stqvtqqqqtususrqrrtttsssrsqtuttsqsssstqsrrqrsssssqrtssutussrrrttttssrsssrsstrrqr
-vwtvtsrtsuvtvtussuuvutttsstwuvtssqttvuxvsttrttvuwsssstvtvvuutswuxvssvturwtwvvvss
-wwwwvuvwusxwwwvuutxxwwuvuvvwwwxvstvvxwvxuutuwuxxxvttsvvwxxvutuvuuxvvutswwvvwvuuu`;const M=CHART.split("\n");
+// It's muddled up on purpose, so nobody finds out by reading this. Come back on Christmas Eve.
+const PACK="hHOfWhWHXP5Vl28JUkjUHWDE33IHzS8lLmhjUzI1wgcirKkmJeZLZxqOm6uoB7s3/RY91Bkaqw3k3+UoSHtif4p5oHk9e/qgX1yefGi4j6PGZkPnaMRCOIL4EVtJpOjh1b+F3er0iSvHibwSjC416pD2V4vv8haIOeCRxKMTreHySuERyC8qkuwujamlkPqSvsBsQ93Oq8PMWbCvF1rMJPjROf9LaZn3jftaL5EVoKLBkv/XykDLCFxB50eZ3pTDY+X8+rhEFYJzn3XLixjMSR1MAPgmremilGLqnejWZqsgfJk4+2Z7Qzx+Crv2RuTrjUXrRiW/AmsdPtQtkN6fo4LG94zojijCbuffDKaVBJnrvH4ltQ35N0W3lmIZOKcm05Knnik7NqzRo7jV7pngdz6aNBbUSDVraUmeK6mHuIxaSDKDCbemmY+FlIaH6siG1sXfTrMR5BAZUNQtZCBaiWIpCV+S74hAsHXarzYjdQ4+wIlFe0fQZpONN7zyxR4NJJU1Era/zugQprEjo+99xhNAZOcPyHIhhBJP9RaQnE3U2nHlJQP0Cmr3LfTJUAnLf8VC8teBe5gDLzB03XqioNLseVIyvh2PIrBpcknPFY2CsQ/bSBJItNVKA1MqUYFtWFVt9oauVXyhe3jhy1gmaGc9YPdJs4PEt1uO2LleFPyTC/7Ydy141WI5ha5kCMFri9JheZfOMtxosiEkJqjnhyapEGbKOmvFHp2zNPalp6Ps4rYJGJaO20IR9vMNkQ9nabD3scm2JUB7D1kDvcoT7G7v0vLHDyByE8uH93ooRV+W8lUvu6kKPF8vudXFBxrMiF6sQiiY1QljnQiDVtZJ/nGEqSEX5cclj6CwL8GsN2yN1qr/pz60kN28OWBUVjyll1xaoiLnsPgZMWaL7LEV+agR6HDgYRce4id1dXJHDk0yG84in4s+R9peRTbIQCUfuEdtkf+/FmvmLkmrbC0zk4dmNedF8vAF0Zesoga6H6G+nWcJW3RgX+BGflg908Zi5rth4jPap36JpzJ5+pvFylqfnwEVh5M11omaSUKjokOk8kjjoSjKg2uK9uZ32912rbZzjpzzI3G6+z/SqIZLMguXxHiXDYRmBPHwQ8FqXhNQQ9kbvhozHm3F/4fVF0fjCUIhzMfRJk4vL4W6HWVSnPMNeSv09VWbfGvx/WIo5qMJdfi9/fu5Co96PQa7mr0TjCJEP/2Gj460J6Ja6oND8By9UQ1zdMw+E2hFUMsYw7dihtFk2ZLQzYOpJ1nTrXenb5EIpcNBgMSCzP5eoZRByE5o78kKMQc0K2421IUcsSfG+T+E3HwZRUdp7AOVLCUhVZ0HH4KWubV1eKhyY1iwBGuKbLzTQl3ejjo3seqJvZrmjH9eJDsT7K6I1Txl1rTV8j5/m5JE8Yl+pDcoc+Jjlgb70magZ+5SmmcaAjpyRi78HQNuPH2Mc0slj5cCdBNfhXcQMiOQv8KN07rYNYpnhIp375C0or0u2pLmAOPxoTJ3ZuGiONQfNbPa5libQQVtDODJAzAZYfDhoz+j57CPhzTyuRl5bJQbIu+CQ46I1PowF/o9LjWhZm8qEMQCDBAjzV5LDPmUcXFFj3dfL1HMWCEVdBoLoEkbukdBLZb50vS+ra5wBYr+xXL7+M8N6clQbRBzp3wPRXqwMGU+jSTshjHPwSNQzfwC79n7bTDiWJyPL2i/e15ggQ4J0bXBDUrJPM1Usv4SdOPEWA7ULLsTVJu6vyp3kEPT6FFrFCLP8yAgmcl8MsGMvAPWcpaIw+0f/oGJwy/uF9ZyQyM78sSNPyLXBhRLMypHpr1rEF8eKVlWUCanRJJfBetbrNPpTrpGW9SvsI65YhyEqDHhQAL5XvE+GTeg61lbdDWfwSy3bpoeisc3Vyr+FVPcvWKNpwRFkuSM2oFU4nRT8tUAjvYYIcnc2jZ321IG7Ea5hqfn5g5eHHwV8vbANpNjn3stg8ZB2v/xMck0Yzt8dpP0TpCkL4fREb7xL3BBTm5/JRilU8aRsilhQDFdUrswQvNtuEvga1/Yyax3v3YZFpcR462D8MJOWDx02j9LM9obMpIFrtoaoydpAEaPdPIT3uVK9M1qFjlE/Y9tStV1Zy+7vAWFZfI1PKaeO69jGcIXH6zd/u1gy2SqeWG4o5a6LFAX9dpB0GHDGWMWf5l69yXLUKvCwCGFJOEJHvIXQ2z535z82uggXP53T8ca2Q58aVzIpyLlvopeYOjTwl5mEmXJg2ntpIH43cJZ54x9XQ5h2GVR7u8GDAF7BbE9tp7qZIdOcyDpl8CXPFsA0mw5J5TpQu8LeMBqYTxu07d9N3sQcJfM9ANXrpdu4TqH+zfD/OLzMxTWmmufcwCFk9JETgUo6o0yYCd+3+PNp2zgv1bK5UHfDhxARQ/RjtRCyB5FlzywOxefgdyymKFAOCftGhWOX5D9DKYlU+ShAvnrd55296ekNsdo7vjmJnJBdt92sZuJh9ngM+nexZ33pbk9anTlcyrp+AqpI7bwjSQ0NoOCmko2o4glAp7LQnP7UsjH4yUNPc95a3s2aHsM+7Qcabalfs5XmwbCUGDVwON5mcy2xdt2EFwTLR776pJ9RsnmYFuQDebBGu3ICFWk1HN3ThnQ7UHGQX71RxEUVMdbP5XUFhQeDFAnO1yEsQ2qRRaTugSoE1j8yb8XYKbHjyGSyQ+djxVksoP4gR9tevfzDzUsZijj3HhYkci1bil5I6clYNuAraGhLjR13lITeVOR33QJoHlYY3N42ls8KC9f02mBgHr6QWRK5+vB07hmRqNgS00oRTHhUhxfnpvJI7SOXFAGUtk/V/ith5jldC2PsA7zOWlL3+OX244s1Tr8UG45zI5JnhIX5wM3CdDmfljWYWrN7i2ROykUL8jxXHOhOhIFxkTvoHEsN27xNahxpQ78Pj1E4W40+B4x2T4sD9Us1qWaFRJcFmuQFhO/kHupJ3rTgHVvTIHJYR7nd9Zj/+lexRvLM+Rgk7YTCz52k/9Gh/oc5GtNgruUDB07HEwxQEv87A2uGIiFXVw5aOWQ/TSkWsmOAR0xYC47wByWUhR67c5L3xSmBLA0notYZCLSTWf89lxJbtttZfgMJLFh9aToZys5lpN8XL8vIpsO5Q9ymssWmHjddK3GYEz/qd2cDZTG5RawI2wSPXgSUtfGJR0sOKNwVVq15vk4UHNl9W6cEqqKNgAr7pkgzFJYYotQ/ypq4+9WYW8FKTvMzCghCqyCYC0HfSApBt9dT9O+z28xTDSUmPNeuR93ObL4W3gPchRc1WFwkq3ZnXlS/dCgMT3qQQ7C1sMQL8fAorpBxiH5pbPkllWo1cSXX8B+vcdWl3wo6opVbgOk22zMDu5mLj5jzhN1Aw3U8nvMtlGxdwTkyCChCoOiS4NhfBQtdilQnFAcpKtN68MTFsr4DksGPmuOpQpFljoKToGyY/3I0ngfWb4ZWVVeAS6RQryg4eXqgrTsnkEawijCI9AqIfL92OGLrSxJ5tyT4xQ68VAgRaCo1wQDm7w6unUmvBWl5x0QJZtbzAqd6/auaeyfhWFasNOBo3zwkXSt4B8ERS+KRZM0zvfMEiIhwmrvvnxqFr/8CottjmxAvi+wpPe4teXVtYjJAgDyxjuReVA1xOCJfRuJXmATgJQeNdqNpcJj0hNAuxrXOX5fTL14mTbu+R1+yvCDFVS3kURe4xFpm+Hy9EjzUpuM2pLMJr1B+9QLQYdqLfV0Bgdjbsyyb2BftJBSSYlA7ueE2xgwgJI/wapQ2sprsjWuiIRUGrYtqgssydBNjmVMzRI5iBCXlrYM7mJH+OWgB3Xvxg4nUkyQAWjdQUNT4a6U46oREIFlwW7AXtZ+LA4WRVoSWpiPlJZcGvI7ClFnc+0MoVGXniqby46+HeYM0wFQje7viS8D7S0Rm2v6GZgh3hx13HqbT7s6XKMEPU0XP5OBwXPuKugNu4/NRhAO59n2x/2HOZVP7wEsJaQfxLtYm6UxPvQHISePDX6+fDNLi/DYLPsNnOml4+UCc6+xmHiarCWeFco6aISOWlOiJHvIrrPK4sfKK0SDEYIGsAuMa4UYvPZUtv8+GwNTTgFHUPVLzoYB6BxfyZieAtfvQdkwJJqwpheMm7qYqzkyH95qrg+jX71tx49TN6fP87ROUOjtnFABUgHPtprXl8+BtDF+Oer0tn83gYzBFp8irT1oICJGI2gW0EHR8tDdA6VegBJ00AiRwFNEbwmhvEZbtd0g39evonkCn5/0lLje4IuVjWlRGhc+D8mZdFY3skdc7oH6aHsa72td6d9IyUjQccVoF9sXgfz8Aq5DIu56DfN5TYcNyKq+WoUpglURypO7J6G8ok884tZk08skwnlkoJMJYgYmVh15/ifWWz/gCwH9GU/EBHvn+Zd1cnI7+s5Q5/DZvDOFUTVusg1NoUi3j4aO4N47qwwWqyfCEY2/n3GpbOMmYAap8t8aHm+9i6/grZZBo1Z90YcGpombdfUMaPylaazhEbU8jTxct6WHtoHyvOz1WjJumU10H69EWKk2kpPtfnJDH+73dBLwEq7tWwJ+ropmsinktW+tKHJDO3VwDsKo1T8JC6xA6o3hCBs8m3QIfSRK15TMkiRjKhTMEks881yCR9A2PwArqHmWzcTF1qYxr4lQJ+A3w2OYSe/Xv6YTfQoBNLoLWPD5xvwaTTZMNjxueq+YZ8uCWS4DrfVIAd3BHjPIaQy6AYXe66Zacw7Q9jbgQ8wh5KfV7XlbRVPtF0B4EtDRrz6JphONd+OA9LNoSi3FCE6l1lLoSA2cSBjEWe1mz0m9TY+WmRPOq6K343THn1pi+zbaJfKxiUabaaDgYDOC3hs9CGqTMPs5bNy/FCUCwAAaJ2i2uUQHznQk";
+let key=1224;const [CHART,UNDER]=[...atob(PACK)].map(c=>{key=(key*75+74)%65537;return String.fromCharCode(c.charCodeAt(0)^(key&255))}).join("").split("\n\n");const M=CHART.split("\n");
 const $=i=>document.getElementById(i),C=$("c"),g=C.getContext("2d");
 const BLUE=[31,79,156],WOOL=[226,220,203],rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
 const FELT=[[178,58,46],[46,106,60],[232,220,192],[200,150,44],[109,59,94],[138,141,143]];
@@ -111,13 +71,14 @@ function words(v,off){const d=now(),date=d.toLocaleDateString("en-GB",{day:"nume
   if(day===0)return["Not yet.","It starts on the first of December. A bit of felt every morning."];
   if(v<day)return[`The ${th(v)} of December.`,v<24?`${N[v]} bit${v>1?"s":""} of felt on. That's how it was then.`:"The felt came off."];
   if(day<24)return[date+".",`Today's bit of felt's gone on. ${N[24-day]} more morning${24-day>1?"s":""}.`];
-  if(eve(d)&&!off)return["Christmas Eve.","Twenty-three bits of felt. Lift them off."];
+  if(!off)return[(eve(d)?"Christmas Eve":date)+".","Twenty-three bits of felt. Lift them off."];   // still on after midnight, if it was left open
   if(eve(d))return["Christmas Eve.","Every bit's as pale as the mornings it was out in the sun."];
   if(d.getMonth()===11)return[date+".","Happy Christmas. The felt came off on Christmas Eve."];
   return[date+".","The felt came off on Christmas Eve. Every bit's as pale as the mornings it was out."]}
 function say(v,off){const[a,b]=words(v,off),key=a+b;if(key===shown)return;shown=key;$("say").innerHTML="";$("say").append(a+" ",Object.assign(document.createElement("span"),{textContent:b}));
-  C.setAttribute("aria-label",off?"Knitting in blues and creams, shaded like a drawing: a mill chimney and a terrace of roofs with snow on and lit windows, under a big glowing moon with a sleigh and a reindeer going across it.":v>0?`Blue knitting with ${Math.min(v,23)} bits of felt sewn on in red, green, cream, mustard, plum and grey.`:"A piece of plain blue knitting.")}
-function today(){const d=opened(now());if(d!==day){day=d;lifted=day===24&&!eve(now());$("on").max=Math.max(1,d);$("on").value=d;$("on").disabled=d<2;t0=performance.now();go()}}
+  C.setAttribute("aria-label",off?UNDER:v>0?`Blue knitting with ${Math.min(v,23)} bits of felt sewn on in red, green, cream, mustard, plum and grey.`:"A piece of plain blue knitting.")}
+let last="";
+function today(){const d=opened(now()),k=now().toDateString();if(d===day&&k!==last&&last)go();last=k;if(d!==day){day=d;lifted=day===24&&!eve(now());$("on").max=Math.max(1,d);$("on").value=d;$("on").disabled=d<2;t0=performance.now();go()}}
 function go(){const v=Math.min(+$("on").value,day),off=v===24&&lifted;
   $("lift").hidden=!(day===24&&!lifted&&v===24);
   if(lift0){const k=(performance.now()-lift0)/120;draw(v,1,false,k);if(k<25)requestAnimationFrame(go);else{lift0=0;draw(v,1,true)}say(v,true);return}
