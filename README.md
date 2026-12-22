@@ -744,7 +744,7 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ## Look
 
-Pictures. The folding screen opens up when you touch it, and two of them are real Spectrum screens you can load.
+Pictures. The folding screen opens up when you touch it, the lamp's yours to move, and two of them are real Spectrum screens you can load.
 
 ### Ten panels
 
@@ -780,9 +780,11 @@ Some people wore glasses that turned the whole world over, for weeks. On about t
 
 ### Which way's up?
 
-![A street lamp at night with a huge tangle of thin gold lines round it, swooping in from everywhere and going round and round under the lamp like a glowing jellyfish](pictures/which-ways-up.png)
+![A lamp hanging in the dark with pale moths going round and round it, leaning over so their backs are to it, and thin lines showing where they've been](pictures/which-ways-up.png)
 
-Moths don't love the lamp. They keep their backs to the sky so they know which way's up, and they think the lamp's the sky. Sixty made-up moths, seven seconds, with the shutter open. There's nothing in the program about going to the lamp.
+It's night, and there's a lamp, and there's moths. Move it about. Put it out. Put it on the ground! What do they think it is? Twenty-eight made-up moths, and there's nothing in the program about going to the lamp. They're a bit slower than real ones, so you can see.
+
+[Move the lamp](https://danielvaughan.com/joos-portfolio/play/which-ways-up.html).
 
 ### The feast of Saint Monday
 
