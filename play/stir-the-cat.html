@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stir the cat</title>
+<html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stir the cat</title>
 <script>
 // Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
 if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;

@@ -33,6 +33,8 @@ const say=t=>{$('say').textContent=t},on=()=>!!(emu&&emu.isRunning);
 const key=(code,down)=>{if(!emu)return;const e={keyCode:code,key:'',code:'',metaKey:false,repeat:false,preventDefault(){}};emu.keyboardHandler[down?'keydownHandler':'keyupHandler'](e)};
 function letGo(){for(const c of held.values())key(c,false);held.clear();for(const b of document.querySelectorAll('.down'))b.classList.remove('down')}
 function pause(why){if(!on())return;letGo();emu.pause();$('pause').textContent='Carry on';say(why||'Stopped.');cover('Carry on',shown>60)}
+// The page has a lot of these. If you've started two more since and gone a long way off, it asks this one to give everything back
+window.packUp=()=>{if(!emu||busy)return;letGo();if(api)api.exit();api=emu=null;shown=tries=0;ready=sounding=null;for(const c of host.querySelectorAll('canvas'))c.width=c.height=0;host.replaceChildren();$('pause').hidden=$('again').hidden=true;cover('Play it');say('I put this one away while you were off playing the others, so it starts again from the beginning.')};
 function carryOn(){if(!emu||on())return;$('cover').hidden=true;emu.start();watch();$('pause').textContent='Pause';say(T.say);host.focus({preventScroll:true})}
 function emulator(){return window.JSSpeccy?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='../jsspeccy/jsspeccy.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('The emulator didn\'t come.'))};document.head.append(s)})}
 // Everything it needs is fetched here first, so the button can count, and anything that doesn't come gets asked for again and then named.
