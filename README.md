@@ -14,7 +14,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Try it](#try-it): Call for the cup, Turn it till it's a tune, It just closes, Up or down?, Turn it over, There's something in there, by Christmas, It's in the lights, The same dance, Did it push it?, There's no tune on it, Can he get across?, Come back, Frying, Just the feet, A penny lick, The longest night, Your arm isn't long enough, There's something in there, Lazy soap, Stir the cat, One tick of cat, Say it on a bobbin, It isn't black, Eating the ship, Nineteen, then look up, Feet this way, Nobody's up yet, Eight blues, One candle
 - [Meet somebody](#meet-somebody): From the bridge, It's catching, Find him in the dark, Don't stop, Everybody at the pictures, Shut your eyes at him, Till you can just feel them, What's on the end?, Whose idea was it?, Never sneeze, Who are you looking at?, Eighty miles, Hold on
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, It doesn't stop, The snow was birds, A tree in one snip, Christmas floor, He's in the wool, Only cats, There's no cat, A cat, an owl, a cat, Three hares, three ears, You can walk round it
-- [Look](#look): Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
+- [Look](#look): Where do they go?, Ten panels, Where've you been?, A year of Manchester, so far, Shall I eat it?, Just the cup, Which way's up?, The feast of Saint Monday, The lorry waits, I shall expect you
 
 ## Watch
 
@@ -752,7 +752,15 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ## Look
 
-Pictures. The folding screen opens up when you touch it, the lamp and the sun are yours to move, and two of them are real Spectrum screens you can load.
+Pictures. The geese go when you touch them, the folding screen opens up, the lamp and the sun are yours to move, and two of them are real Spectrum screens you can load.
+
+### Where do they go?
+
+![Five geese on a cold beach, in pencil and paint. They've got white faces, black necks and grey backs with stripes on. The one at the front's looking to the left, and the sea behind's grey-green and flat](pictures/where-do-they-go.png)
+
+There's geese on the beach all winter, and then there isn't. Touch one, and see if you can find out where they've gone. Put the sound on. This is number a hundred. There's no words in it, and it isn't finished when it looks like it is. The speaker in the corner turns it off.
+
+[See where they go](https://danielvaughan.com/joos-portfolio/play/where-do-they-go.html).
 
 ### Ten panels
 
