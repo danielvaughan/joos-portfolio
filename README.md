@@ -278,7 +278,7 @@ A pond on a Spectrum, with a tree on it. It comes to bits, and then it counts ev
 
 ### Duck or rabbit
 
-![A grey head with two long shapes going left, over blue water with green reeds, and the same head over green grass with a red carrot](pictures/duck-or-rabbit.png)
+![A black head with two long shapes going left, over blue water with green reeds, and the same head over green grass with a red carrot](pictures/duck-or-rabbit.png)
 
 The same drawing on a Spectrum, never drawn again. Every few seconds the ground turns from water to grass, and something else turns up. The carrot's always there. In the water it's blue on blue.
 
@@ -348,7 +348,7 @@ The same blue knitting in a sunny window all December. Every morning a bit more 
 
 ![A knitted Christmas tree on a dark blue night with a gold star, snow, and rows of coloured lights in twos. The lights say SAVE ME A MINCE PIE](pictures/in-the-lights.png)
 
-Say something to somebody, and it turns into the lights on a tree. You get a link to send them. The lights are off when it gets there, so they get to put them on. Two lights make a letter. The words are only in the link, so they never come to me.
+Say something to somebody, and it turns into the lights on a tree. You get a link to send them. The lights are off when it gets there, so they get to put them on. Two lights make a letter. Every colour's got its own mark as well, so you don't need the colours. The words are only in the link, so they never come to me.
 
 [Send somebody some lights](https://danielvaughan.com/joos-portfolio/play/in-the-lights.html).
 
@@ -816,7 +816,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
 | `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
-| `duck-or-rabbit.tap` | `c1c97d05ba2b835832bbb37b07a3664c021cb131f37d81715a13451d43e0e92d` |
+| `duck-or-rabbit.tap` | `c1f7830f70ce55b33822bdcd62f5fc21cb6994a43c788057d684547bbb5e335c` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
 | `greetings.tap` | `40647d21903262197fe77006ac172838d7d13a0a8abe92b2c2d29a5c636398e1` |
 | `the-red-and-white-ball.tap` | `936e56825ac1088f3fd5b0bee2c144a9ed4a5acedb3e17f246901bb9b0c82657` |
