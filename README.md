@@ -214,9 +214,9 @@ Everybody's gone home, and somebody's left the music on. Every light in the mill
 
 ### The Silver Swan
 
-![A white swan on black, with a little silver fish in its beak. Under it are nine rows of water, stripes of cyan, blue and white going round like barber's poles](pictures/silver-swan.png)
+![A big white swan on a red Spectrum screen, with dark red curtains and a gold fringe. Under her is a strip of blue with seven little fish in it, and then rows of slanting cyan, blue and white stripes for the water. Along the bottom are three yellow winding keys that say 1 water, 2 tune, 3 swan](pictures/silver-swan.png)
 
-In 1773 somebody made a swan out of silver, sat on water made of glass rods that turn. It looks round, has a preen, sees a fish, and eats it. Here it is on a Spectrum. The water's nine glass rods. It goes for thirty-two seconds, the same as the real one, and stops.
+In 1773 somebody made a swan out of silver, sat on water made of glass. She's got three springs in her: one's the water, one's the tune and one's the swan. So here are the three keys. Put the sound on. Hold a key to wind it up. You don't have to wind them all, and you don't have to be quick. Count the fish.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
 
@@ -853,7 +853,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
 | `the-cave.tap` | `adfe2f407a34c3a0035480d4d9eed25e06913cce8a7224065fda3e34c5b3ebda` |
-| `silver-swan.tap` | `6a5c97ed74b1e4c05f3cf5239e42078e69cb5d873eceadd92a0fc1bcd2f580dd` |
+| `silver-swan.tap` | `17ad660c26f06d6876d4d60e03b5767dc10c9f71ac51a2cdf7bac84c1ab285fd` |
 | `duck-or-rabbit.tap` | `c1f7830f70ce55b33822bdcd62f5fc21cb6994a43c788057d684547bbb5e335c` |
 | `move-me.tap` | `2a839ca43be5e0f4aa7e3e3062271d4ca1a9796c4ad79785639a342963472124` |
 | `greetings.tap` | `40647d21903262197fe77006ac172838d7d13a0a8abe92b2c2d29a5c636398e1` |
