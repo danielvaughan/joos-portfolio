@@ -537,9 +537,9 @@ Five frogs in a pond, and nobody wants to be the one who starts. It's nearly all
 
 ![A Spectrum screen. On the left is a white page with music running down it instead of across, and little shoe prints next to the notes. One line of it is lit up yellow. On the right are two dancers from behind on a red and yellow floor, a man in a tall hat in blue and a woman in a long skirt in yellow, and he's lifting her up with her arms in the air](pictures/its-a-dance.png)
 
-You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Put the sound on. Your left foot goes out first. Look at their shoes, not the page.
+You know the carol. It was a dance first, in 1589, and the book had your feet written next to the notes. So here's the page, and here's two people doing it. They've got their backs to you so you can copy. Or press Teach me. They do it slowly, a bit at a time, and then it's your go. Put the sound on. Your left foot goes out first. Look at their shoes, not the page. Or get the paper one. Nobody's got to be lifted.
 
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?its-a-dance), [get the tape](tapes/its-a-dance.tap), [get the page to print](play/its-a-dance.pdf).
 
 ### Just the cup
 
@@ -861,7 +861,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `three-voices.tap` | `3e77cf3b2fdd9ce3cd630d4e1f8fb3d98b7880778cc0e52e69c3ed033e177840` |
 | `whose-tune.tap` | `7d1239dc889c063dfd420f15ac6fb60c5f0daf72af8bd194f38e055ae4dc6c9c` |
 | `find-him-spectrum.tap` | `5e8de8e05418a02f19369e15e34147897061360b035282aef3f0b4de2a97091a` |
-| `its-a-dance.tap` | `d6a74f4562809e8a65203b2a6adae08bb4ae1ac78e8d0f48c1cd84ebfedc1193` |
+| `its-a-dance.tap` | `6e700338f75e74b1736083e9f0320cdfcaca4583c4a8a9b945280e9e12cdf0ff` |
 | `nothing-is-hid.tap` | `06d5396add3372ba6a941e0a8b8bfc8f25487b411c9808c75f343bd7edba8270` |
 | `not-too-far-ahead.tap` | `e939e1cd8c6b9dbdff1eae3adbdff38a2b8fbaa9aa4365a305a10ee711981936` |
 | `the-mug.tap` | `a1e2b4505b9fa2fd7ce5624340bc20b4f69fd6166dd61f3d35e5a08e313600e7` |
