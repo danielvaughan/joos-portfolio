@@ -530,9 +530,9 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 
 ### Nobody's up yet
 
-![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower and nine of them are open](pictures/nobodys-up-yet.png)
+![A flower bed in front of a brick wall, with a pond. There are twelve sorts of flower, and nine of them are open: yellow, pink, orange, and white ones with purple middles, and a big white water lily. Two bees are on the pink ones, and there's a dandelion clock nobody's blown yet](pictures/nobodys-up-yet.png)
 
-It's a garden and it knows what time it is where you are. If they're all shut, come back later. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June.
+It's a garden and it knows what time it is where you are. If they're all shut, there's still one clock that works. Blow on it. Carl Linnaeus wrote down when each flower opens and shuts, in 1751. These are his times, from Sweden, and it's always June. When you've watched a whole day, keep the bees off and watch another one.
 
 [See what time it is](https://danielvaughan.com/joos-portfolio/play/nobodys-up-yet.html).
 
