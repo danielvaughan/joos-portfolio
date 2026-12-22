@@ -48,6 +48,11 @@ async function play(){if(busy||!T)return;busy=true;tapped();say('Loading.');cove
  try{if(api)api.exit();api=emu=null;host.replaceChildren();let n=0;const got=await Promise.all(NEED.map(u=>get(u).then(b=>{label('Loading '+(++n)+' of '+NEED.length);return b}))),[loader,tape]=got.slice(-2);await emulator();label('Starting');
   api=window.JSSpeccy(host,{machine:MACHINE,zoom:1,autoLoadTapes:false,autoStart:false,uiEnabled:false,sandbox:true});emu=window.__zxEmu;const d=emu.displayHandler,up1=d.show.bind(d);d.show=()=>{up1();shown++};
   const a=emu.audioHandler,on1=a.start.bind(a),off1=a.stop.bind(a);a.start=()=>{try{on1()}catch(e){a.isActive=false}};a.stop=()=>{try{off1()}catch(e){}};   // no sound is better than no game
+  // If the page is busy for a moment the sound runs out, and there's a hole in it, in the middle of a note. It never made the time up, so it happened again and again. Now, when there's not much sound left, it does the next frame straight away.
+  // And each time it does run out, it keeps a bit more by. Only then, because the more it keeps, the later you hear a key.
+  let spare=0;const made=a.frameCompleted.bind(a);
+  a.frameCompleted=(l,r)=>{made(l,r);if(a.isActive&&a.audioContext.state==='running'&&(a.writePtr-a.readPtr+65536)%65536<a.scriptNode.bufferSize+spare)emu.nextFrameTime=0};
+  const on2=a.start;a.start=()=>{on2();const n=a.scriptNode;let was=-1,times=0;if(n)n.addEventListener('audioprocess',()=>{if(++times>20&&on()&&a.readPtr===was)spare=Math.min(4096,spare+1024);was=a.readPtr})};   // it took nothing, so that was a hole
   await Promise.race([new Promise(ok=>api.onReady(ok)),new Promise((_,no)=>{emu.worker.onerror=e=>no(new Error('The Spectrum wouldn\'t start'+(e.message?': '+e.message:'.')))}),new Promise((_,no)=>setTimeout(()=>no(new Error('It took too long to start.')),20000))]);
   await emu.getFileOpener(id+'.tap')(tape);await emu.getFileOpener(LOADER)(loader);   // the tape goes in, and then LOAD
   emu.setKeyboardEventRoot(host);for(const e of host.querySelectorAll('[tabindex]'))e.tabIndex=-1;

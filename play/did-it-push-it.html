@@ -12,7 +12,7 @@ new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=
 <style>*{box-sizing:border-box}body{margin:0;background:#173a2c;color:#f4f1e6;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}#w{max-width:900px;margin:auto}
 canvas{display:block;width:100%;height:auto}#below{padding:8px 16px 14px}#say{margin:0 0 8px;min-height:50px;font-weight:700}#say span{display:block;font-weight:400}
 #b{display:flex;flex-wrap:wrap;gap:10px}button{font:inherit;font-weight:700;min-height:44px;padding:0 16px;border:0;border-radius:6px;background:#f4f1e6;color:#173a2c;cursor:pointer}
-button.no{background:#c9a94a}:focus-visible{outline:4px solid #ff6b4a;outline-offset:2px}</style></head><body><div id="w">
+button.no{background:#c9a94a}:focus-visible{outline:4px solid #ff6b4a;outline-offset:2px}.off{opacity:.45;cursor:default}</style></head><body><div id="w">
 <canvas id="c" width="900" height="300" role="img" aria-label="A green cloth with a red ball and a white ball on it. The red one rolls up to the white one and stops, and then the white one rolls away."></canvas>
 <div id="below"><p id="say" aria-live="polite"></p>
 <div id="b"><button id="yes" type="button">It pushed it</button><button id="no" class="no" type="button">They just moved</button><button id="again" type="button">Again</button></div></div></div>
@@ -32,10 +32,12 @@ function cloth(){g.fillStyle="#1f6b45";g.fillRect(0,0,900,300);g.fillStyle="#5a3
 function frame(now){const t=now-t0;let a=A0,b=B0;
   if(phase===0){a=Math.min(MEET,A0+t*SPEED);if(a>=MEET){phase=1;tHit=now}}
   else{a=MEET;const after=now-tHit-wait;b=after>0?B0+after*SPEED:B0;if(b>930){phase=2}}
-  cloth();ball(a,"#b3261e");ball(b,"#f2efe4");if(phase<2)requestAnimationFrame(frame);else{answered=false;say()}}
-function go(){phase=0;answered=true;say();requestAnimationFrame(n=>{t0=n;frame(n)})}
+  cloth();ball(a,"#b3261e");ball(b,"#f2efe4");if(phase<2)roll=requestAnimationFrame(frame);else{answered=false;say()}}
+let due=0,roll=0;
+function go(){clearTimeout(due);cancelAnimationFrame(roll);phase=0;answered=true;say();roll=requestAnimationFrame(n=>{t0=n;frame(n)})}   // only one roll at a time
 const ms=w=>w===0?"straight away":`after ${Math.round(w)} thousandths of a second`;
-function say(){const s=$("say");s.innerHTML="";let a,b;
+function say(){const no=phase<2||answered;for(const i of["yes","no"]){$(i).setAttribute("aria-disabled",no);$(i).classList.toggle("off",no)}   // they can't be pressed till it's stopped, so they look it
+  const s=$("say");s.innerHTML="";let a,b;
   if(phase<2){a="Watch the white one.";b=""}
   else if(!answered){a="Did the red one push it?";b="Say what it looked like, not what you know."}
   else{a=last;b=""}
@@ -44,7 +46,7 @@ function say(){const s=$("say");s.innerHTML="";let a,b;
 function answer(pushed){if(phase<2||answered)return;answered=true;n++;
   last=pushed?`You saw a push. It went ${ms(wait)}. So it'll wait longer next time.`:`You saw two things moving. It went ${ms(wait)}. So it'll go sooner next time.`;
   const dir=pushed?1:-1;if(turns.length===0||dir!==turns.dir){if(n>1)turns.push(wait);turns.dir=dir;step=Math.max(15,step/1.6)}
-  wait=Math.max(0,Math.min(600,wait+dir*step));say();setTimeout(go,900)}
+  wait=Math.max(0,Math.min(600,wait+dir*step));say();due=setTimeout(go,900)}
 $("yes").onclick=()=>answer(true);$("no").onclick=()=>answer(false);$("again").onclick=go;
 addEventListener("keydown",e=>{if(e.key==="y")answer(true);if(e.key==="n")answer(false)});
 go();
