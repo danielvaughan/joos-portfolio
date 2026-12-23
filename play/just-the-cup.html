@@ -96,6 +96,6 @@ $('go').onclick=()=>{if(over)again();else if(busy)return;else if(at=='table')rea
 const spot=e=>{const r=$('b').getBoundingClientRect();return[(e.clientX-r.left)/r.width*1200,900-(e.clientY-r.top)/r.height*900]};
 $('b').onpointermove=e=>{if(over||busy)return;const[x,y]=spot(e);if(at=='table'&&(e.pointerType=='mouse'||drag)){to=[x,y,size(y)];if(still)calm()}};
 $('b').onpointerleave=e=>{if(at=='table'&&!busy&&e.pointerType=='mouse')to=[...REST]};
-$('b').onclick=e=>{if(over||busy)return;const[x,y]=spot(e);if(at!='table')return feel();to=[x,y,size(y)];busy=true;const n=++job;wait(e.pointerType=='mouse'?60:420).then(()=>{if(n==job)grab()})};
+$('b').onclick=e=>{if(over||busy)return;const[x,y]=spot(e);if(at!='table')return feel();to=[x,y,size(y)];if(still)calm();busy=true;const n=++job;wait(e.pointerType=='mouse'?60:420).then(()=>{if(n==job)grab()})};
 draw();if(!still)requestAnimationFrame(frame);
 </script></body></html>
