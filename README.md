@@ -25,9 +25,9 @@ There's somebody in all of these, and most of them know you're there.
 
 ![Four cats on a snowy wall at night with their eyes shut and their mouths open: a dark brown one, a ginger one, a grey stripy one and a little white one. Three mice are dancing along the bottom of the wall](pictures/four-cats.png)
 
-Four cats on a wall, singing Three Blind Mice. Poke them one at a time. You'll want the sound on. It's a round, so they all sing the same thing and nobody's in the same place. The tune's old, and the mewing's mine.
+Four cats on a wall, singing Three Blind Mice. Poke them one at a time, or be one. You'll want the sound on. The tune's old, and the mewing's mine. If you'd rather sing it yourself, just sing. It can't hear you.
 
-[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html).
+[Poke a cat](https://danielvaughan.com/joos-portfolio/play/four-cats.html), [get the page to print](play/four-cats.pdf).
 
 ### Shut your eyes at him
 
