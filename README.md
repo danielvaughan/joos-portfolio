@@ -279,9 +279,9 @@ A shrimp keeps some sand in its head so it knows which way's down. These have go
 
 ### One tick of cat
 
-![Half of it's filled-in squares that don't look like anything. The other half's a black cat made of squares, on yellow](pictures/one-tick-of-cat.png)
+![A cat sitting up, on squared paper, in two halves. One half's only little rows of blue squares with gaps in, like lace. The other half's solid black, on yellow](pictures/one-tick-of-cat.png)
 
-It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. You can rub it out and put your own in.
+It's only squares. They've got one rule, and nobody's telling them what to do. Tick it twice. Then press Before, and keep pressing. It's John Conway's Game of Life, from 1970. Three neighbours and you're born, two or three and you stay. There's a kitten as well. You can rub it out and put your own in.
 
 [Tick it](https://danielvaughan.com/joos-portfolio/play/one-tick-of-cat.html).
 

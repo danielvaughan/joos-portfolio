@@ -1,69 +1,82 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>One tick of cat</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#f6ead0;color:#1d1817;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}#say{margin:0;padding:10px 14px 0;min-height:3.3em}#row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 14px 14px}button{font:inherit;font-size:16px;line-height:1.1;font-weight:700;min-height:54px;padding:0 4px;border:0;background:#2b4670;color:#fff;cursor:pointer}#k{background:#b8322a}button:focus-visible{outline:4px solid #cd00cd;outline-offset:2px}</style></head><body>
-<canvas id="c" width="1440" height="960" role="img" aria-label="A sheet of squared paper with some of the squares filled in"></canvas><p id="say" aria-live="polite"></p><div id="row"><button id="k">Tick</button><button id="a" aria-pressed="false">Let it go</button><button id="p">Put it back</button><button id="r">Rub it out</button></div>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>*{box-sizing:border-box}body{margin:0;background:#f6ead0;color:#1d1817;font:18px/1.35 "Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS",sans-serif}canvas{display:block;width:100%;height:auto;touch-action:manipulation;cursor:crosshair}#say{margin:0;padding:10px 14px 0;min-height:3.3em}#row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:8px 14px 14px}button{font:inherit;font-size:16px;line-height:1.1;font-weight:700;min-height:54px;padding:0 4px;border:0;background:#2b4670;color:#fff;cursor:pointer}#k,#b{background:#b8322a}button:focus-visible,canvas:focus-visible{outline:4px solid #cd00cd;outline-offset:2px}canvas:focus-visible{outline-offset:-4px}@media(max-width:560px){#row{grid-template-columns:repeat(6,minmax(0,1fr))}#row button{grid-column:span 2}#row button:nth-child(n+4){grid-column:span 3}}@media(max-width:326px){#say{min-height:4.65em}}</style></head><body>
+<canvas id="c" width="1440" height="960" tabindex="0" role="application" aria-label="Squared paper"></canvas><p id="say" aria-live="polite"></p><div id="row"><button id="b">Before</button><button id="k">Tick</button><button id="a">Let it go</button><button id="p">A kitten</button><button id="r">Rub it out</button></div>
 <script>
 // Conway's Game of Life. Three neighbours and you're born, two or three and you stay, and anything else and you go. That's the whole rule.
-const START=`...#.#.##..#.#...#..#.#..##...#
-#..#.#.#....#.#.####.##.#....#.
-.#..#.#####....#.........#.####
-.#..#..######......##.#..#...##
-...#...#..########.#.#......##.
-.#.#...###...####.....#..##.##.
-....#...#..#..........#..#.####
-.#..###.#..#.#.#...#.#...#.....
-.#..#.........###..##..##..##..
-###..##..##...#.#....#..#....#.
-#...##.#...#..###..###..#..#...
-..#..#..##..#.#....##..##.##..#
-...#...##....#.##..#...#..#..#.
-###.#....#.#.#.##...........#..
-##...#..#..#.##....##..##..#.#.
-....###.......#..#..#.##.#.#.##
-###..##...#...#.#.##..#..##..#.
-..#.##..#.###...##....#...#...#
-#........#....#.#...#..#..#.##.
-.##..##.##..####.#.##..#....###
-...##........#...#...#..##.###.
-#...#.###.##.......####.#.##.##
-.#.#.#........##..##.#..##...#.
-..#.#..#..###...#.#....#..##..#
-.#...##..#....###.##.......#..#
-##..##..###.##.#.##..#.##.#..#.
-.....#..#...........##..#.#..##
-..#####.##.#....##...#...#.###.
-#.#.......#.####.#.##..##.....#
-..#.....#....#......#..#..#.#..`.split('\n'),CAT=`..#..........#.........
-..##........##.........
-..###......###.........
-..############.........
-.##############........
-.##############........
-.##...####...##........
-.##.#.####.#.##........
-.##...####...##........
-.##############........
-.######..######........
-..#####..#####.........
-...##########.......##.
-....########.........##
-...##########........##
-..############.......##
-..############......##.
-.##############....###.
-.#################.##..
-.##################....
-.################......
-..###..####..##........`.split('\n');
-const W=45,H=30,E=24,BW=W+2*E,BH=H+2*E,Z=32,$=i=>document.getElementById(i),g=$('c').getContext('2d');let b,n,go=false,due=0,moved,own,shape;
-const at=(x,y)=>(y+E)*BW+x+E,OX=(W-START[0].length)>>1,OY=0;
-function put(){b=new Uint8Array(BW*BH);START.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')b[at(x+OX,y+OY)]=1}));n=0;moved=own=false;draw()}
-function tick(){const o=new Uint8Array(BW*BH);for(let y=1;y<BH-1;y++)for(let x=1;x<BW-1;x++){const i=y*BW+x,s=!!b[i-BW-1]+!!b[i-BW]+!!b[i-BW+1]+!!b[i-1]+!!b[i+1]+!!b[i+BW-1]+!!b[i+BW]+!!b[i+BW+1];if(s===3||(b[i]&&s===2))o[i]=b[i]?Math.min(b[i]+1,9):1}b=o;n++;draw()}
-const M=4,isCat=()=>!own&&n===2&&CAT.every((r,y)=>[...r].every((c,x)=>(c==='#')===!!b[at(x+OX+M,y+OY+M)]));
-function draw(){const cat=isCat();g.fillStyle=cat?'#f2b53c':'#fbf7ea';g.fillRect(0,0,1440,960);g.strokeStyle=cat?'#e3a42c':'#d3e4e4';g.lineWidth=2;g.beginPath();for(let x=0;x<=W;x++){g.moveTo(x*Z,0);g.lineTo(x*Z,960)}for(let y=0;y<=H;y++){g.moveTo(0,y*Z);g.lineTo(1440,y*Z)}g.stroke();
-  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=b[at(x,y)];if(v){g.fillStyle=cat?'#1d1817':n<2&&!own?'#2b4670':v===1?'#0fa0b8':v<4?'#0a6c7f':'#2b4670';g.fillRect(x*Z+(cat?0:2),y*Z+(cat?0:2),Z-(cat?0:4),Z-(cat?0:4))}}
-  const c=b.reduce((a,v)=>a+!!v,0),s=own?(n?(c?'That\'s yours. It\'s doing it by itself.':'It\'s all gone. Try some more.'):c?'That\'s yours. Now let it go.':'Tap some squares in. Three in a row\'s a good one.'):cat?'Percy!':moved&&n>=2?(n===2?'You moved one, so he\'s not quite right.':'He\'d have been in there.'):n===0?(moved?'You\'ve moved one. Let\'s see if it matters.':'It\'s only bits. Tick it.'):n===1?'Still only bits. Once more.':n===3?'And he\'s gone.':c?'Nobody\'s telling them what to do.':'That\'s everybody gone.';if($('say').textContent!==s)$('say').textContent=s;$('a').textContent=go?'Hold on':'Let it go';$('a').setAttribute('aria-pressed',go)}
-$('k').onclick=()=>{go=false;tick()};$('a').onclick=()=>{go=!go;due=0;draw()};$('p').onclick=()=>{go=false;put()};$('r').onclick=()=>{go=false;b=new Uint8Array(BW*BH);n=0;own=true;draw()};
-$('c').onclick=e=>{const r=$('c').getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*W),y=Math.floor((e.clientY-r.top)/r.height*H),i=at(x,y);go=false;if(!own&&n>2){own=true;n=0}b[i]=b[i]?0:1;moved=true;draw()};
-setInterval(()=>{const t=performance.now();if(go&&t>due){tick();due=t+(own?170:n<2?900:n===2?2200:n<8?320:150)}},30);put();
+// LAYERS is Percy, and then one tick before him, and two, up to six. A solver found them. Each number's a row, a square to a bit. KIT's a kitten and what she needs round her.
+const LAYERS=["0,0,0,0,0,0,0,0,10020000,18060000,1c0e0000,1ffe0000,3fff0000,3fff0000,31e30000,35eb0000,31e30000,3fff0000,3f3f0000,1f3e0000,ffc0600,7f80300,ffc0300,1ffe0300,1ffe0600,3fff0e00,3fffec00,3ffff000,3fffc000,1cf30000,0,0,0,0,0,0,0,0,0,0",
+"0,0,0,0,0,0,0,20010000,10040000,8040000,8cc0000,14020000,23310000,48cc8000,14020000,1f3e0000,416a0000,48048000,1b248000,41320600,8040000,16c80200,4da0300,a0000000,1b250200,64da1600,a400,1b254100,64da2800,8000,6c960000,0,0,0,0,0,0,0,0,0",
+"0,0,0,0,0,0,20000000,18000,38020000,874000,8534000,1451e000,9a00e000,2a9c4000,88c22000,16d0000,2dc84000,c10a2800,31c0f000,174e2ce80,82f9400,11618300,ad32c000,10c14c200,6a30e400,59a5100,43478c80,11051800,38587a80,ac6a0280,6cf4d800,40000,300000,0,0,0,0,0,0,0",
+"0,0,0,0,0,40000000,10008000,45050000,38008000,6042000,fde9000,110d88000,111005000,6bde4000,a08c000,d639c400,205695000,1a12b1400,321da8180,5263ed800,26000680,4210800,f7678200,c1a0a080,168e41300,1ea14740,17054ec40,ca3a3000,181d0c100,2b7800d40,4417a000,b72600,b08000,60000,0,0,0,0,0,0",
+"0,0,0,140000000,2c000000,17f000000,13ca4000,c5014000,38050000,546041400,12425400,550f95000,594100400,d1897400,301a63f00,fba470400,282a97000,e0193400,441118740,582e2bb00,2dbcd0080,6c13db980,734a4f9a0,21a082c80,568dc8680,1c7a91400,19206c8a0,1a232840,ab358c0d0,e64085d0,60019ae00,85d34d0,180a000,16f800,3e000,158000,0,0,0,0",
+"0,80000000,80000000,1d8000000,82000000,144842400,2ba021000,f556c7800,209fdd400,221819000,8aa195c00,a86c1d728,15250440,4f1f365f0,1122a6c40,1258018080,c8ba95810,1afed82240,771c41c250,110160b950,789a061100,1ecd38b800,113490c1a0,70930c04e0,1dc180d638,894a90460,180c74b4a0,1b4c298080,8228cc410,2462460970,1458b0320,a61ad79a0,79010308,201c0f00,400cf600,129d00,100800,800,0,0",
+"100000000,840000000,898000000,3d00034680,ea5081000,1048b5680,c22800700,215a0af380,29c0781380,72aac103c0,6caa7f71c4,166d5665630,16298040444,46c5c28498,6310be759c,16474a9838a,e020392c10,2dae5904e20,1070c421970,5905181b010,19a3b530180,190c10a6210,30324931f40,3f09e8f3440,1250c00f028,246a5550615,aa52537ae,2e044850a4,4a1b1e76,283cf06826,ea9429e304,3e223251d3a,949f660a58,40246d2ce2,a4401160,f3a440,1630b60,707e0,a0840,10220"],LW=43;
+const KIT=`.................
+.................
+.................
+......##.##......
+.................
+..##.#.....#.##..
+#.#..##...##..#.#
+..#..#######..#..
+.....#.###.#.....
+.....#######.....
+..#...#####...#..
+....#.......#....
+....##.....##....
+.....#.###.#.....
+.................
+.................`.split('\n');
+const W=45,H=30,E=40,BW=W+2*E,BH=H+2*E,$=i=>document.getElementById(i),cv=$('c'),g=cv.getContext('2d'),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const at=(x,y)=>(y+E)*BW+x+E,HIM=[11,4],clean=()=>new Uint8Array(BW*BH);
+const SHEET=LAYERS.map(s=>s.split(',').map(v=>BigInt('0x'+v).toString(2).padStart(LW,'0')));
+const CX=Math.min(...SHEET[0].map(r=>r.indexOf('1')).filter(v=>v>=0)),CY=SHEET[0].findIndex(r=>r.includes('1'));
+const lay=(rows,ox,oy,on)=>{const o=clean();rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c===on)o[at(x+ox,y+oy)]=1}));return o};
+const BACK=SHEET.map(s=>lay(s,HIM[0]-CX,HIM[1]-CY,'1')),FAR=BACK.length-1,PERCY=BACK[0],KITTEN=lay(KIT,14,7,'#'),FACE=new Set();
+['#.....#','##...##','#######','#.###.#','#######','.#####.'].forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='#')FACE.add(at(x+19,y+12))}));
+// who: 'cat', 'kitten' or 'own'. T: ticks from Percy, or from where the kitten starts. moved: somebody's changed a square, so I don't know what comes before
+let b,T,who,moved,seen=false,went,past,stuck,go=0,cur=null,view=null,goal,raf=0;
+const same=(p,q)=>p.every((v,i)=>!v===!q[i]);
+// how much of the paper you can see: [across the middle, down the middle, squares high]
+function look(){if(who==='kitten'&&T<6)return [22.5,15.5,22];if(who!=='cat'||T>=-2||moved&&T>=-2)return [W/2,H/2,H];const s=BACK[-T];let a=BW,z=0,t=BH,u=0;s.forEach((v,i)=>{if(v){const x=i%BW,y=i/BW|0;a=Math.min(a,x);z=Math.max(z,x);t=Math.min(t,y);u=Math.max(u,y)}});return [(a+z+1)/2-E,(t+u+1)/2-E,Math.max(H,u-t+4)]}
+function put(w){stop();who=w;past=[];moved=went=stuck=false;cur=null;T=w==='cat'?-2:0;b=w==='cat'?BACK[2].slice():w==='kitten'?KITTEN.slice():clean();show()}
+function tick(){past.push(b);if(past.length>400)past.shift();const o=clean();for(let y=1;y<BH-1;y++)for(let x=1;x<BW-1;x++){const i=y*BW+x,s=!!b[i-BW-1]+!!b[i-BW]+!!b[i-BW+1]+!!b[i-1]+!!b[i+1]+!!b[i+BW-1]+!!b[i+BW]+!!b[i+BW+1];if(s===3||(b[i]&&s===2))o[i]=b[i]?Math.min(b[i]+1,9):1}b=o;T++;went=stuck=false;show()}
+function before(){stop();went=true;stuck=false;if(past.length){b=past.pop();T--}else if(who==='cat'&&!moved&&T>-FAR){T--;b=BACK[-T].slice()}else stuck=true;show()}
+function words(c,cat,kit){
+  if(stuck)return who==='kitten'&&!moved?'I haven\'t looked any further back than this.':who==='cat'&&!moved?'There isn\'t one. This one can only be drawn.':'I don\'t know what was before that. It\'s yours now.';
+  if(who==='own')return cat?'That\'s Percy! You did that.':T?(c?'That\'s yours. It\'s doing it by itself.':'It\'s all gone. Try some more.'):c?'That\'s yours. Now let it go.':'Tap some squares in. Three in a row\'s a good one.';
+  if(who==='kitten')return moved?(T?'That\'s not how it went before.':'You\'ve moved one. Let\'s see if it matters.'):T===0?(went?'Back at the beginning.':'This one\'s a kitten. Tick it.'):T===1?'And the kitten\'s gone.':T<5?'Wait.':T===5?'Back again! And with whiskers.':T===6?'That\'s it. It\'s only the once.':c?'Nobody\'s telling them what to do.':'';
+  if(cat)return went?'And there he is again.':'Percy! So what was he before?';
+  if(moved)return T<0?'You\'ve moved one. Let\'s see if it matters.':T===0?'You moved one, so he\'s not quite right.':'He\'d have been in there.';
+  if(T>0)return T===1?'And he\'s gone. If you want him back, press Before.':T<53?'Nobody\'s telling them what to do.':'He won\'t come back by himself. It only goes round and round now.';
+  if(!seen)return T===-2?'It\'s only bits. Tick it.':T===-1?'Hang on. Once more.':'That\'s further back. Tick it, and see what it is.';
+  return ['','One before. He was all lace.','Two before. He\'s coming undone.','Three before. He\'s in there somewhere.','Four before. You\'d never know.','Five before. There\'s more of it every time.','Six before. Nothing comes before this one. It can only be drawn.'][-T]}
+function show(){const c=b.reduce((a,v)=>a+!!v,0),cat=who!=='kitten'&&c===255&&same(b,PERCY),kit=who==='kitten'&&(T===0||T===5)&&[...FACE].every(i=>b[i]);
+  const s=words(c,cat,kit);if(cat)seen=true;if($('say').textContent!==s)$('say').textContent=s;
+  $('a').textContent=go?'Hold on':'Let it go';$('p').textContent=who==='kitten'?'The cat':'A kitten';$('r').textContent=moved||who==='own'?'Put it back':'Rub it out';
+  cv.setAttribute('aria-label','Squared paper. '+(cat?'A black cat sitting up, made of squares, on yellow.':kit?'A small black kitten\'s face, with white squares round it, on yellow.':!c?'It\'s empty.':who==='cat'&&T===-1?'Rows of short stitches in the shape of a cat.':who==='cat'&&T===1?'Only a thin outline where the cat was.':c+' squares filled in.')+' The arrow keys move about, and space fills a square in or rubs it out.');
+  goal=look();const mood=[cat,kit];if(!view||calm.matches){view=goal;paint(mood)}else{cancelAnimationFrame(raf);const from=view,t0=performance.now(),far=goal.some((v,i)=>Math.abs(v-from[i])>.01);paint(mood);if(far){const f=t=>{const u=Math.min(1,Math.max(0,(t-t0)/350)),e=u*u*(3-2*u);view=u<1?from.map((v,i)=>v+(goal[i]-v)*e):goal;paint(mood);if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}}}
+function paint([cat,kit]){const [mx,my,h]=view,Z=960/h,ox=720-mx*Z,oy=480-my*Z,x0=Math.floor(-ox/Z),x1=Math.ceil((1440-ox)/Z),y0=Math.floor(-oy/Z),y1=Math.ceil((960-oy)/Z),warm=cat||kit,gap=cat?0:Math.max(1,Z/16);
+  g.fillStyle=warm?'#f2b53c':'#fbf7ea';g.fillRect(0,0,1440,960);g.strokeStyle=warm?'#e3a42c':'#d3e4e4';g.lineWidth=2;g.beginPath();for(let x=x0;x<=x1;x++){const X=Math.round(ox+x*Z);g.moveTo(X,0);g.lineTo(X,960)}for(let y=y0;y<=y1;y++){const Y=Math.round(oy+y*Z);g.moveTo(0,Y);g.lineTo(1440,Y)}g.stroke();
+  for(let y=Math.max(y0,-E);y<Math.min(y1,H+E);y++)for(let x=Math.max(x0,-E);x<Math.min(x1,W+E);x++){const i=at(x,y),v=b[i];if(v){g.fillStyle=cat||kit&&FACE.has(i)?'#1d1817':kit?'#fffaf0':who==='cat'&&T<0||who!=='own'&&!T?'#2b4670':v===1?'#0fa0b8':v<4?'#0a6c7f':'#2b4670';const X=Math.round(ox+x*Z),Y=Math.round(oy+y*Z),q=kit&&FACE.has(i)?0:gap;g.fillRect(X+q,Y+q,Math.round(ox+(x+1)*Z)-X-2*q,Math.round(oy+(y+1)*Z)-Y-2*q)}}
+  if(cur&&document.activeElement===cv){g.strokeStyle='#cd00cd';g.lineWidth=6;g.strokeRect(ox+cur[0]*Z,oy+cur[1]*Z,Z,Z)}}
+function stop(){clearTimeout(go);go=0}
+function on(){go=setTimeout(()=>{tick();if(who==='cat'&&!moved&&T>=54){stop();show()}else on()},who==='cat'&&T===0?2200:who==='kitten'&&(T===0||T===5)?1800:who==='own'?170:T<3?900:T<9?450:150)}
+function change(x,y){const i=at(x,y);if(x<-E+1||y<-E+1||x>W+E-2||y>H+E-2)return;stop();if(who!=='own'&&T>0)who='own',T=0;if(who==='own')T=0;past=[];went=stuck=false;b=b.slice();b[i]=b[i]?0:1;moved=true;show()}
+$('b').onclick=before;$('k').onclick=()=>{stop();tick()};$('a').onclick=()=>{if(go){stop();show()}else{on();show()}};$('p').onclick=()=>put(who==='kitten'?'cat':'kitten');$('r').onclick=()=>put(who==='own'?'cat':moved?who:'own');
+cv.onclick=e=>{const r=cv.getBoundingClientRect(),[mx,my,h]=view;change(Math.floor(((e.clientX-r.left)/r.width-.5)*h*1.5+mx),Math.floor(((e.clientY-r.top)/r.height-.5)*h+my))};
+cv.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){e.preventDefault();cur=cur||[W>>1,H>>1];cur=[Math.max(0,Math.min(W-1,cur[0]+d[0])),Math.max(0,Math.min(H-1,cur[1]+d[1]))];show()}else if(e.key===' '||e.key==='Enter'){e.preventDefault();cur=cur||[W>>1,H>>1];change(...cur)}};
+cv.onfocus=()=>{if(cv.matches(':focus-visible')){cur=cur||[W>>1,H>>1];show()}};cv.onblur=()=>show();
+window.sheet=()=>({T,who,on:[...b].flatMap((v,i)=>v?[[(i/BW|0)-E,i%BW-E]]:[])});
+put('cat');
 </script></body></html>
