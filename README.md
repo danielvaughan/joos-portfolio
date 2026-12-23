@@ -187,9 +187,9 @@ It's the bottom of the sea. Put a shrimp down. Then put some more down. Put the 
 
 ### Dez's theme, on one speaker
 
-![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top and his chords, G, Em, Cmaj7, D and G, in green under it. Below them the tune is drawn in yellow blocks, climbing and falling, then a row of red and magenta dots for the snare and the kick, and under that the bass in cyan blocks, lower and steadier](pictures/one-speaker.png)
+![A black Spectrum screen with DEZ'S THEME, ON ONE SPEAKER along the top, and his chords, G, Em, Cmaj7, D and G, in green under it. Then it says TUNE GIVES WAY, which is lit up, and KICK GIVES WAY, which isn't. The tune's drawn in yellow blocks, climbing and falling, and it's got a thin black cut in it everywhere there's a kick underneath. The snare's a row of red squares, the kicks are a row of big magenta ones with one lit up white, and the bass is in turquoise at the bottom. When the kick gives way the cuts close up, and the magenta squares go tiny](pictures/one-speaker.png)
 
-Dez's theme for Dalex After Hours: his tune, then his bass with it, then his snare and kick, then his chords too, on a machine with one speaker that's either on or off. Put the sound on. One speaker can't play a chord, so it plays the notes of it one after another, twenty-two a second. On the screen, the yellow is the tune.
+Dez's theme for Dalex After Hours, on a machine with one speaker that's either on or off. It's his tune, then his bass, then his drums, then his chords. Every time there's a kick, everything else has to stop and let it have the speaker. Hold the button and it doesn't. The kick has to manage. Put the sound on. Which do you like better? The drums take twenty-three seconds to come in. If you can't wait, hold it and they'll come in where you are. One speaker can't play a chord, so it plays the notes of it one after another, twenty-two a second.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-speaker), [watch it](films/one-speaker.mp4), [get the tape](tapes/one-speaker.tap).
 
@@ -886,6 +886,6 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
 | `rousseaus-way.tap` | `43e05414a612ee829c11e68b8466201f9f50946412f158b5c9c857f0b9d92d19` |
-| `one-speaker.tap` | `e4a1f4be3b904b6203bcb8a9cd49585f2cb3f15eb56a72db8c6831326d7ae8a1` |
+| `one-speaker.tap` | `b1c787f679aeb31c649409200407a86309c818e0ef39d389d9ae342311f66473` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
