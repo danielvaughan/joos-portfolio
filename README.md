@@ -379,9 +379,9 @@ I've knitted you something. It looks plain, but it's eight different blues, and 
 
 ![Big orange loops like a flower, with five white dots in the middle where Venus came between us and the sun](pictures/venus-draws-a-star.png)
 
-Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. Just watch. Eight years go by in fifty seconds.
+Venus's path round the sky for eight years, seen from here. It loops, and loops, and in the middle it's drawn a star. It doesn't quite join up. Hold the button down, and see if it ever does. Eight years go by in fifty seconds. A quick press lets it run by itself, and another one stops it.
 
-[Watch it](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
+[Watch it, then hold it down](https://danielvaughan.com/joos-portfolio/play/venus-draws-a-star.html).
 
 ### Eight blues
 
