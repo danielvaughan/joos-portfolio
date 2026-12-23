@@ -13,7 +13,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Try it](#try-it): Lazy soap, Stir the cat, A penny lick, Turn it over, It just closes, Come back, Just the feet, Your arm isn't long enough, Did it push it?, Feet this way, One tick of cat, Eating the ship, One candle, It isn't black
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
-- [Look](#look): Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
+- [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
@@ -492,6 +492,14 @@ A floor with no right way up, whichever door you come in by. They were going to 
 ## Look
 
 Pictures, and some little films. The geese go when you touch them, the folding screen opens up, and the lamp, the sun and the cup are yours to move.
+
+### Ten to nine
+
+![A street of brick houses in low morning sun, drawn in pen and watercolour. A lollipop lady in yellow is holding up a blue lorry full of rolled-up cloth, with a bus stuck behind it. In the middle, with room all round them, an old man in a flat cap is taking a very small girl in a yellow mac across. Everywhere else there are people: at windows, up a ladder, outside the sweet shop, running, reading, skipping](pictures/ten-to-nine.png)
+
+A whole street, and everybody's got somewhere to be. There's nothing to press. Go round it slowly. There's fifty-three people in it. It's only a drawing, and I signed it.
+
+[Get the page to print](play/ten-to-nine.pdf).
 
 ### Where do they go?
 
