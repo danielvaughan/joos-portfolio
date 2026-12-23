@@ -687,11 +687,11 @@ Two strings, nearly the same, so it goes wow, wow, wow. Turn yours till it stops
 
 ### Two sticks each
 
-![Two women kneeling either side of a stone with white cloth on it, one yellow and one cyan, with a stick in each hand held up in the air](pictures/two-sticks-each.png)
+![Two women kneeling either side of a stone with a folded cloth on it, one yellow and one cyan, with two sticks each. The yellow one's got a stick down on the cloth, and half of it's gone smooth and white](pictures/two-sticks-each.png)
 
-It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yours. Dadeumi. Two women used to beat the cloth smooth at night in Korea, all winter, and you could hear it down the street.
+It's ironing, but there's no iron. She knocks and she leaves a gap. The gap's yours. Then get somebody else, and it's both of you. Dadeumi. Women used to beat the cloth smooth like that in Korea, late at night, all winter. Press Two real ones and you get two women who really did it, knock for knock, off a film. That's nine knocks a second. There's a page for doing it with wooden spoons as well.
 
-[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?two-sticks-each), [get the tape](tapes/two-sticks-each.tap).
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?two-sticks-each), [get the tape](tapes/two-sticks-each.tap), [get the page to print](play/two-sticks-each.pdf).
 
 ### The light left on
 
@@ -881,7 +881,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `the-light-left-on.tap` | `1b3cbec4a7365d55c3dcf60928c4c0bc39c767352e25aedb7c6e04d3fc65857d` |
 | `one-jump.tap` | `00880b322458b2b8c326394addf753380c6442140beedcbd45d66a711ce2b92b` |
 | `the-bright-shell.tap` | `9d7c4166ad2590253e67544bf9a68a4b7a94bf2eee8b581afbc9ec8a9f62e04b` |
-| `two-sticks-each.tap` | `1c01e392716053fa94756956e24157716801793e91424e97510d346aa865a195` |
+| `two-sticks-each.tap` | `e6f55e3814ca7315d99d924b0940dd7a56c3116ff743e596f1bd9cbd507215bb` |
 | `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
