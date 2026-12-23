@@ -361,9 +361,9 @@ There's a lake in Japan, and when it freezes, a god walks over it to see his wif
 
 ### One flower
 
-![A big yellow flower on a green stem with three leaves. The sky behind it has gone dark nearly all the way down](pictures/one-flower.png)
+![A flower bud on a tall green stem against a blue evening sky. It's got a red coat on, and the coat's split down the front, and there's yellow showing. In the film it opens into a big yellow flower with four petals, all in a rush, and then a moth comes](pictures/one-flower.png)
 
-An evening primrose opening. It takes a minute and you can't hurry it. There aren't any frames. It's a list of 13,759 dots, and it turns over a few at a time, so nothing ever jumps.
+An evening primrose, and it's getting dark. Get a chair. It looks like nothing's happening for a long time. It goes when a real one went, second for second. I timed one off a film.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-flower), [watch it](films/one-flower.mp4), [get the tape](tapes/one-flower.tap).
 
@@ -854,7 +854,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | --- | --- |
 | `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
-| `one-flower.tap` | `f3318e3c01ef5070ade2656094be39c2c0bb589740183011fa703f1b968580cb` |
+| `one-flower.tap` | `1efcb86c5b84e37d9ff482d47605fb4c6464cb1940cdaa3f19d104f57b5e1193` |
 | `dinner-time.tap` | `d1fdc352a9719adf1a2932ba8044d42f8ee57e837cd55d6c6266ce8729e6df3f` |
 | `yellow-and-cyan.tap` | `78eb07fcc1575fce9d9a828e1c85ba49e978bcd4226f8ec7a2a20f7472313e9f` |
 | `after-hours.tap` | `75fb10b9908a403442b236732131ae3d7ff3f64554fd8f1fb40f9aec2aa62e5b` |
