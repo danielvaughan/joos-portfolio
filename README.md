@@ -549,9 +549,9 @@ Some people wore glasses that turned the whole world over, for weeks. On about t
 
 ### What's on?
 
-![Three rows of people at the cinema, all gasping at once. A child's got her hands over her eyes, and somebody's leaning round a big pink hat](pictures/whats-on.png)
+![Three rows of people at the cinema with stripy knitted scarves pulled up over their noses, so there's only their eyes and eyebrows. One of them's in a big pink hat, and somebody's asleep](pictures/whats-on.png)
 
-Eighteen people at the cinema, and you're the screen. You can't see the film. You can only see what it does to them. It lasts just under a minute. Somebody sleeps through most of it. When it's finished you can turn round.
+Eighteen people at the cinema, and you're the screen. You can't see the film. You can only see what it does to them. Or guess what's on when they've all got their scarves up. Or choose it yourself, and send it to somebody. My film lasts just under a minute. Somebody sleeps through most of it. When it's finished you can turn round.
 
 [Start the film](https://danielvaughan.com/joos-portfolio/play/whats-on.html).
 
