@@ -449,11 +449,11 @@ Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and
 
 ### Say it on a bobbin
 
-![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. Red dotted words wind round it, and underneath it's written out flat: KIS ME QUICK MY MOME IS COMIN'](pictures/say-it-on-a-bobbin.png)
+![A pale bone bobbin with white thread on one end and a ring of nine bright beads on the other. KIS ME QUCK, it says, in red dots, and there's a bit of paper underneath with room for two more lines](pictures/say-it-on-a-bobbin.png)
 
-Lacemakers had things drilled in the bone, in little red dots. Somebody really had this one. Roll it round, and then write your own. All the ones on the button are real, and they're spelt how they're spelt. The beads are so it doesn't roll off.
+Lacemakers had things drilled in the bone, in little dots. Somebody really had this one. Roll it, and you get a line at a time. Then write one for somebody and send it, and they've got to roll it out of its paper to find out. All mine are real, and they're spelt how they're spelt. A real one's about as fat as a pencil, so there's a page to cut out and put round one. What you write stays in the link. I never see it.
 
-[Write on it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html).
+[Roll it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html), [get the page to print](play/say-it-on-a-bobbin.pdf).
 
 ### The snow was birds
 
