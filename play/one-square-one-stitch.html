@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>One square, one stitch</title><link rel="icon" href="data:,">
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#efe8d8;color:#26222e}
+#all{position:relative;margin:0 auto;font-family:"Gill Sans","Gill Sans Nova",Seravek,"Trebuchet MS","DejaVu Sans",sans-serif;overflow:hidden}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:pan-y}
+#c:focus{outline:none}#c:focus-visible{outline:3px solid #b3202c;outline-offset:-3px}
+#all>*:not(#c){position:absolute;pointer-events:none;margin:0;font-weight:400;line-height:1.32}
+h1{font-size:2.35em;letter-spacing:.005em}.lab{font-size:.98em}#all>.lab:not(#s){white-space:nowrap}.say{font-size:1.02em}.say b{font-weight:700}.say p{margin:0 0 .5em}.say p:last-child{margin:0}#nw,#nt{font-size:1.3em;white-space:nowrap}@media(max-width:1399px){h1{font-size:clamp(20px,6.4vw,28px)}#all #nw,#all #nt{font-size:1.1em}}[hidden]{display:none}.n{font-variant-numeric:tabular-nums}
+</style></head><body>
+<div id="all"><canvas id="c" tabindex="0" role="application" aria-label="One black cat with yellow eyes, on squared paper in the middle, in wool on the left and on a telly on the right. Arrow keys move from square to square. Enter punches a hole in the card. O turns the telly off and on."></canvas>
+<h1 id="h">One square, one stitch</h1><p id="s" class="lab"></p>
+<p id="lw" class="lab"></p><p id="lk" class="lab"></p><p id="lp" class="lab"></p><p id="lb" class="lab"></p><p id="lt" class="lab"></p><p id="lr" class="lab"></p>
+<p id="nw" class="lab n"></p><p id="nt" class="lab n"></p>
+<div id="L" class="say" aria-live="polite"></div><div id="R" class="say" aria-live="polite"></div></div>
+<script>const DATA={"chart":["................................","................................",".......#................#.......",".......##..............##.......",".......###............###.......",".......####..........####.......",".......#####........#####.......",".......######......######.......",".......##################.......",".......##################.......","......####################......","......####################......",".....######################.....",".....######################.....",".....######################.....",".....######################.....",".....#####ooo######ooo#####.....",".....####oo#oo####oo#oo####.....",".....####oo#oo####oo#oo####.....",".....#####ooo######ooo#####.....","......####################......","......####################......",".......##################.......",".......##################.......","........################........","..........############..........","..........############..........",".........##############.........",".........##############....##...","........################..####..","........################..#####.",".......##################..####.",".......##################...###.","......####################..###.","......####################..###.",".....######################.###.",".....######################.###.",".....##########################.","....###########################.","....##########..###############.","....##########..##############..","....##########..##############..","....##########..#############...",".....#########..#########.......","....##########..##########......","....##########..##########......","................................","................................"],"cards":[["#","................................",47],[".","################################",47],[".","################################",46],["#","................................",46],["#","....##########..##########......",45],[".","####..........##..........######",45],[".","####..........##..........######",44],["#","....##########..##########......",44],["#",".....#########..#########.......",43],[".","#####.........##.........#######",43],[".","####..........##.............###",42],["#","....##########..#############...",42],["#","....##########..##############..",41],[".","####..........##..............##",41],[".","####..........##..............##",40],["#","....##########..##############..",40],["#","....##########..###############.",39],[".","####..........##...............#",39],[".","####...........................#",38],["#","....###########################.",38],["#",".....##########################.",37],[".","#####..........................#",37],[".","#####......................#...#",36],["#",".....######################.###.",36],["#",".....######################.###.",35],[".","#####......................#...#",35],[".","######....................##...#",34],["#","......####################..###.",34],["#","......####################..###.",33],[".","######....................##...#",33],[".","#######..................###...#",32],["#",".......##################...###.",32],["#",".......##################..####.",31],[".","#######..................##....#",31],[".","########................##.....#",30],["#","........################..#####.",30],["#","........################..####..",29],[".","########................##....##",29],[".","#########..............####..###",28],["#",".........##############....##...",28],["#",".........##############.........",27],[".","#########..............#########",27],[".","##########............##########",26],["#","..........############..........",26],["#","..........############..........",25],[".","##########............##########",25],[".","########................########",24],["#","........################........",24],["#",".......##################.......",23],[".","#######..................#######",23],[".","#######..................#######",22],["#","...#...##################.......",22],["#","......####################......",21],[".","######....................######",21],[".","######....................######",20],["#","......####################......",20],["#",".....#####...######...#####.....",19],[".","#####......................#####",19],["o","..........###......###..........",19],["#",".....####..#..####..#..####.....",18],[".","#####......................#####",18],["o",".........##.##....##.##.........",18],["#",".....####..#..####..#..####.....",17],[".","#####......................#####",17],["o",".........##.##....##.##.........",17],["#",".....#####...######...#####.....",16],[".","#####......................#####",16],["o","..........###......###..........",16],["#",".....######################.....",15],[".","#####......................#####",15],[".","#####......................#####",14],["#",".....######################.....",14],["#",".....######################.....",13],[".","#####......................#####",13],[".","#####......................#####",12],["#",".....######################.....",12],["#","......####################......",11],[".","######....................######",11],[".","######....................######",10],["#","......####################......",10],["#",".......##################.......",9],[".","#######..................#######",9],[".","#######..................#######",8],["#",".......##################.......",8],["#",".......######......######.......",7],[".","#######......######......#######",7],[".","#######.....########.....#######",6],["#",".......#####........#####.......",6],["#",".......####..........####.......",5],[".","#######....##########....#######",5],[".","#######...############...#######",4],["#",".......###............###.......",4],["#",".......##..............##.......",3],[".","#######..##############..#######",3],[".","#######.################.#######",2],["#",".......#................#.......",2],["#","................................",1],[".","################################",1],[".","################################",0],["#","................................",0]],"right":[51,3],"bits":[0,0,0,0,0,0,0,0,1,0,0,128,1,128,1,128,1,192,3,128,1,224,7,128,1,240,15,128,1,248,31,128,1,255,255,128,1,255,255,128,3,255,255,192,3,255,255,192,7,255,255,224,7,255,255,224,7,255,255,224,7,255,255,224,7,199,227,224,7,147,201,224,7,147,201,224,7,199,227,224,3,255,255,192,3,255,255,192,1,255,255,128,1,255,255,128,0,255,255,0,0,63,252,0,0,63,252,0,0,127,254,0,0,127,254,24,0,255,255,60,0,255,255,62,1,255,255,158,1,255,255,142,3,255,255,206,3,255,255,206,7,255,255,238,7,255,255,238,7,255,255,254,15,255,255,254,15,252,255,254,15,252,255,252,15,252,255,252,15,252,255,248,7,252,255,128,15,252,255,192,15,252,255,192,0,0,0,0,0,0,0,0],"att":[40,40,40,40,40,40,40,40,40,48,48,40,40,40,40,40,40,40,40,40,40,40,40,40],"shut":[0,0,0,0,0,0,0,0,1,0,0,128,1,128,1,128,1,192,3,128,1,224,7,128,1,240,15,128,1,248,31,128,1,255,255,128,1,255,255,128,3,255,255,192,3,255,255,192,7,255,255,224,7,255,255,224,7,255,255,224,7,255,255,224,7,255,255,224,7,255,255,224,7,187,221,224,7,199,227,224,3,255,255,192,3,255,255,192,1,255,255,128,1,255,255,128,0,255,255,0,0,63,252,0,0,63,252,0,0,127,254,0,0,127,254,24,0,255,255,60,0,255,255,62,1,255,255,158,1,255,255,142,3,255,255,206,3,255,255,206,7,255,255,238,7,255,255,238,7,255,255,254,15,255,255,254,15,252,255,254,15,252,255,252,15,252,255,252,15,252,255,248,7,252,255,128,15,252,255,192,15,252,255,192,0,0,0,0,0,0,0,0],"at":[14,9]};</script><script>
+'use strict';
+// The cloth's knitted from the cards and nothing else. The telly's drawn from the bytes and nothing else. The chart's only there to look at.
+const $=s=>document.querySelector(s),W=32,R=48,D=DATA,cards=D.cards.map(c=>[c[0],c[1].split(''),c[2]]),N=cards.length;
+const WOOL={'#':[52,46,60],'.':[43,154,170],'o':[232,184,44]},NAME={'#':'Black','.':'Blue','o':'Yellow'},ZX={0:'#000',5:'#00cdcd',6:'#cdcd00'},ZN={0:'black',5:'cyan',6:'yellow'};
+const RED='#c4202e',INK='#26222e',PAPER='#fbf8ee';
+const byRow=[...Array(R)].map((_,y)=>cards.map((c,k)=>k).filter(k=>cards[k][2]==y));
+// ---- where everything is, in a plan so many units wide
+const WIDE={w:1690,h:1000,cloth:[40,134],card:[428,134],chart:[688,134],byte:[1078,134],tv:[1298,134],back:[40,588],set:[1306,700,320,240],s:[41,62,1600],L:[438,694,390],R:[868,694,390],f:17,name:'wide',row:1};
+// anything narrower's worked out: the words stay big enough to read, and everything else makes room for them
+function plan(vw){const w=vw<560?800:1690,s=vw/w,top=inside?10:14+38/s,f=(vw<560?13.5:14.5)/s,l=f*1.32,deep=(id,ww,q)=>{const e=$(id);e.style.width=ww*s+'px';let m=0;for(const h of q){e.innerHTML=h;m=Math.max(m,e.offsetHeight/s);}return m;};
+  $('#all').style.fontSize=f*s+'px';last='';const S1=deep('#s',w-(w<900?50:90),[LEAD]),L=q=>deep('#L',q,LONG[0]),R_=q=>deep('#R',q,LONG[1]);
+  if(w<900){const y=top+S1+l*1.6,T=y+528+f*.6,d=T+Math.max(L(362),R_(362))+l*1.5,k=d+528+l*1.6,b=k+576+l*.9;return{w,f,name:'tall',s:[27,top,750],chart:[224,y],L:[27,T,362],R:[418,T,362],card:[90,d],byte:[520,d],cloth:[26,k],tv:[422,k],back:[26,b-94],set:[436,b,300,225],h:b+225+l*2.1};}
+  const y=top+S1+l*1.7,c={w,f,name:'mid',row:1,s:[41,top,1600],cloth:[40,y],card:[428,y],chart:[688,y],byte:[1078,y],tv:[1298,y]},T=y+528+l*.7;
+  if(vw>=960){const n=y+411+l*1.3;return{...c,L:[438,T,390],R:[868,T,390],back:[40,n],set:[1306,y+566,320,240],h:Math.max(T+Math.max(L(390),R_(390))+f,n+341+l*2,y+806+l*2.1)};}
+  const b=T+Math.max(L(600),R_(590))+l*1.8;return{...c,L:[41,T,600],R:[690,T,590],back:[40,b],set:[1306,b+8,320,240],h:b+341+l*2.1};}
+const inside=parent!==window,LEAD='He goes left and he’s knitted. He goes right and he’s on a telly. Follow any square you like. There’s one stitch wrong, and it isn’t the drawing.';
+let P,sc=1,dpr=1;const C=$('#c'),g=C.getContext('2d');
+const SW=11,SH=11*28/36,CP=6,RH=11;                                     // a stitch is 28 to 36, wider than it's high. A square's a square
+const q=new URLSearchParams(location.search);
+// ---- the machine
+function knit(upto){const f=[...Array(W)].map(()=>[]),b=[...Array(W)].map(()=>[]);for(let k=0;k<upto;k++){const[c,p,y]=cards[k];for(let n=0;n<W;n++){if(p[n]=='#')f[n].push([c,k,y]);if((n+k)%2==0)b[n].push([c,k,y]);}}return[f,b];}
+let cloth,where;                                                        // for every needle: its stitches, and where each one starts and stops
+function lay(){const[f,b]=knit(N);cloth=[f,b];where=f.map(s=>{const o=[];let y1=R;for(let i=0;i<s.length;i++){const y=s[i][2],same=s.filter(q=>q[2]==y),j=same.indexOf(s[i]),next=s[i+1];
+  const bot=y+1-j/same.length,top=next?(next[2]==y?y+1-(j+1)/same.length:next[2]+1):0;o.push([bot,top]);}return o;});}
+const H=(a,b)=>{let n=Math.imul(a*374761393+b*668265263|0,1274126177);n^=n>>>15;return((n>>>0)%1000)/1000;};
+function vee(x,X,yb,yt,w,col,s1,s2){                                       // one stitch, two bits of wool leaning together. x is its left side, yb its foot, yt its top
+  const h=yb-yt,j=(H(s1,s2)-.5)*.5,k=.94+.12*H(s2,s1+9),c=col.map(v=>v*k),rgb=(m,a=1)=>`rgba(${c.map(v=>Math.max(0,Math.min(255,v*m+(m>1?14*(m-1)*4:0)))|0)},${a})`,mid=x+w/2;
+  for(const d of[-1,1]){const x0=mid+d*w*.07,x1=mid+d*w*.40,cx=mid+d*w*.36,p=()=>{X.beginPath();X.moveTo(x0,yb+h*.16+j*.3);X.quadraticCurveTo(cx,yb-h*.18,x1,yt-h*.06+j*.3);};
+    X.lineCap='round';X.lineWidth=w*.43;X.strokeStyle=rgb(.42);p();X.stroke();X.lineWidth=w*.34;X.strokeStyle=rgb(.92);p();X.stroke();X.save();X.translate(-w*.05,-h*.03);X.lineWidth=w*.13;X.strokeStyle=rgb(1.3,.62);p();X.stroke();X.restore();
+    X.lineWidth=w*.035;X.strokeStyle=rgb(.5,.75);for(let i=1;i<4;i++){const t=i/4,ax=(1-t)**2*x0+2*t*(1-t)*cx+t*t*x1,ay=(1-t)**2*(yb+h*.16)+2*t*(1-t)*(yb-h*.18)+t*t*(yt-h*.06);X.beginPath();X.moveTo(ax-w*.12,ay+h*.02);X.lineTo(ax+w*.12,ay-h*.13);X.stroke();}}
+}
+let bakeF=null,bakeB=null,BS=2;
+function baker(w,h){const c=document.createElement('canvas');c.width=Math.ceil(w*BS);c.height=Math.ceil(h*BS);const x=c.getContext('2d',{willReadFrequently:true});x.scale(BS,BS);return[c,x];}
+// how much of him's been knitted: K strokes, and a bit of the next. Kept, and only added to
+let made=0;
+function clothTo(K){
+  const kk=Math.floor(K);if(!bakeF||kk<made){[bakeF]=baker(W*SW,R*SH+8);[bakeB]=baker(W*SW,(R+2)*SH+8);made=0;const x=bakeF.getContext('2d'),z=bakeB.getContext('2d');x.clearRect(0,0,9e3,9e3);z.clearRect(0,0,9e3,9e3);}
+  if(kk>made){const x=bakeF.getContext('2d'),z=bakeB.getContext('2d');
+    for(let k=made;k<kk;k++)for(let n=0;n<W;n++){const s=cloth[0][n],i=s.findIndex(q=>q[1]==k);if(i>=0){const[b,t]=where[n][i];x.fillStyle='#1c1a22';x.fillRect(n*SW,(t||.42)*SH+4,SW,(b-(t||.42))*SH);vee(n*SW,x,b*SH+4,t*SH+4,SW,WOOL[s[i][0]],n,k);}
+      const u=cloth[1][n],j=u.findIndex(q=>q[1]==k);if(j>=0){const yb=(R+2-j)*SH+4,m=W-1-n;z.fillStyle='#1c1a22';z.fillRect(m*SW,yb-SH,SW,SH);vee(m*SW,z,yb,yb-SH,SW,WOOL[u[j][0]],n+50,k);}}
+    made=kk;}
+}
+function dots(b,z,glow){const w=glow?W*RH:W,h=glow?R*RH:R,[c,x]=glow?baker(w,h):(()=>{const c=document.createElement('canvas');c.width=W;c.height=R;return[c,c.getContext('2d')]})();const s=glow?RH:1;
+  for(let y=0;y<R;y++)for(let i=0;i<W;i++){const on=b[y*4+(i>>3)]>>(7-(i&7))&1,a=D.att[(y>>3)*4+(i>>3)];x.fillStyle=on?ZX[a&7]:ZX[a>>3&7];x.fillRect(i*s,y*s,s,s);}
+  if(glow){for(let y=0;y<R;y++){const v=x.createLinearGradient(0,y*s,0,y*s+s);v.addColorStop(0,'rgba(0,0,0,.34)');v.addColorStop(.3,'rgba(255,255,255,.10)');v.addColorStop(.65,'rgba(255,255,255,.04)');v.addColorStop(1,'rgba(0,0,0,.38)');x.fillStyle=v;x.fillRect(0,y*s,w,s);}
+    x.fillStyle='rgba(0,0,0,.10)';for(let i=0;i<W;i++)x.fillRect(i*s-.4,0,.8,h);}
+  return c;}
+let tvO,tvS,smO,smS,paper;
+function chart(){const[c,x]=baker(W*RH+2,R*RH+2);x.translate(1,1);x.fillStyle=PAPER;x.fillRect(-1,-1,W*RH+2,R*RH+2);
+  for(let y=0;y<R;y++)for(let i=0;i<W;i++){const m=D.chart[y][i],X=i*RH,Y=y*RH;if(m=='#'){x.fillStyle='#57525f';x.fillRect(X+.6,Y+.6,RH-1.2,RH-1.2);x.save();x.beginPath();x.rect(X+.6,Y+.6,RH-1.2,RH-1.2);x.clip();x.strokeStyle='rgba(30,26,38,.62)';x.lineWidth=1.5;for(let k=-1;k<6;k++){const o=k*2.6+H(i,y*7+k)*1.3;x.beginPath();x.moveTo(X+o-3,Y+RH);x.lineTo(X+o+5,Y);x.stroke();}x.restore();}
+    else if(m=='o'){x.strokeStyle=INK;x.lineWidth=1.5;x.beginPath();x.ellipse(X+RH/2+(H(i,y)-.5),Y+RH/2,RH*.29,RH*.27,H(y,i)*3,0,7);x.stroke();}}
+  for(let k=0;k<2;k++)for(let i=0;i<=(k?R:W);i++){x.strokeStyle=i%8?'rgba(70,120,150,.42)':'rgba(40,86,120,.95)';x.lineWidth=i%8?.7:1.4;x.beginPath();k?(x.moveTo(0,i*RH),x.lineTo(W*RH,i*RH)):(x.moveTo(i*RH,0),x.lineTo(i*RH,R*RH));x.stroke();}
+  return c;}
+// ---- cards
+const cardY=(k)=>{const y=cards[k][2],r=byRow[y],i=r.indexOf(k),h=RH/r.length;return[(y+1)*RH-(i+1)*h,h];};       // the first one's at the bottom
+let cb=null;
+function drawCards(){[cb]=baker(W*CP+36,R*RH+2);const x=cb.getContext('2d');for(let k=0;k<N;k++){const[y,h]=cardY(k),[c,p]=cards[k];const v=x.createLinearGradient(0,y,0,y+h);v.addColorStop(0,'#c9ccd0');v.addColorStop(.5,'#a9adb3');v.addColorStop(1,'#8b9097');x.fillStyle=v;x.fillRect(10,y+.25,W*CP+8,h-.5);
+    x.fillStyle=`rgb(${WOOL[c]})`;x.fillRect(W*CP+21,y+.5,9,h-1);x.fillStyle='#2b2730';for(let n=0;n<W;n++)if(p[n]!='#'){const hh=Math.min(3.6,h-1.5);x.beginPath();x.roundRect(14+n*CP+.8,y+(h-hh)/2,CP-1.6,hh,1.2);x.fill();}
+    x.fillStyle='#6d7178';x.fillRect(4,y+h/2-.6,7,1.2);}}
+// ---- what's going on
+const S={K:N,x:12,y:17,hover:0,count:0,on:1,sw:0,fr:0,again:0};
+const metal=(y,x)=>byRow[y].filter(k=>cards[k][1][x]=='#');
+const pos={sq:(x,y)=>[P.chart[0]+x*RH,P.chart[1]+y*RH,RH,RH],card:(k,x)=>{const[y,h]=cardY(k);return[P.card[0]+14+x*CP,P.card[1]+y,CP,h];},
+  st:(x,y)=>{const i=cloth[0][x].findIndex(s=>s[2]==y);const w=where[x][i>=0?i:cloth[0][x].findIndex((s,j)=>where[x][j][1]<=y&&where[x][j][0]>y)]||[y+1,y];const l=cloth[0][x].filter(s=>s[2]==y).length;const t=l>1?y:w[1];return[P.cloth[0]+x*SW,P.cloth[1]+t*SH,SW,((l>1?y+1:w[0])-t)*SH];},
+  by:(x,y)=>[P.byte[0]+(x>>3)*30,P.byte[1]+y*RH,22,RH],dot:(x,y)=>[P.tv[0]+x*RH,P.tv[1]+y*RH,RH,RH],sm:(x,y)=>[P.set[0]+(144+x)*P.set[2]/320,P.set[1]+(96+y)*P.set[2]/320,P.set[2]/320,P.set[2]/320]};
+function draw(){
+  g.setTransform(sc*dpr,0,0,sc*dpr,0,0);g.clearRect(0,0,P.w,P.h);const lit=S.on&&S.sw<=0;
+  // cloth
+  clothTo(S.K);const[cx,cy]=P.cloth;g.fillStyle='#e2d9c5';g.fillRect(cx,cy,W*SW,R*SH);g.drawImage(bakeF,cx,cy-4,W*SW,R*SH+8);
+  const[bx,by]=P.back,bh=(R+2)*SH-86;g.save();g.beginPath();g.rect(bx,by,W*SW,bh);g.clip();g.fillStyle='#e2d9c5';g.fillRect(bx,by,W*SW,bh);g.drawImage(bakeB,bx,by-4-P.bo,W*SW,(R+2)*SH+8);g.restore();
+  if(S.K<N){const k=Math.floor(S.K),f=S.K-k,L=k%2==0,row=cards[k][2],e=L?f*W:W-f*W;for(let n=0;n<W;n++)if(cards[k][1][n]=='#'&&(L?n+.5<e:n+.5>e)){const i=cloth[0][n].findIndex(q=>q[1]==k),[b,t]=where[n][i];g.fillStyle='#1c1a22';g.fillRect(cx+n*SW,cy+t*SH,SW,(b-t)*SH);vee(cx+n*SW,g,cy+b*SH,cy+t*SH,SW,WOOL[cards[k][0]],n,k);}
+    g.fillStyle='#4a4650';g.beginPath();g.roundRect(cx+e*SW-13,cy+row*SH-9,26,8,2);g.fill();g.strokeStyle=`rgb(${WOOL[cards[k][0]]})`;g.lineWidth=2.2;g.beginPath();g.moveTo(cx+e*SW,cy+row*SH-3);g.lineTo(cx+e*SW,Math.max(cy-14,cy+row*SH-70));g.stroke();}
+  // cards
+  const[kx,ky]=P.card;g.drawImage(cb,kx,ky,W*CP+36,R*RH+2);if(S.K<N){const[y,h]=cardY(Math.floor(S.K));g.strokeStyle=RED;g.lineWidth=1.6;g.strokeRect(kx+8,ky+y-.6,W*CP+24,h+1.2);}
+  // paper
+  g.drawImage(paper,P.chart[0]-1,P.chart[1]-1,W*RH+2,R*RH+2);
+  // bytes
+  g.font='9.6px ui-monospace,"DejaVu Sans Mono",Menlo,monospace';g.textBaseline='middle';const b=S.fr%211>=202?D.shut:D.bits;for(let y=0;y<R;y++)for(let i=0;i<4;i++){const v=b[y*4+i];g.fillStyle=lit?(v==D.bits[y*4+i]?INK:RED):'#c9c0ac';g.fillText(lit?v.toString(16).toUpperCase().padStart(2,'0'):'··',P.byte[0]+i*30+4,P.byte[1]+y*RH+RH/2+.5);}
+  for(let y=0;y<6;y++){g.strokeStyle='rgba(40,86,120,.55)';g.lineWidth=1;g.beginPath();g.moveTo(P.byte[0]+126,P.byte[1]+y*88+5);g.lineTo(P.byte[0]+130,P.byte[1]+y*88+5);g.lineTo(P.byte[0]+130,P.byte[1]+y*88+83);g.lineTo(P.byte[0]+126,P.byte[1]+y*88+83);g.stroke();for(let i=0;i<4;i++){const a=D.att[y*4+i],X=P.byte[0]+137+i*11,Y=P.byte[1]+y*88+39;g.fillStyle=lit?ZX[a>>3&7]:'#d9d0bc';g.fillRect(X,Y,10,10);g.fillStyle=lit?ZX[a&7]:'#d9d0bc';g.fillRect(X+3,Y+3,4,4);}}
+  // telly, close to, and all of it
+  const[tx,ty]=P.tv,sh=S.fr%211>=202;g.fillStyle='#17151b';g.beginPath();g.roundRect(tx-9,ty-9,W*RH+18,R*RH+18,12);g.fill();if(lit)g.drawImage(sh?tvS:tvO,tx,ty,W*RH,R*RH);else{g.fillStyle='#232028';g.fillRect(tx,ty,W*RH,R*RH);}
+  const[sx,sy,sw,shh]=P.set;g.fillStyle='#2d2932';g.beginPath();g.roundRect(sx-14,sy-14,sw+52,shh+28,12);g.fill();g.fillStyle='#17151b';g.beginPath();g.roundRect(sx-5,sy-5,sw+10,shh+10,14);g.fill();g.save();g.beginPath();g.roundRect(sx,sy,sw,shh,12);g.clip();g.fillStyle=lit?ZX[5]:'#232028';g.fillRect(sx,sy,sw,shh);
+  if(lit){g.imageSmoothingEnabled=false;const z=sw/320;g.drawImage(sh?smS:smO,sx+144*z,sy+96*z,W*z,R*z);g.imageSmoothingEnabled=true;}else if(S.sw>0){const a=S.sw;g.fillStyle='#fff';g.globalAlpha=Math.min(1,a*1.6);const ww=a>.75?sw*(a-.75)*4:2+5*a;g.fillRect(sx+sw/2-ww/2,sy+shh/2-1.5*a-.5,ww,1+3*a);g.globalAlpha=1;}g.restore();
+  P.knob=[sx+sw+18,sy+shh-24];g.fillStyle='#8d8892';g.beginPath();g.arc(...P.knob,8,0,7);g.fill();g.strokeStyle='#2d2932';g.lineWidth=2.4;g.beginPath();g.moveTo(...P.knob);const an=S.on?-Math.PI/2:-Math.PI*1.05;g.lineTo(P.knob[0]+7*Math.cos(an),P.knob[1]+7*Math.sin(an));g.stroke();
+  if(!S.hide)trace(lit);
+}
+const mid=r=>[r[0]+r[2]/2,r[1]+r[3]/2];
+function ring(r,m=1.6,w=2){g.lineWidth=w+2;g.strokeStyle='rgba(255,252,244,.85)';g.strokeRect(r[0]-m,r[1]-m,r[2]+2*m,r[3]+2*m);g.lineWidth=w;g.strokeStyle=RED;g.strokeRect(r[0]-m,r[1]-m,r[2]+2*m,r[3]+2*m);}
+function line(a,b,dash){for(const[c,w]of[['rgba(255,252,244,.8)',3.4],[RED,1.5]]){g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash?[4,4]:[]);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();}g.setLineDash([]);}
+function trace(lit){const{x,y}=S,s=pos.sq(x,y),ks=byRow[y],m=metal(y,x),t=pos.st(x,y),done=ks.every(k=>k<S.K),W_=P.row;
+  const down=(edge,to,out)=>{const a=mid(s),e=mid(to);line([edge<P.w/2?s[0]:s[0]+RH,a[1]],[edge,a[1]]);line([edge,a[1]],[edge,e[1]]);line([edge,e[1]],[out,e[1]]);};       // on a phone it goes round the words
+  for(const k of m){const c=pos.card(k,x);if(W_)line([s[0],mid(s)[1]],[c[0]+CP,mid(c)[1]]);else down(14,c,c[0]);if(done)line(W_?[c[0],mid(c)[1]]:mid(c),W_?[t[0]+t[2],mid(t)[1]]:mid(t));}
+  if(!m.length&&done)line([s[0],mid(s)[1]],mid(t),1);
+  for(const k of ks){const c=pos.card(k,x),on=cards[k][1][x]=='#';if(on)ring(c,1.2,1.8);else{g.strokeStyle='#fff';g.lineWidth=1.3;g.strokeRect(c[0],c[1]+.4,c[2],c[3]-.8);}}
+  if(done)ring(t);
+  if(lit){const b=pos.by(x,y),d=pos.dot(x,y),o=pos.sm(x,y);if(W_)line([s[0]+RH,mid(s)[1]],[b[0]+1,mid(b)[1]]);else down(787,b,b[0]+21);line(W_?[b[0]+21,mid(b)[1]]:mid(b),W_?[d[0],mid(d)[1]]:mid(d));ring([b[0]+1,b[1]+.5,20,10],.6,1.6);ring(d);line([d[0]+RH/2,d[1]+RH+1.6],mid(o));}
+  ring(s);}
+// ---- words
+const fmt=n=>Math.floor(n).toLocaleString('en-GB');let last='';
+function words(){const{x,y}=S,key=[x,y,S.on,S.K>=N,S.msg].join()+cards.map(c=>c[1][x]).join('').length+byRow[y].map(k=>cards[k][1][x]).join('');if(key==last)return;last=key;
+  const ks=byRow[y],m=metal(y,x),n=x+1,want=D.chart[y][x];let a=`<p>Needle ${n}, row ${R-y}.</p>`;
+  a+=ks.map(k=>{const on=cards[k][1][x]=='#';return`<p>Card ${k+1}, ${NAME[cards[k][0]].toLowerCase()} wool. ${on?'<b>Metal.</b> The needle’s pushed, and it knits.':'A hole. It waits.'}</p>`;}).join('');
+  if(m.length>1)a+=`<p><b>It’s knitted twice.</b> Somebody never cut the hole. So cut it: press on the card.</p>`;
+  if(!m.length)a+=`<p><b>Nobody knits.</b> It holds on to the stitch from the row before, and that gets long. You can’t put metal back. It wants a new card.</p>`;
+  if(S.msg)a+=`<p><b>${S.msg}</b></p>`;$('#L').innerHTML=a;
+  const i=y*4+(x>>3),v=D.bits[i],on=v>>(7-(x&7))&1,at=D.att[(y>>3)*4+(x>>3)],ad=0x4000|((72+y&192)<<5)|((y&7)<<8)|((72+y&56)<<2)|14+(x>>3),ts=14336+(72+y)*224+(112+x)/2;
+  $('#R').innerHTML=S.on?`<p>Line ${y+1}, dot ${n}.</p><p>${v.toString(16).toUpperCase().padStart(2,'0')}, kept at ${ad}. In ones and noughts that’s ${[...v.toString(2).padStart(8,'0')].map((c,j)=>j==(x&7)?`<b>${c}</b>`:c).join('')}.</p><p>A ${on?'one, so it’s ink. The ink in this square’s '+ZN[at&7]:'nought, so it’s paper. The paper in this square’s '+ZN[at>>3&7]}.</p><p>It gets here ${(ts/3500).toFixed(1)} thousandths of a second into the picture.</p>`:`<p>There’s nothing there.</p><p>Where he was kept has gone as well.</p>`;}
+let lc='';function counts(){const a=!S.on?'Off.':`Drawn ${fmt(S.count)} times.`,b=S.K>=N?S.again?'Knitted once, and some of him again.':'Knitted once.':`Card ${Math.floor(S.K)+1} of ${N}.`;if(a+b!=lc){lc=a+b;$('#nt').textContent=a;$('#nw').textContent=b;}}
+// ---- time. A stroke's two seconds or so, really. Here it's a lot quicker, and the telly's count goes quicker with it, so the two are fair
+const STROKE=2;
+function step(dt,speed=12){if(S.K<N){const d=Math.min(N-S.K,dt*speed/STROKE);S.K+=d;if(S.on){S.count+=d*STROKE*50;}if(S.K>=N){S.K=N;}}else if(S.on)S.count+=dt*50;if(S.on)S.fr+=dt*50;if(S.sw>0)S.sw=Math.max(0,S.sw-dt*1.1);}
+function off(){S.on=1-S.on;S.sw=S.on?0:1;S.count=0;S.fr=0;last='';}
+function punch(k,x){if(cards[k][1][x]!='#')return;cards[k][1][x]='.';lay();drawCards();bakeF=null;const right=k==D.right[0]&&x==D.right[1];S.msg=right?'That’s it. One hole. Pull it back, and off she goes again.':'';if(S.K>k)S.again=1;S.K=Math.min(S.K,k);last='';if(q.has('still'))S.K=N;}
+function hit(e){const r=C.getBoundingClientRect(),X=(e.clientX-r.left)/sc,Y=(e.clientY-r.top)/sc,inn=(o,w,h)=>X>=o[0]&&Y>=o[1]&&X<o[0]+w&&Y<o[1]+h;let a;
+  if(P.knob&&Math.hypot(X-P.knob[0],Y-P.knob[1])<24||inn(P.set,P.set[2],P.set[3]))return{knob:1};
+  if(inn(P.chart,W*RH,R*RH))a=[(X-P.chart[0])/RH,(Y-P.chart[1])/RH];else if(inn(P.tv,W*RH,R*RH))a=[(X-P.tv[0])/RH,(Y-P.tv[1])/RH];else if(inn(P.cloth,W*SW,R*SH))a=[(X-P.cloth[0])/SW,(Y-P.cloth[1])/SH];
+  else if(inn([P.byte[0],P.byte[1]],120,R*RH)){const i=Math.floor((X-P.byte[0])/30);a=[i*8+Math.min(7,Math.max(0,(X-P.byte[0]-i*30-3)/2.4)),(Y-P.byte[1])/RH];}
+  else if(inn([P.card[0]+14,P.card[1]],W*CP,R*RH)){const y=(Y-P.card[1])/RH,r=byRow[Math.floor(y)];return{x:Math.floor((X-P.card[0]-14)/CP),y:Math.floor(y),k:r[r.length-1-Math.floor((y%1)*r.length)]};}
+  return a?{x:Math.floor(a[0]),y:Math.floor(a[1])}:null;}
+let touchAt=null;const go=h=>{if(h&&h.x!=null&&(h.x!=S.x||h.y!=S.y)){S.x=h.x;S.y=h.y;S.msg='';}};
+C.addEventListener('pointermove',e=>{const h=hit(e);if(touchAt&&e.pointerType!='mouse')return;C.style.cursor=h?h.knob?'pointer':'crosshair':'default';go(h);});
+C.addEventListener('pointerdown',e=>{const h=hit(e);if(!h)return;touchAt=null;if(h.k!=null&&e.pointerType!='mouse'&&Math.abs(h.x-S.x)<5&&Math.abs(h.y-S.y)<3){const m=metal(S.y,S.x);if(m.length)touchAt=[m.includes(D.right[0])&&S.x==D.right[1]?D.right[0]:m[m.length-1],S.x];return;}   // a finger's fatter than a hole
+  if(h.k!=null&&e.pointerType=='mouse')touchAt=[h.k,h.x];go(h);});
+C.addEventListener('click',e=>{const h=hit(e);if(!h)return;if(h.knob)off();else if(touchAt)punch(...touchAt);touchAt=null;});
+C.addEventListener('keydown',e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(d){go({x:Math.min(W-1,Math.max(0,S.x+d[0])),y:Math.min(R-1,Math.max(0,S.y+d[1]))});e.preventDefault();}else if(e.key=='Enter'){const m=metal(S.y,S.x);if(m.length)punch(m.includes(D.right[0])&&S.x==D.right[1]?D.right[0]:m[m.length-1],S.x);}else if(e.key=='o'||e.key=='O')off();});
+// ---- sizes
+function put(id,x,y,w){const e=$(id),f=parseFloat(getComputedStyle(e).fontSize);Object.assign(e.style,{left:x*sc+'px',right:'auto',top:y*sc+'px',width:w?w*sc+'px':'auto'});}
+function size(){const vw=document.documentElement.clientWidth;wide=vw;P=vw<1400?plan(vw):{...WIDE};sc=vw/P.w;if(P.name=='wide')sc=Math.min(sc,1.35);dpr=Math.min(3,+q.get('dpr')||devicePixelRatio||1);const a=$('#all');a.style.width=P.w*sc+'px';a.style.height=P.h*sc+'px';a.style.fontSize=P.f*sc+'px';C.width=Math.round(P.w*sc*dpr);C.height=Math.round(P.h*sc*dpr);BS=Math.min(4,Math.max(1.5,sc*dpr*1.3));
+  for(const k in LAB)$(k).textContent=LAB[k][P.name=='wide'?0:P.name=='mid'?1:2];P.bo=60;const u=P.f*1.42,bh=(R+2)*SH-86;
+  put('#h',P.s[0]-1,10);put('#s',...P.s);put('#lw',P.cloth[0],P.cloth[1]-u,W*SW);put('#lk',P.card[0]+10,P.card[1]-u,240);put('#lp',P.chart[0],P.chart[1]-u,W*RH);put('#lb',P.byte[0]+3,P.byte[1]-u,200);put('#lt',P.tv[0]-8,P.tv[1]-u-9,392);
+  put('#lr',P.back[0],P.back[1]-u,W*SW);put('#nw',P.back[0],P.back[1]+bh+6,W*SW);put('#nt',P.set[0]-12,P.set[1]+P.set[3]+16);if(P.name!='wide')Object.assign($('#nt').style,{left:'auto',right:(P.w-P.set[0]-P.set[2]-38)*sc+'px'});put('#L',...P.L);put('#R',...P.R);
+  lay();paper=chart();tvO=dots(D.bits,0,1);tvS=dots(D.shut,0,1);smO=dots(D.bits);smS=dots(D.shut);drawCards();bakeF=null;last=lc='';words();counts();}
+$('#s').textContent=LEAD;if(inside)$('#h').hidden=true;
+// the most there ever is to say, so there's room for it
+const LONG=[[['63','64','65'].map((n,i)=>`<p>Card ${n}, ${['black','blue','yellow'][i]} wool. ${i<2?'A hole. It waits.':'<b>Metal.</b> The needle’s pushed, and it knits.'}</p>`).join('')].flatMap(c=>[`<p>Needle 13, row 31.</p>${c}<p><b>Nobody knits.</b> It holds on to the stitch from the row before, and that gets long. You can’t put metal back. It wants a new card.</p>`]),['<p>Line 18, dot 13.</p><p>93, kept at 18799. In ones and noughts that’s 10010011.</p><p>A nought, so it’s paper. The paper in this square’s yellow.</p><p>It gets here 19.8 thousandths of a second into the picture.</p>']];
+const LAB={'#lw':['In wool, from the bottom up','In wool, going up','In wool, going up'],'#lr':['The back. His eyes go right across','The back','The back'],'#lk':['100 cards','100 cards','100 cards'],'#lp':['On paper. A ring’s yellow, blank’s blue','On paper','On paper'],'#lb':['216 numbers','216 numbers','216 numbers'],'#lt':['On a telly, from the top down','On a telly, going down','On a telly']};
+if(!q.has('still')&&!matchMedia('(prefers-reduced-motion:reduce)').matches)S.K=0;else S.count=10000;
+let then=0;function tick(t){const dt=Math.min(.1,(t-then)/1000||0);then=t;step(dt);words();counts();draw();requestAnimationFrame(tick);}
+let wide=0;addEventListener('resize',()=>{if(document.documentElement.clientWidth!=wide){size();draw();}});size();draw();
+// on somebody's wall it asks for just the room it takes
+if(inside&&location.protocol!='file:')new ResizeObserver(()=>{try{frameElement.style.minHeight='';}catch(e){}parent.postMessage({tall:Math.ceil($('#all').getBoundingClientRect().height)},location.origin);}).observe($('#all'));
+window.one={S,D,cards,cloth:()=>cloth,step,draw,words,counts,size,punch,off,where:()=>where,P:()=>P,hit};
+if(!q.has('film'))requestAnimationFrame(tick);
+
+</script></body></html>

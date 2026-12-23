@@ -9,11 +9,11 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 ## What's here
 
 - [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
-- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker
-- [Try it](#try-it): Lazy soap, Stir the cat, A penny lick, Turn it over, It just closes, Come back, Just the feet, Your arm isn't long enough, Did it push it?, Feet this way, One tick of cat, Eating the ship, One candle, It isn't black
+- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, Where a tape goes, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker
+- [Try it](#try-it): Lazy soap, Stir the cat, A penny lick, Turn it over, It just closes, Come back, Just the feet, Your arm isn't long enough, My side of the desk, It isn't black, Did it push it?, Feet this way, One tick of cat, Eating the ship, One candle, What the telly does to a dot
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
-- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
-- [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
+- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, One square, one stitch, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
+- [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, How a sprite gets into a magazine, Where've you been?, The lorry waits, I shall expect you
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
@@ -153,6 +153,14 @@ There's a tune on this record, and it's going round far too slowly. Speed it up 
 
 [Turn it](https://danielvaughan.com/joos-portfolio/play/till-its-a-tune.html).
 
+### Where a tape goes
+
+![Eight pen and wash pictures with one red line going through all of them: Derek in a maroon jumper signing a sheet beside a Spectrum, a big tape machine, a box with a heap of tape in it and twelve pairs of reels, a man checking tapes, a machine that cuts and winds, a belt with boxes on it, a lorry waiting for a lollipop lady, and a bedroom floor with a telly](pictures/where-a-tape-goes.png)
+
+It's 1987, and there's a lorry on a Spectrum. It goes down a wire and on to a tape, and you go with it. Follow the red line, from Derek at his desk all the way to somebody's bedroom floor. Then press Play, and see if it got there. Put the sound on. It's the real noise, only quieter. The pictures of the works go by what a magazine saw at some real ones. Northern Tape Services is made up. I don't say who copied ours, because I don't know.
+
+[Follow the red line](https://danielvaughan.com/joos-portfolio/play/where-a-tape-goes.html).
+
 ### There's no tune on it
 
 ![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
@@ -261,6 +269,22 @@ A page that gets smaller all the way down, and a lump of glass to read it with. 
 
 [Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
 
+### My side of the desk
+
+![A desk from the front. A drawing board with a round-eyed owl on squared paper, her wings filled in darker and eight numbers beside them, and two small owls taped to the edge. Next to it there's a telly with the owl on it, a Spectrum, a tape recorder, a pencil, a rubber and a ruler](pictures/my-side-of-the-desk.png)
+
+There's an owl with her wings up, and an owl with her wings down. You do the one in between. It's a pencil, and then it's sums, and then you type it in and see if she flies. Then put her on a tape. It wants a few minutes, and some of that's only waiting. It's got a Spectrum's real insides in it, so it's as slow as one. It whistles when you save, and there's a Hush.
+
+[Draw one](https://danielvaughan.com/joos-portfolio/play/my-side-of-the-desk.html).
+
+### It isn't black
+
+![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
+
+Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
+
+[See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
+
 ### Did it push it?
 
 ![A green cloth with a red ball that has just rolled up against a white one](pictures/did-it-push-it.png)
@@ -301,13 +325,13 @@ Three people making lace in the dark, and they've only got one candle. Move the 
 
 [Move the bottles](https://danielvaughan.com/joos-portfolio/play/one-candle.html).
 
-### It isn't black
+### What the telly does to a dot
 
-![Six dark pictures. Misty blue stripes, a yellow ring, pale circles coming out of each other, green moss, purple zigzags with yellow spots, and red dust](pictures/eyes-shut.png)
+![Three pictures of a telly, closer each time: a tiny white owl with one stray dot near her, then the dot, in red, green and blue stripes, then the stripes, as tall as the picture, with thin black lines across. Underneath are six little pictures of how it got like that, starting with one square in pencil](pictures/what-the-telly-does.png)
 
-Shut your eyes. What's there? Here's what some other people said. The last one's empty, and it's yours. They left words, mostly, so I've drawn the words. If they didn't say what colour, it's mine. It's all slow and nothing flashes.
+There's an owl of mine on a telly, and one dot's wrong. Go in after it. Then keep going. It's worked out. It isn't a photograph. The glass has been checked against real ones, and the lead and the colour haven't.
 
-[See what they saw](https://danielvaughan.com/joos-portfolio/play/eyes-shut.html).
+[Go in](https://danielvaughan.com/joos-portfolio/play/what-the-telly-does.html).
 
 ## Come back tomorrow
 
@@ -393,7 +417,7 @@ I knitted this, and it went in the window on the twentieth of December. They wer
 
 ## Patterns
 
-Shapes that fit, and threads that cross. There's one to cut out.
+Shapes that fit, and threads that cross. There's one to cut out, and one that's got a mistake in it.
 
 ### Eight perfect shuffles
 
@@ -454,6 +478,14 @@ Fold it in half, fold it up like a fan, and cut once, dead straight. Open it and
 Lacemakers had things drilled in the bone, in little dots. Somebody really had this one. Roll it, and you get a line at a time. Then write one for somebody and send it, and they've got to roll it out of its paper to find out. All mine are real, and they're spelt how they're spelt. A real one's about as fat as a pencil, so there's a page to cut out and put round one. What you write stays in the link. I never see it.
 
 [Roll it](https://danielvaughan.com/joos-portfolio/play/say-it-on-a-bobbin.html), [get the page to print](play/say-it-on-a-bobbin.pdf).
+
+### One square, one stitch
+
+![The same black cat with yellow eyes five times in a row: knitted in blue and black, as a stack of grey steel cards full of holes, in pencil on squared paper, as four columns of numbers, and on a telly. A red line joins one square of his eye in all five](pictures/one-square-one-stitch.png)
+
+One black cat, on squared paper. Go left, and he's a hundred cards with holes in, and then he's wool. Go right, and he's numbers, and then he's on a telly. Touch any square and follow it both ways. There's one stitch wrong, and it isn't the drawing. It's how the machines did it, worked out. Nobody's knitted him. With a keyboard it's the arrow keys. The tape's only the telly half of him, and he's got it to himself.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-square-one-stitch), [follow a square](https://danielvaughan.com/joos-portfolio/play/one-square-one-stitch.html), [get the tape](tapes/one-square-one-stitch.tap).
 
 ### The snow was birds
 
@@ -586,6 +618,12 @@ An apple only goes red where the sun gets to it. So if you stick a bit of paper 
 You get a partridge every day, in the song. That's twelve. And they don't like heights. Perdix invented the saw, and then he got turned into a partridge. It's in Ovid. The rest of it's me.
 
 [Start at the first day](https://danielvaughan.com/joos-portfolio/play/partridge.html).
+
+### How a sprite gets into a magazine
+
+![Two pages laid out on a board with pale blue lines. The same little owl's on it over and over. She's in pencil on squared paper with one extra square near her, then in red, green and blue stripes on a telly, then white and soft in a photograph, then as four black and white films made of dots. On the right there's a magazine page with a tiny owl on it, and a big round glass showing her made of coloured dots. Underneath she's printed three sizes, smaller each time, in colour and in black](pictures/how-a-sprite-gets-into-a-magazine.png)
+
+It's an owl, and there's one square that shouldn't be there. Follow the pair of them off my paper, on to a telly, through a camera and four films and four inks, and on to a page. Then go back and keep your eye on the square. INK & PAPER's made up. The printing isn't: I measured the dots off a real magazine. It's all drawn, so there's no photographs in it. It's got little things in, so see it big.
 
 ### Where've you been?
 
@@ -897,3 +935,4 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `one-speaker.tap` | `b1c787f679aeb31c649409200407a86309c818e0ef39d389d9ae342311f66473` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
+| `one-square-one-stitch.tap` | `454a3f890c372368999214ee212e488df5b3bb0d619c74aaed8d3521c4b2d429` |
