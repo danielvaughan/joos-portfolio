@@ -491,7 +491,7 @@ A floor with no right way up, whichever door you come in by. They were going to 
 
 ## Look
 
-Pictures, and some little films. The geese go when you touch them, the folding screen opens up, and the lamp and the sun are yours to move.
+Pictures, and some little films. The geese go when you touch them, the folding screen opens up, and the lamp, the sun and the cup are yours to move.
 
 ### Where do they go?
 
@@ -543,9 +543,11 @@ You know the carol. It was a dance first, in 1589, and the book had your feet wr
 
 ### Just the cup
 
-![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. Two arms in a red jumper come down from the top, holding a green cup of tea, and the cup is the right way up with the steam going up](pictures/just-the-cup.png)
+![A kitchen, completely upside down, with the tiled floor across the top, a black cat hanging from its chair and a lamp standing on its wire. There's a green cup of tea on the table, and that's upside down as well, with the steam going down. Two hands are coming in from the top, and they're yours](pictures/just-the-cup.png)
 
-Some people wore glasses that turned the whole world over, for weeks. On about the fifth day they picked something up, and it came the right way round. Just that. Innsbruck, in the 1940s. Some other people tried it in 1999 and it never happened to them.
+There's glasses that turn the whole world over, and people have kept them on for weeks. You've got some on now. Pick the cup up. If you reach for it yourself, your hands go the wrong way. That's the glasses. The button does it for you. When you've had a go, let somebody else.
+
+[Pick the cup up](https://danielvaughan.com/joos-portfolio/play/just-the-cup.html).
 
 ### What's on?
 
