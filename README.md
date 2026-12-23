@@ -435,7 +435,7 @@ It's a paper chain. Everything on it turns into the next thing, and it ends up w
 
 ![On the left, one long thread laid out in lines, with bits of brown, yellow, blue and cream on it. On the right, the same thread knitted up, and it's a brown cat with yellow eyes and a blue collar](pictures/in-the-wool.png)
 
-It's one long thread with bits of colour on. Change how many stitches you knit in a row. There's a cat in there, if you get the number right. 1,840 stitches, and it's the same wool every time. I used to do jumper patterns for a living and I never thought of it.
+It's one long thread with bits of colour on. Change how many stitches you knit in a row. There's a cat in there, if you get the number right. Then do it a bit wrong, like a real person would. 1,840 stitches, and it's the same wool every time. When it's by hand, there's a ring on the wool where every row ought to end. Hold a button down and it keeps going.
 
 [Find the cat](https://danielvaughan.com/joos-portfolio/play/in-the-wool.html).
 
