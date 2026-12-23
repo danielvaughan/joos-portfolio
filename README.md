@@ -14,7 +14,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
 - [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
-- [Round our way](#round-our-way): My side of the desk, The river under the road, Where a tape goes, Whose job was the noughts?, What the telly does to a dot, The glass roof, One square, one stitch, How a sprite gets into a magazine
+- [Round our way](#round-our-way): My side of the desk, The river under the road, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where a tape goes, One square, one stitch, The glass roof, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
@@ -612,7 +612,7 @@ A party. Everything's ready, and the door's open. A real Spectrum screen: two co
 
 ## Round our way
 
-My desk, my job and our bit of Manchester, and what's behind them.
+My desk, my job, what I like and our bit of Manchester, and what's behind them.
 
 ### My side of the desk
 
@@ -630,21 +630,27 @@ There's a river under Manchester, and it's called Shooter's Brook. I followed it
 
 [Walk along it](https://danielvaughan.com/joos-portfolio/play/the-river-under-the-road.html).
 
-### Where a tape goes
+### If you'd rung us up
 
-![Eight pen and wash pictures with one red line going through all of them: Derek in a maroon jumper signing a sheet beside a Spectrum, a big tape machine, a box with a heap of tape in it and twelve pairs of reels, a man checking tapes, a machine that cuts and winds, a belt with boxes on it, a lorry waiting for a lollipop lady, and a bedroom floor with a telly](pictures/where-a-tape-goes.png)
+![Six pen and wash pictures. The inside of a red phone box, with a telephone and a card that says Ring us up. A tall switch with a brass arm that's gone right up. Nine little arms on dials with a number under each. Two more switches and four more dials. Three switches side by side, with a red wire coming off the last one. And Mo at her desk on the telephone, saying What's next on the board, with a dark cat asleep in a bed beside her. Underneath there are five rows of little black lines, one for every click, and the number gets said three times over, a bit later each time](pictures/if-youd-rung-us-up.png)
 
-It's 1987, and there's a lorry on a Spectrum. It goes down a wire and on to a tape, and you go with it. Follow the red line, from Derek at his desk all the way to somebody's bedroom floor. Then press Play, and see if it got there. Put the sound on. It's the real noise, only quieter. The pictures of the works go by what a magazine saw at some real ones. Northern Tape Services is made up. I don't say who copied ours, because I don't know.
+It's 1987. You're in a phone box, it's getting dark, and you've got 10p. Our number's on the card. Ring us up, and see who's in. And when you've put it down, don't go away. Put the sound on. It can't ring anybody. The number's one they keep for plays and the telly, so it isn't anybody's. There's no noise till you press. I don't know what our exchange still had in it by 1987, so that bit's a guess, and it says which bit.
 
-[Follow the red line](https://danielvaughan.com/joos-portfolio/play/where-a-tape-goes.html).
+[Ring us up](https://danielvaughan.com/joos-portfolio/play/if-youd-rung-us-up.html).
 
 ### Whose job was the noughts?
 
-![A tall dark house at night with thirteen floors of windows, and the hours along the bottom from eight at night to nearly ten in the morning. Most of the windows are black. A few floors have orange curtains with the shape of somebody behind them: a nurse by a bed, a nurse by a tiny cot, a man loading a train. Only the bottom floor has its lights properly on, with a man moving boxes of fruit. Along the roof there's somebody every hour, looking up](pictures/whose-job-was-the-noughts.png)
+![A tall dark house at night with thirteen floors of windows, and the hours along the bottom from eight at night to nearly ten in the morning. Most of the windows are black. A few floors have orange curtains with the shape of somebody behind them: a nurse by a bed, a nurse by a tiny cot, a man loading a train, somebody driving a bus one way and then the other. Only the bottom floor has its lights properly on, with a man moving boxes of fruit. Along the roof there's somebody every hour, looking up](pictures/whose-job-was-the-noughts.png)
 
-It's three in the morning, in Manchester, on the longest night of 1987. Who's up? Every floor's a job and every window's half an hour, and a light only goes on if somebody's said what hours they did. The house is made up, and so's everybody in it. Dark means nobody's told me. It doesn't mean nobody was up. The market's the only one where I know the hours go right past 1987. The curtains are another year, or I've worked it out.
+It's three in the morning, in Manchester, on the longest night of 1987. Who's up? Every floor's a job and every window's half an hour, and a light only goes on if somebody's said what hours they did. The house is made up, and so's everybody in it. Dark means nobody's told me. It doesn't mean nobody was up. The market's the only one where I know the hours go right past 1987. The curtains are another year, or I've worked it out, or there's only one line about it.
 
 [Get the page to print](play/whose-job-was-the-noughts.pdf).
+
+### Who ruled the squares?
+
+![At the top's a drawing of a wooden machine like a loom. A woman's feeding paper in at one end, with her knitting in a bag by her feet. A man with purple hands is wetting a row of brass pens in the middle. The paper goes under the pens, round a roller, back underneath and out into a box, with blue lines on it. A circle shows four of the pens close to. Under that there are ten squares very big, and none of them's quite square. Then there are two charts in blue and orange, with a row for every page. In the first, for the squares, the stripes go all the way down, so the same lines are wrong on every page. In the second, for the plain lines, the stripes swap over every eight or nine rows. It says: so I think the squares are printed](pictures/who-ruled-the-squares.png)
+
+There's an old notebook with squares on one side and lines on the other. Who put them there? Here's a machine that did lines, going. Then here's every line in the book, and how far out it is. Go down the stripes, and then do the ones next door. I measured photographs of one notebook, from 1949. It isn't knitting paper. Nobody's said how it was made, so printed is only what I think. The two people are nobody.
 
 ### What the telly does to a dot
 
@@ -654,13 +660,19 @@ There's an owl of mine on a telly, and one dot's wrong. Go in after it. Then kee
 
 [Go in](https://danielvaughan.com/joos-portfolio/play/what-the-telly-does.html).
 
-### The glass roof
+### You can only score if you're serving
 
-![A long slate roof from straight above, with a strip of glass down the middle that you can see through. From the left: a map with water tanks, a map with a lavatory, boxes of fish and a notebook, two lads working under lamps in the dark, a daytime market with fish and birds hung up, two people buying a chicken, an empty floor with paper and cats, and a cafe with a red floor and people at round tables](pictures/the-glass-roof.png)
+![At the top's a sports hall from high up. Six women in orange and navy hoops are on the left of a volleyball net and one's about to serve. Six in plain green are waiting for it. There's a referee in white on a stand, three people on a bench, somebody with a big pencil keeping the score, 14 to 9, and a caretaker and two people with badminton rackets waiting by the door. Under it are two rows of marks, one for each rally. The 1987 row's 85 long and mostly empty, because only 32 of them scored, and the plain ones win it 17 to 15. The later row's the same rallies, and it's 47 long and every one's full, and the hoops win 25 to 22. Under those are a thousand sets, a dot each, two ways. In 1987 the dots are in a long low heap, from about 30 rallies to over 110. Later on they're in a tall narrow one, mostly 39 to 54](pictures/you-can-only-score-if-youre-serving.png)
 
-It's out of my window. It's the Craft Village now, and it's enormous, and I wanted to know what it was for. So this is straight down through it, and it's a different year under every bit. Pull it along, or press a year. If the glass is clean, somebody took a photograph of what was there, or wrote it down. If it's dirty, nobody did. Who stood where, and what they'd got on, I made up.
+It's 14–9, and the hoops have only got to get one more. It's 1987, so you don't get a point unless you're serving. Then go down a bit. It's the very same rallies, counted the old way and then the new way. The match is made up, and so's everybody in it. How quick it goes, and how often the ones serving win it, is from the Olympics in 1984. I couldn't find anybody who'd counted an English league.
 
-[Press a year](https://danielvaughan.com/joos-portfolio/play/the-glass-roof.html).
+### Where a tape goes
+
+![Eight pen and wash pictures with one red line going through all of them: Derek in a maroon jumper signing a sheet beside a Spectrum, a big tape machine, a box with a heap of tape in it and twelve pairs of reels, a man checking tapes, a machine that cuts and winds, a belt with boxes on it, a lorry waiting for a lollipop lady, and a bedroom floor with a telly](pictures/where-a-tape-goes.png)
+
+It's 1987, and there's a lorry on a Spectrum. It goes down a wire and on to a tape, and you go with it. Follow the red line, from Derek at his desk all the way to somebody's bedroom floor. Then press Play, and see if it got there. Put the sound on. It's the real noise, only quieter. The pictures of the works go by what a magazine saw at some real ones. Northern Tape Services is made up. I don't say who copied ours, because I don't know.
+
+[Follow the red line](https://danielvaughan.com/joos-portfolio/play/where-a-tape-goes.html).
 
 ### One square, one stitch
 
@@ -669,6 +681,20 @@ It's out of my window. It's the Craft Village now, and it's enormous, and I want
 One black cat, on squared paper. Go left, and he's a hundred cards with holes in, and then he's wool. Go right, and he's numbers, and then he's on a telly. Touch any square and follow it both ways. There's one stitch wrong, and it isn't the drawing. It's how the machines did it, worked out. Nobody's knitted him. With a keyboard it's the arrow keys. The tape's only the telly half of him, and he's got it to himself.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?one-square-one-stitch), [follow a square](https://danielvaughan.com/joos-portfolio/play/one-square-one-stitch.html), [get the tape](tapes/one-square-one-stitch.tap).
+
+### The glass roof
+
+![A long slate roof from straight above, with a strip of glass down the middle that you can see through. From the left: a map with water tanks, a map with a lavatory, boxes of fish and a notebook, two lads working under lamps in the dark, a daytime market with fish and birds hung up, two people buying a chicken, an empty floor with paper and cats, and a cafe with a red floor and people at round tables](pictures/the-glass-roof.png)
+
+It's out of my window. It's the Craft Village now, and it's enormous, and I wanted to know what it was for. So this is straight down through it, and it's a different year under every bit. Pull it along, or press a year. If the glass is clean, somebody took a photograph of what was there, or wrote it down. If it's dirty, nobody did. Who stood where, and what they'd got on, I made up.
+
+[Press a year](https://danielvaughan.com/joos-portfolio/play/the-glass-roof.html).
+
+### Where a twelve-inch came from
+
+![At the top are five pen and wash pictures: a box with red tape being filled with records by a window full of tall buildings, an aeroplane over the sea, the box in a train with the parcels, the box in the back of a black taxi, and the box open on a shop counter with seven people's hands in the air. Under them are a seven-inch and a twelve-inch record, the right size against each other. The seven-inch is full, and the twelve-inch stops half way in. Next to those are three tall dark windows, a millimetre across. The first is a seven-inch, with five wiggling grooves nearly touching and a red one in the middle. The second's a twelve-inch at 45, with the same wiggles, no bigger, and only three of them, further apart. The third's a twelve-inch at 33, and it's five again, close together. It says that's the choice: louder, or longer](pictures/where-a-twelve-inch-came-from.png)
+
+A box of records goes from New York to a counter in Manchester, and everybody wants one. Then get really close and look in the groove. It's a millimetre across, and it's the same tune three times. The red one's now. It isn't a real record. It's Dez's theme, and I worked the groove out. The sleeves are made up. That it was a Saturday is one man remembering one shop.
 
 ### How a sprite gets into a magazine
 
