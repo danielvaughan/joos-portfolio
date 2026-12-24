@@ -9,12 +9,12 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 ## What's here
 
 - [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
-- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker
-- [Try it](#try-it): Lazy soap, Stir the cat, A penny lick, Turn it over, It just closes, Come back, Just the feet, Your arm isn't long enough, Did it push it?, Feet this way, One tick of cat, Eating the ship, One candle, It isn't black
+- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, Somebody else's words, There's no tune on it, Up or down?, Where do you breathe?, Nineteen, then look up, Frying, Dez's theme, on one speaker
+- [Try it](#try-it): Lazy soap, Stir the cat, Why's satin shiny?, A penny lick, Turn it over, It just closes, Eight wheels, Come back, Just the feet, Your arm isn't long enough, The bit before he jumps, Did it push it?, Feet this way, The one that wobbles, One tick of cat, Eating the ship, One candle, It isn't black
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
-- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
-- [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
-- [Round our way](#round-our-way): My side of the desk, The river under the road, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where a tape goes, One square, one stitch, The glass roof, Where a twelve-inch came from, How a sprite gets into a magazine
+- [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, One flower, three ways, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
+- [Look](#look): Ten to nine, Where do they go?, Bed twelve, Which way's up?, The feast of Saint Monday, Who washed my jeans, Somebody has to go first, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, One very strict pencil, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
+- [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
@@ -154,6 +154,14 @@ There's a tune on this record, and it's going round far too slowly. Speed it up 
 
 [Turn it](https://danielvaughan.com/joos-portfolio/play/till-its-a-tune.html).
 
+### Somebody else's words
+
+![At the top's a page of words for a song, in a book, that never changes. Under it are two rows of five little tellies, from three seconds before to two seconds in. In the first there's nothing till just before, and then once you're singing there's the words, with red filling them up. In the second there's three stars, then two, then one, and then the red starts. Underneath, a green satin jacket with big shoulders is on a peg marked December 1987, Manchester, between three labels: March 1982, Japan; early 1988, London; and December 1990, Stockport](pictures/somebody-elses-words.png)
+
+It's karaoke. How do you know when to sing? Here's three ways of telling you, and there's one more on the tape. Run it, sing, and press when you come in. The song's Dez's. It's quiet till you press 1, 2, 3 or 4. The button can't tell if you're really singing. I can't hear it, and nobody's listened to it yet, and it's never been on a real Spectrum. It wants the 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?somebody-elses-words), [get the tape](tapes/somebody-elses-words.tap).
+
 ### There's no tune on it
 
 ![A piece of music drawn in blocks, in two lines: teal chords, orange bass and white drums. Along the top of each line is an empty strip like a sheet of music, and somebody's put a few coloured notes in it. Underneath are five big coloured keys, 1 to 5](pictures/no-tune-on-it.png)
@@ -169,6 +177,14 @@ Dez did his bass and his chords and his drums, and he left the tune off. So you 
 There's somebody singing behind the curtain, two notes. Did it go up, or down? Say, and then get somebody else to have a go. Put the sound on. People really don't hear the same thing. You're not wrong.
 
 [Listen](https://danielvaughan.com/joos-portfolio/play/up-or-down.html).
+
+### Where do you breathe?
+
+![Ten lines of a song, one under another, with two blue bars under each. The top bar's how it's written: it starts fat, gets thinner through every line, and turns into red dots marked nothing left. The one under it stops early, has a tick for a breath, and never runs out. Twice, where two lines join up, it says no gap here. At the bottom there's a question for Dez, about one short word](pictures/where-do-you-breathe.png)
+
+Is there time to breathe in this song? The blue's the air you've got left. Run it, and hold the button while you sing. Let go when you breathe, and it draws your line under his. The song's Dez's. It's quiet till you press 1 or 2. How fast the air goes is a guess, from other people's lungs. I can't hear it, nobody's sung to it, and it's never been on a real Spectrum. It wants the 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?where-do-you-breathe), [get the tape](tapes/where-do-you-breathe.tap).
 
 ### Nineteen, then look up
 
@@ -214,6 +230,14 @@ Stir him till you can't see him. Then don't stop. And then try it with the cat o
 
 [Stir him](https://danielvaughan.com/joos-portfolio/play/stir-the-cat.html).
 
+### Why's satin shiny?
+
+![On dark green, two rows of three squares of green cloth, very close to. A lamp goes from overhead to halfway down. In the top row, plain weave, every little hump has a thin bright line on it in every square. In the bottom row, satin, the long threads are nearly all white when the lamp's overhead, and then the white gets smaller, till it's darker than the plain one. Underneath, two green sleeves on a Spectrum, one speckled and marked dull, and one with hard bright streaks and marked shiny](pictures/whys-satin-shiny.png)
+
+It's the same thread, woven two ways. Why does one shine? Move the lamp, and watch them both. Then turn the cloth round. It's all sums, off somebody's measurements of a real satin. They're good at which way, and bad at how much. The tape's two sleeves with the same number of green dots in, and it's never been on a real Spectrum.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?whys-satin-shiny), [move the lamp](https://danielvaughan.com/joos-portfolio/play/whys-satin-shiny.html), [get the tape](tapes/whys-satin-shiny.tap).
+
 ### A penny lick
 
 ![Two glasses of ice cream on a stall under a red and cream awning. They look exactly the same](pictures/penny-lick.png)
@@ -237,6 +261,14 @@ It's stones on a string. Hang Percy on it wherever you like, and turn it over. I
 It's how you draw a labyrinth, and you could do it on a beach. Start at any gap you like, and keep joining the next two. Then send somebody in. A labyrinth isn't a maze. You can't get lost in this one, you can only stop.
 
 [Draw one](https://danielvaughan.com/joos-portfolio/play/it-just-closes.html).
+
+### Eight wheels
+
+![A tan roller boot from underneath, through a glass floor, leaning over. Its four yellow wheels have turned so the axles point at the same place, and two blue lines curve away behind it. Under that there's one pair of wheels from the side with a sloping red line through the middle, and three pairs of white rings on a wooden floor, each half as wide as the last. Then fourteen people going round a rink, all sorts, with big white rings painted on it. Last there's a woman in a pink jumper leaning right over, with a close look at her skate, which hardly is](pictures/eight-wheels.png)
+
+How a roller skate turns, without a steering wheel. You lean, and round it goes. You're underneath, looking up through a glass floor. And somebody at the rink's going the wrong way round. I measured the drawings for a skate, and not a skate, so it's all about. The rink and the people are made up. On the tape it goes three times round by itself and then you lean it. It's never been on a real Spectrum.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?eight-wheels), [get the tape](tapes/eight-wheels.tap).
 
 ### Come back
 
@@ -262,6 +294,14 @@ A page that gets smaller all the way down, and a lump of glass to read it with. 
 
 [Push the glass about](https://danielvaughan.com/joos-portfolio/play/reading-stone.html).
 
+### The bit before he jumps
+
+![A page of blue squared paper. A black pom-pom with long legs, very big, five times: standing, his knees going, lower, right down with his knees by his ears, and in the air on the other side of a red line. Each lot of knees is seven squares, and a square's a fiftieth of a second. Under them a blue bar eleven squares long stops at the line, for how long it takes you to press. Below that there's a black Spectrum screen with rows of dashes, and every row down he bends his knees for longer. The dashes are late for 15 or less, and on the line for 21 or more](pictures/the-bit-before-he-jumps.png)
+
+How long should he bend his knees? He's in a computer game, and you press when he goes. Run it, and find out how much warning you want. Any key will do. It takes about three minutes, and it doesn't make a noise, because a noise would be another hint. The one who's had a go in the picture is made up. Nobody real's tried it yet, and it's never been on a real Spectrum.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-bit-before-he-jumps), [get the tape](tapes/the-bit-before-he-jumps.tap).
+
 ### Did it push it?
 
 ![A green cloth with a red ball that has just rolled up against a white one](pictures/did-it-push-it.png)
@@ -277,6 +317,14 @@ A red ball rolls up to a white one and the white one goes. Did the red one push 
 A shrimp keeps some sand in its head so it knows which way's down. These have got iron filings instead. You hold the magnet. Alois Kreidl did it with real ones in the 1890s. Mine are only drawn.
 
 [Hold the magnet](https://danielvaughan.com/joos-portfolio/play/feet-this-way.html).
+
+### The one that wobbles
+
+![Two pictures of the same sports hall, seen by somebody waiting for a volleyball serve. Two women in green in front of her have their backs to us, a net goes across, and at the far end somebody in orange and navy hoops has just hit the ball. In the left one a line of white balls gets bigger, up and over and down, and the seams go round and round. In the right one it goes off to the right and down low, and the seams hardly turn. Each has one ball in a red ring. Under them there's a green shape of her twice, with a dotted ring round where they were aimed. On the left the balls are in a short slanting row and three are yellow, because they're outside. On the right they're all over the place, and 33 are too far out](pictures/the-one-that-wobbles.png)
+
+Why's the still one so hard to get? Somebody's serving, and it's coming to you. One's spinning and one isn't. The red ring's when it's too late to start. It's sums. The wind tunnel had a newer ball in it than ours, and which way the seams shove it I made up. Nobody in it's anybody. The tape's the same thing from the side, and it's never been on a real Spectrum.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?the-one-that-wobbles), [get the tape](tapes/the-one-that-wobbles.tap).
 
 ### One tick of cat
 
@@ -412,6 +460,12 @@ Type a name and it turns into stripes. Two stripes make a letter, so you could r
 
 [Make it say something](https://danielvaughan.com/joos-portfolio/play/scarf-that-says.html).
 
+### One flower, three ways
+
+![The same pattern three times: white bindweed flowers and arrow-shaped leaves twining up rusty railings on a dark ground. The first's painted, and it stops halfway across, where it's only pencil. The second's printed in flat colours, with half of every leaf brown. The third's woven, in steps, in dark threads and light ones. Under each there's an inch of it in a ring, very close to, and its back. The back of the paper's empty, the back of the print's pale, and the back of the cloth's all there in the opposite colours and the other way round](pictures/what-everybody-did-in-1974.png)
+
+One flower, painted, printed and woven. It's the same pattern for curtains every time. Look what each one can't do, and then look at the backs. Nobody's painted, printed or woven these. I've worked them out, and the colours are by eye. The flower's mine.
+
 ### Only cats
 
 ![A pattern with no background, only ginger, black and cream cats in rows. Every cat looks out from between the front legs of the cat above](pictures/only-cats.png)
@@ -534,6 +588,12 @@ For two hundred years and more, people took Mondays off and said it was a saint'
 
 [Move the sun](https://danielvaughan.com/joos-portfolio/play/saint-monday.html).
 
+### Who washed my jeans
+
+![A trouser leg lying on its side, dark at the left and pale at the hem. Under it one lump of pumice gets smaller and smaller. Then five squares of cloth very close to: dark threads with pale ones showing between them, and then white streaks along the tops of the dark ones, more in every square. Two big slices, before and after two hours, show each dark thread is a ring of blue with white in the middle, and then its top's gone. In the corner there's a pocket with stones poking out of it](pictures/who-washed-my-jeans.png)
+
+Somebody washed these with stones. It's one leg, lying down, and every bit's been in half an hour longer. Go along it, and then look how it's done, very close to. I couldn't find anybody in this country who says it was them. The colour at an hour and a half is a real pair's, from America in 1987, and they might've been bleached as well. Which half hour is which I've guessed.
+
 ### Somebody has to go first
 
 ![Five round frogs in a pond at night under a big yellow moon. The four green ones are looking sideways at the yellow one in the middle](pictures/somebody-has-to-go-first.png)
@@ -573,6 +633,12 @@ Eighteen people at the cinema, and you're the screen. You can't see the film. Yo
 It's a folding screen, and it's one day. It starts before it's light. Follow the red thread, and touch one to look closer. They're ten things I'd want in front of me every day. Most of them are other things on this wall. The scarf's twenty days of August.
 
 [Look closer](https://danielvaughan.com/joos-portfolio/play/ten-panels.html).
+
+### One very strict pencil
+
+![Two long strips of rough paper, very close to. On the top one, a 2H, a thin grey line gets wider and fades till it's nearly gone. On the bottom one, a 2B, a solid black line gets wider and breaks up into black hairs. Over each strip there are four ends of lead, each one blunter than the last, and underneath it says 1 cm, 10 cm, 1 metre, 10 metres, 100 metres. Then there are big black owls on squared paper: about three and a half for the hard pencil, and not quite one for the soft](pictures/one-very-strict-pencil.png)
+
+How many owls before the pencil's blunt? Here's a hard one and a soft one, very close to, and the line gets longer as you go across. Then count the owls. The one on my desk gets called strict, and that's all I'm saying. No real pencil's been near this. How hard you press and what's blunt are guesses, so go by which one does more, and not by how many.
 
 ### Shall I eat it?
 
@@ -630,6 +696,12 @@ There's a river under Manchester, and it's called Shooter's Brook. I followed it
 
 [Walk along it](https://danielvaughan.com/joos-portfolio/play/the-river-under-the-road.html).
 
+### Who else was in Macclesfield?
+
+![Two big maps of the same town at night, one over the other, each with a railway, a river, a canal and eight big mills. In 1975 six have lights on, and say silk, embroidery, silk ties by hand, weaving, printing on cloth and trimmings. In 1985 three have, and only with orange blinds, and one's boarded up and says shut in 1981. The rest have a question mark. At the bottom there are four rows of tiny people, one for every 25 who made cloth or clothes there and in Congleton in June 1977. It says none of these mills is where I worked](pictures/who-else-was-in-macclesfield.png)
+
+Which mills were working when I was there? It's the town at night, the year I started drawing knitwear patterns and the year I left. A light's on if somebody's told me. Dark doesn't mean nobody was there. It means nobody's told me. What the mills look like I made up, and the streets are today's. Streets, water and rails © OpenStreetMap contributors.
+
 ### If you'd rung us up
 
 ![Six pen and wash pictures. The inside of a red phone box, with a telephone and a card that says Ring us up. A tall switch with a brass arm that's gone right up. Nine little arms on dials with a number under each. Two more switches and four more dials. Three switches side by side, with a red wire coming off the last one. And Mo at her desk on the telephone, saying What's next on the board, with a dark cat asleep in a bed beside her. Underneath there are five rows of little black lines, one for every click, and the number gets said three times over, a bit later each time](pictures/if-youd-rung-us-up.png)
@@ -666,6 +738,12 @@ There's an owl of mine on a telly, and one dot's wrong. Go in after it. Then kee
 
 It's 14–9, and the hoops have only got to get one more. It's 1987, so you don't get a point unless you're serving. Then go down a bit. It's the very same rallies, counted the old way and then the new way. The match is made up, and so's everybody in it. How quick it goes, and how often the ones serving win it, is from the Olympics in 1984. I couldn't find anybody who'd counted an English league.
 
+### Where the picture comes from
+
+![A long thin brown slice of ground with a red line sloping gently down it, and under that the same slice eight times too tall. There's a mast on Winter Hill on the left, and a striped ribbon coming down from it over Bolton and the Irwell to a little mill on the right, marked sky, cloud, my owl's eyes and the gap. Under that there's a map, with a red line coming straight to a mill and a dashed blue one going round by a gasholder, and two tellies with an owl on an aerial. On the second one there's a pale owl next to her](pictures/where-the-picture-comes-from.png)
+
+How a telly picture crosses 25 kilometres of air. It all comes off one hill. Follow the stripes down, and see what turns up at the other end. The ground's real, and so's the hill. The houses, the trees and how tall the mill is I've guessed, and the second owl's only sums. Ground © Environment Agency. The map's today's, © OpenStreetMap contributors.
+
 ### Where a tape goes
 
 ![Eight pen and wash pictures with one red line going through all of them: Derek in a maroon jumper signing a sheet beside a Spectrum, a big tape machine, a box with a heap of tape in it and twelve pairs of reels, a man checking tapes, a machine that cuts and winds, a belt with boxes on it, a lorry waiting for a lollipop lady, and a bedroom floor with a telly](pictures/where-a-tape-goes.png)
@@ -689,6 +767,12 @@ One black cat, on squared paper. Go left, and he's a hundred cards with holes in
 It's out of my window. It's the Craft Village now, and it's enormous, and I wanted to know what it was for. So this is straight down through it, and it's a different year under every bit. Pull it along, or press a year. If the glass is clean, somebody took a photograph of what was there, or wrote it down. If it's dirty, nobody did. Who stood where, and what they'd got on, I made up.
 
 [Press a year](https://danielvaughan.com/joos-portfolio/play/the-glass-roof.html).
+
+### Do the two rivers meet?
+
+![Two rivers pulled out straight, from the side. From the left, Manchester's goes down three steps, with locks and a little ship, for 23 kilometres. From the right, Macclesfield's slides downhill for 45, from a mill with a chimney. They meet at a ring, by Lymm. Under that it's drawn five more times, a day apart, with a drop of water in each. The orange one's most likely gone past by the second day, and the blue one gets there on the fifth, and there's nobody to meet. Each drop's got a pale stretch round it, for where else it could be](pictures/do-the-two-rivers-meet.png)
+
+They do, but their water doesn't. One comes from Macclesfield and one from under a road in Manchester. Two pretend drops set off at the same time. Who's first? The drops are pretend, and the times are sums. Rivers and locks drown people, so don't go in, or put anything in. Rivers © OpenStreetMap contributors. Data from the UK National River Flow Archive.
 
 ### Where a twelve-inch came from
 
@@ -991,3 +1075,9 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
 | `one-square-one-stitch.tap` | `454a3f890c372368999214ee212e488df5b3bb0d619c74aaed8d3521c4b2d429` |
+| `the-bit-before-he-jumps.tap` | `3012be022ee2a473f140cd2435f82875540192631b8db40f5518655e65739fee` |
+| `whys-satin-shiny.tap` | `0b5f50b25a32edde6288d02d4457fbf1ffd29f04294fb59e0ca50ec3d57a5c41` |
+| `the-one-that-wobbles.tap` | `d202a5e5cdd707b816c63e693b0f5cbd50c91caa76e6fd7b1c72324ccdd761ec` |
+| `somebody-elses-words.tap` | `5f04d5a0e9d45879abd9cc1018b52e3e5d54d1463ae5842d7375dcb8027b074b` |
+| `eight-wheels.tap` | `340248dc589d422f55a494d2ed7ee9808e23de00dc44e14fa0c72280688c4217` |
+| `where-do-you-breathe.tap` | `249d75c3eaad2c044e240ec17b1c67b0527980b520d9d55ce5025e5bf10d4687` |
