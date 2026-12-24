@@ -350,7 +350,7 @@ It's a garden and it knows what time it is where you are. If they're all shut, t
 
 ![A long knitted scarf laid in three rows on a mustard table, nearly all greys with thin stripes of blue and white, and little paper labels for the months. The end's still on a knitting needle](pictures/sky-scarf.png)
 
-Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,560 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
+Two rows of knitting a day, in whatever colour the sky was at noon. It's all of 1987 up to today, so it's still on the needle. 28,640 stitches, and ten days of proper blue. The idea's Lea Redmond's. The sky's from a weather record called ERA5, through Open-Meteo.
 
 ### Can he get across?
 
