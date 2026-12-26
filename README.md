@@ -1341,4 +1341,4 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `one-thread.tap` | `2f2ebacd06c979f3704b2cd1b812fb1f39b3e25e2c667b445e68db6fde43e7c6` |
 | `only-if-we-both.tap` | `0f64412a71dbef4ffd246b6872c7b185bee64602941e39db7e9f4b0ea34bd85b` |
 | `is-it-trying.tap` | `3ec62d93ad1004ea3c314c2f0f400900e5a7b35120513d2231058a24bcd45dad` |
-| `not-percy.tap` | `d99f731fe03f179e551a9e090cc73775f5b3a92a7c10ed4c32690c1c9819b788` |
+| `not-percy.tap` | `6094299c1eedd37ec9813fd56c881a07b2c8f9beb8ef89e7f8c4054edefdc88b` |
