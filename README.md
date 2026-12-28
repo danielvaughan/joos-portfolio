@@ -11,7 +11,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
 - [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, Somebody else's words, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker, Eight ways across, Same drum
 - [Try it](#try-it): Lazy soap, Stir the cat, Why's satin shiny?, A penny lick, Turn it over, It just closes, Eight wheels, Come back, Just the feet, Your arm isn't long enough, The bit before he jumps, Did it push it?, Feet this way, The one that wobbles, One tick of cat, Eating the ship, One candle, It isn't black
-- [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Venus draws a star, Eight blues
+- [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Where've they all come from?, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, One flower, three ways, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
 - [Who's about](#who's-about): The market, The station, Everybody's going round it, Hiya, Ten to nine, Nobody in, Over the yard, Who's making the tea?, You're under arrest, Something to hold, Who washed my jeans
 - [Look](#look): Where do they go?, Which way's up?, Percy on his head, Not a peep, The feast of Saint Monday, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, One very strict pencil, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
@@ -435,6 +435,14 @@ An evening primrose, and it's getting dark. Get a chair. It looks like nothing's
 I've knitted you something. It looks plain, but it's eight different blues, and they don't all fade at once. It's only been up since the twentieth of December, so give it a chance. There's a slider if you can't.
 
 [See if it has turned up](https://danielvaughan.com/joos-portfolio/play/something-in-there.html).
+
+### Where've they all come from?
+
+![A dark blue night sky with the Plough on the right. Nine short pale lines are scattered over it, where shooting stars have been, all leaning different ways](pictures/where-theyve-all-come-from.png)
+
+It's five in the morning in January, and there's shooting stars. Nearly all of them come from one bit of sky. See if you can find it. The stars are where they really are, and north's at the top. Mine come about thirty times quicker than real ones. If you want to see those, it's the night of the third of January, and you'll need a coat.
+
+[Find where they come from](https://danielvaughan.com/joos-portfolio/play/where-theyve-all-come-from.html).
 
 ### Venus draws a star
 

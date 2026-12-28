@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Where've they all come from?</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b1026;color:#f3efe2;font:18px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:auto}canvas{display:block;width:100%;aspect-ratio:10/9;touch-action:manipulation;cursor:crosshair}
+canvas:focus-visible,button:focus-visible{outline:3px solid #ffd76a;outline-offset:-3px}
+#say{margin:0;padding:12px 16px 0;height:124px}button{display:block;margin:0 16px 14px;height:50px;min-width:190px;padding:0 18px;font:inherit;color:#0b1026;background:#ffd76a;border:0;border-radius:8px;cursor:pointer}
+@media(max-width:520px){#say{font-size:17px;height:190px}}@media(max-width:340px){#say{font-size:16px;height:236px;padding:10px 12px 0}button{margin-left:12px;font-size:17px;padding:0 12px}}
+</style></head><body><main>
+<canvas id="c" tabindex="0" role="img" aria-label="The night sky with the Plough in it. Shooting stars go across, and each one leaves a line. Touch where you think they come from, or use the arrow keys and Enter."></canvas>
+<p id="say" aria-live="polite"></p><button id="go"></button></main>
+<script>
+const STARS=[[424,37.95,89.26,2.02],[2742,112.77,82.41,4.96],[3576,135.64,67.63,4.76],[3616,137.6,67.13,4.8],[3624,137.73,63.51,4.67],[3751,144.27,81.33,4.29],[3757,142.88,63.06,3.67],[3771,143.62,69.83,4.56],[3888,147.75,59.04,3.8],[3894,148.03,54.06,4.59],[4033,154.27,42.91,3.45],[4069,155.58,41.5,3.05],[4072,156.03,65.57,4.97],[4112,157.66,55.98,4.84],[4126,158.77,75.71,4.84],[4132,158.31,40.43,4.75],[4181,160.77,69.08,5.0],[4247,163.33,34.22,3.83],[4248,163.49,43.19,4.71],[4295,165.46,56.38,2.37],[4301,165.93,61.75,1.79],[4335,167.42,44.5,3.01],[4374,169.55,31.53,4.87],[4375,169.55,31.53,4.41],[4377,169.62,33.09,3.48],[4380,169.78,38.19,4.78],[4392,170.71,43.48,4.99],[4434,172.85,69.33,3.84],[4518,176.51,47.78,3.71],[4554,178.46,53.69,2.44],[4660,183.86,57.03,3.31],[4667,184.09,23.95,4.95],[4668,184.13,33.06,5.0],[4707,185.63,25.85,4.81],[4716,186.01,51.56,4.8],[4733,186.6,27.27,4.95],[4737,186.73,28.27,4.36],[4738,186.75,26.83,5.0],[4765,187.53,69.2,4.95],[4785,188.44,41.36,4.26],[4787,188.37,69.79,3.87],[4789,188.71,22.63,4.81],[4795,188.68,70.02,4.94],[4846,191.28,45.44,4.99],[4883,192.92,27.54,4.94],[4894,193.32,21.25,4.9],[4905,193.51,55.96,1.77],[4915,194.01,38.32,2.9],[4920,194.73,17.41,4.78],[4924,195.07,30.79,4.9],[4931,195.18,56.37,4.93],[4954,196.79,27.62,4.8],[4983,197.97,27.88,4.26],[4997,198.43,40.15,4.92],[5017,199.39,40.57,4.73],[5054,200.98,54.93,2.27],[5055,200.98,54.92,3.95],[5062,201.31,54.99,4.01],[5072,202.11,13.78,4.98],[5110,203.7,37.18,4.98],[5112,203.61,49.02,4.7],[5127,204.37,36.29,4.82],[5154,205.18,54.68,4.66],[5185,206.82,17.46,4.5],[5191,206.88,49.31,1.86],[5200,207.37,15.8,4.07],[5201,207.43,21.26,4.91],[5219,207.95,34.44,4.74],[5226,207.86,64.72,4.65],[5235,208.67,18.4,2.68],[5291,211.1,64.38,3.65],[5304,212.6,25.09,4.83],[5321,212.21,77.55,4.82],[5329,213.37,51.79,4.54],[5340,213.92,19.18,-0.04],[5350,214.04,51.37,4.75],[5351,214.1,46.09,4.18],[5361,214.5,35.51,4.81],[5370,214.94,16.31,4.86],[5404,216.3,51.85,4.05],[5429,217.96,30.37,3.58],[5430,216.88,75.7,4.25],[5435,218.02,38.31,3.03],[5447,218.67,29.75,4.46],[5475,220.18,16.42,4.94],[5477,220.29,13.73,4.83],[5478,220.29,13.73,4.43],[5490,220.86,26.53,4.81],[5502,221.31,16.96,4.6],[5506,221.25,27.07,2.7],[5544,222.85,19.1,4.55],[5563,222.68,74.16,2.08],[5589,224.4,65.93,4.6],[5600,225.53,25.01,4.81],[5602,225.49,40.39,3.5],[5616,226.11,26.95,4.54],[5618,225.95,47.65,4.76],[5634,226.83,24.87,4.93],[5681,228.88,33.31,3.47],[5733,231.12,37.38,4.31],[5735,230.18,71.83,3.05],[5744,231.23,58.97,3.29],[5747,231.96,29.11,3.68],[5778,233.23,31.36,4.14],[5793,233.67,26.71,2.23],[5826,232.85,77.35,4.96],[5842,235.39,19.67,4.52],[5849,235.69,26.3,3.84],[5879,237.19,18.14,4.09],[5889,237.4,26.07,4.63],[5899,237.82,20.98,4.76],[5901,237.81,35.66,4.82],[5903,236.01,77.79,4.32],[5914,238.17,42.45,4.62],[5947,239.4,26.88,4.15],[5958,239.88,25.92,2.0],[5960,239.45,54.75,4.95],[5971,240.36,29.85,4.99],[5972,240.57,22.8,4.83],[5982,240.7,46.04,4.76],[5986,240.47,58.57,4.01],[6018,242.24,36.49,4.76],[6023,242.19,44.93,4.26],[6092,244.94,46.31,3.89],[6103,245.52,30.89,4.85],[6116,244.38,75.76,4.95],[6132,246.0,61.51,2.74],[6161,247.0,68.77,5.0],[6168,248.53,42.44,4.2],[6200,249.69,48.93,4.9],[6212,250.32,31.6,2.81],[6220,250.72,38.92,3.53],[6223,250.23,64.59,4.83],[6237,251.32,56.78,4.85],[6254,252.31,45.98,4.82],[6315,254.01,65.13,4.89],[6322,251.49,82.04,4.23],[6324,255.07,30.93,3.92],[6396,257.2,65.71,3.17],[6418,258.76,36.81,3.16],[6431,259.33,33.1,4.82],[6436,259.42,37.29,4.65],[6485,260.92,37.15,4.52],[6536,262.61,52.3,2.79],[6554,263.04,55.18,4.88],[6555,263.07,55.17,4.87],[6588,264.87,46.01,3.8],[6596,264.24,68.76,4.8],[6636,265.48,72.15,4.58],[6688,268.38,56.87,3.75],[6705,269.15,51.49,2.23],[6789,263.05,86.59,4.36],[6791,271.87,43.46,5.0],[6920,275.19,71.34,4.22],[6923,275.98,58.8,4.98],[6927,275.26,72.73,3.57],[6945,276.5,65.56,4.82],[6978,278.14,57.05,4.77],[7125,282.8,59.39,4.66],[7180,283.6,71.3,4.82],[7310,288.14,67.66,3.07],[7352,288.89,73.36,4.45],[7371,290.17,65.71,4.59],[7462,293.09,69.66,4.68],[7750,302.22,77.71,4.39]],rad=x=>x*Math.PI/180,C=[212,52],HALF=.5,TALL=.9,c=document.getElementById("c"),k=c.getContext("2d"),say=document.getElementById("say"),go=document.getElementById("go"),still=matchMedia("(prefers-reduced-motion:reduce)");
+// The sky's a flat picture that keeps every straight path straight (gnomonic). North's at the top and east's on the left, like when you're lying down looking up.
+const unit=(ra,de)=>[Math.cos(rad(de))*Math.cos(rad(ra)),Math.cos(rad(de))*Math.sin(rad(ra)),Math.sin(rad(de))],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const F=unit(...C),E=[-Math.sin(rad(C[0])),Math.cos(rad(C[0])),0],U=[F[1]*E[2]-F[2]*E[1],F[2]*E[0]-F[0]*E[2],F[0]*E[1]-F[1]*E[0]];
+const flat=v=>{const f=dot(v,F);return[-dot(v,E)/f,dot(v,U)/f]},back=(x,y)=>{const v=F.map((f,i)=>f-x*E[i]+y*U[i]),n=Math.hypot(...v);return v.map(a=>a/n)},apart=(p,q)=>Math.acos(Math.min(1,dot(back(...p),back(...q))))*180/Math.PI;
+const star=STARS.map(([h,ra,de,m])=>[...flat(unit(ra,de)),m]);
+// The dust. Every bit's going the same way, side by side, at 41 km a second, and lights up 95 km over the ground. Only the direction it comes from is given (RA 230, dec +49). Nobody tells it where to go in the picture.
+const FROM=unit(230,49),UP=unit(176,53.5);let seed=5;const luck=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const inside=p=>Math.abs(p[0])<HALF*.97&&Math.abs(p[1])<HALF*TALL*.96;
+function dust(from,test){for(;;){const x=(luck()*2-1)*HALF,y=(luck()*2-1)*HALF*TALL,d=back(x,y),far=95/dot(d,UP),a=d.map(q=>q*far),long=14+luck()*20,b=a.map((q,i)=>q-from[i]*long),A=flat(a),B=flat(b);if(inside(A)&&inside(B)&&test(A,B))return{a:A,b:B,t:.45+long/70,w:1.5+luck()*1.4}}}
+const pass=(m,p)=>{const x=m.b[0]-m.a[0],y=m.b[1]-m.a[1];return Math.abs((p[0]-m.a[0])*y-(p[1]-m.a[1])*x)/Math.hypot(x,y)};
+let met=[],line=[],where=null,mine=null,cur=null,odd=[],mode="watch",n=0,start=0,t0=0,quad=0,raf=0,keys=false,last=0;
+function night(){const R=flat(FROM),way=[...Array(12).keys()];for(let i=11;i>0;i--){const j=Math.floor(luck()*(i+1));[way[i],way[j]]=[way[j],way[i]]}
+  const m=way.map(s=>dust(FROM,(A,B)=>{const d=Math.hypot(A[0]-R[0],A[1]-R[1]),g=(Math.atan2(A[1]-R[1],A[0]-R[0])/Math.PI/2+1)%1*12;return d>.07&&d<.62&&Math.floor(g)===s&&Math.hypot(A[0]-B[0],A[1]-B[1])>.03}));
+  for(const at of[5,9]){let q;do{const v=back(luck()*3-1.5,luck()*3-1.5);q=dust(v,(A,B)=>Math.hypot(A[0]-B[0],A[1]-B[1])>.1)}while(pass(q,R)<.16);m.splice(at,0,q)}return m}
+// where the lines cross: the place that's nearest to all of them, leaving out any that go nowhere near
+function cross(ms){const go=q=>{let a=0,b=0,d=0,e=0,f=0;for(const m of q){const x=m.b[0]-m.a[0],y=m.b[1]-m.a[1],l=Math.hypot(x,y),u=-y/l,v=x/l,w=u*m.a[0]+v*m.a[1];a+=u*u;b+=u*v;d+=v*v;e+=u*w;f+=v*w}const z=a*d-b*b;return[(e*d-f*b)/z,(a*f-b*e)/z]};
+  let best=null;for(let i=0;i<ms.length;i++)for(let j=0;j<i;j++){const p=go([ms[i],ms[j]]),q=ms.filter(m=>pass(m,p)<.02);if(!best||q.length>best.length)best=q}return{p:go(best),odd:ms.filter(m=>!best.includes(m))}}
+const PLOUGH=26,W={watch:"It’s five in the morning on the fourth of January, and you’re lying in a field. Nearly all the shooting stars come from the same bit of sky. Watch a few, and then touch where you think it is.",
+ early:"Hang on. Watch a few more first.",
+ gone:"So that’s gone. But the shooting stars got their name from the quadrant, and nobody’s changed it. They’re the Quadrantids. They still come from there, every January.",
+ was:"There was. In 1795 a French astronomer made up a constellation and put it there. It’s a quadrant, a quarter of a circle on a wall, and it’s what he’d measured the stars with. Then in 1922 there was a proper list of constellations, and it wasn’t on it."};
+function tell(d){const o=Math.round(d),out=d==null?"There.":d<3?"That’s it! You were only "+(o<2?"a degree":o+" degrees")+" away.":`You were ${o} degrees away. The whole Plough’s ${PLOUGH} long.`;return out+(odd.length?` ${["","One","Two","Three"][odd.length]} of them ${odd.length>1?"weren’t":"wasn’t"} with the others.`:"")+" And look what’s there. Nothing! Not one bright star."}
+const put=(m,s,b)=>{mode=m;say.textContent=s;go.textContent=b;wake()};
+function watch(){met=night();line=[];where=mine=cur=null;odd=[];n=0;quad=0;keys=false;start=0;put("watch",W.watch,"I give up, show me")}
+function choose(p){if(mode!=="watch")return;const seen=met.slice(0,n);if(p&&n<4){say.textContent=W.early;return}if(n<8)seen.push(...met.slice(n,8));line=seen;const r=cross(line);where=r.p;odd=r.odd;mine=p;t0=0;put("found",tell(p?apart(p,where):null),"Was anything ever there?")}
+go.onclick=()=>{if(mode==="watch")choose(null);else if(mode==="found"){t0=0;put("was",W.was,"Rub it out")}else if(mode==="was"){t0=0;met=night();n=0;start=0;put("gone",W.gone,"Again")}else watch()};
+const at=e=>{const r=c.getBoundingClientRect();return[((e.clientX-r.left)/r.width*2-1)*HALF,(1-(e.clientY-r.top)/r.height*2)*HALF*TALL]};
+c.onclick=e=>{keys=false;choose(at(e))};
+c.onkeydown=e=>{const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(mode!=="watch")return;if(d){e.preventDefault();keys=true;cur=cur||[0,0];cur=[Math.max(-HALF,Math.min(HALF,cur[0]+d[0]*.02)),Math.max(-HALF*TALL,Math.min(HALF*TALL,cur[1]+d[1]*.02))];wake()}else if((e.key==="Enter"||e.key===" ")&&cur){e.preventDefault();choose(cur)}};
+// ---- drawing
+let w=0,h=0,near=1,mx=0,my=0;const X=x=>((x-mx)*near/HALF+1)/2*w,Y=y=>(1-(y-my)*near/HALF/TALL)/2*h,ease=x=>(x=Math.max(0,Math.min(1,x)),x*x*(3-2*x));
+function stroke(p,q,col,wd,dash=[]){k.strokeStyle=col;k.lineWidth=wd;k.setLineDash(dash);k.beginPath();k.moveTo(X(p[0]),Y(p[1]));k.lineTo(X(q[0]),Y(q[1]));k.stroke();k.setLineDash([])}
+const mix=(p,q,f)=>[p[0]+(q[0]-p[0])*f,p[1]+(q[1]-p[1])*f];
+function sky(){const g=k.createLinearGradient(0,0,0,h);g.addColorStop(0,"#0b1026");g.addColorStop(1,"#18224a");k.fillStyle=g;k.fillRect(0,0,w,h);const u=w/640;for(const[x,y,m]of star){k.globalAlpha=m<4?1:.75;k.fillStyle="#fff8e4";k.beginPath();k.arc(X(x),Y(y),Math.max(.6,(5.6-m)*.78)*Math.max(.7,u)*near**.4,0,7);k.fill()}k.globalAlpha=1}
+const PAN=[5191,5054,4905,4660,4554,4295,4301,4660].map(q=>{const s=STARS.find(s=>s[0]===q);return flat(unit(s[1],s[2]))});
+function plough(f,u){k.globalAlpha=.55*f;for(let i=1;i<PAN.length;i++)stroke(PAN[i-1],PAN[i],"#9fb0e6",1.1*u);k.globalAlpha=f;k.fillStyle="#c3cff5";k.font=`italic ${Math.max(13,15*u)}px Georgia,"Times New Roman",serif`;k.textAlign="center";k.fillText("the Plough",X(.352),Y(.072));k.globalAlpha=1}
+// My own drawing. How big it is and where it hangs come off a card from 1825 (pin.py). The arm's my idea: on the card it hangs down to the left
+// and the sky comes closer while it's drawn, round the middle of it
+const come=f=>{near=1+1.35*f;mx=-.225*f;my=.03*f};
+const HANG=[-.234,.132],LONG=.172,MID=-91;
+function quadrant(f,fade,rub=0){const u=Math.max(.7,w/640)*near**.6,P=(r,a)=>[HANG[0]+r*LONG*Math.cos(rad(a)),HANG[1]+r*LONG*Math.sin(rad(a))],L=MID-45,R=MID+45,part=(a,b)=>ease((f-a)/(b-a)),gold="#ffd76a";k.globalAlpha=fade;
+  const seg=(p,q,a,b,wd)=>{const s=part(a,b);if(s>0)stroke(p,mix(p,q,s),gold,wd*u)},arc=(r,a,b,wd)=>{const s=part(a,b);if(s<=0)return;k.strokeStyle=gold;k.lineWidth=wd*u;k.beginPath();for(let i=0;i<=60*s;i++){const p=P(r,L+90*i/60);k.lineTo(X(p[0]),Y(p[1]))}k.stroke()};
+  if(f>0){k.fillStyle="rgba(255,215,106,"+.13*part(.1,.6)+")";k.beginPath();k.moveTo(X(HANG[0]),Y(HANG[1]));for(let i=0;i<=60;i++){const p=P(1,L+i*1.5);k.lineTo(X(p[0]),Y(p[1]))}k.fill()}
+  seg(HANG,P(1,L),0,.25,2.4);seg(HANG,P(1,R),0,.25,2.4);arc(1,.2,.5,2.4);arc(.87,.25,.55,1.6);
+  for(const r of[.33,.6])seg(P(r,L),P(r,R),.4,.6,1.3);seg(P(.33,L),P(.87,MID),.45,.65,1.3);seg(P(.33,R),P(.87,MID),.45,.65,1.3);seg(P(.6,L),P(.87,L+22),.5,.68,1.3);seg(P(.6,R),P(.87,R-22),.5,.68,1.3);
+  for(let a=0;a<=90;a+=2.5){const s=part(.42+a/500,.5+a/500);if(s>0)stroke(P(1,L+a),P(1-(a%15?a%5?.035:.06:.13)*s,L+a),gold,1*u)}
+  if(f>.6){const to=Math.atan2(where[1]-HANG[1],where[0]-HANG[0])*180/Math.PI,s=ease((f-.68)/.32),a=L+4+(to-L-4)*s;k.globalAlpha=(rub?Math.max(0,1-rub*2):1)*part(.6,.68);stroke(P(-.07,a),P(1.1,a),"#fffaf0",4.2*u);stroke(P(-.07,a),P(1.1,a),"#6b4a12",1.2*u);k.fillStyle="#fffaf0";k.beginPath();k.arc(X(HANG[0]),Y(HANG[1]),4*u,0,7);k.fill()}k.globalAlpha=1}
+function draw(now){const D=Math.min(2,devicePixelRatio||1),W0=c.clientWidth;if(c.width!==Math.round(W0*D)){c.width=Math.round(W0*D);c.height=Math.round(W0*D*TALL)}w=W0;h=W0*TALL;k.setTransform(D,0,0,D,0,0);k.lineCap="round";let busy=false;const calm=still.matches,u=Math.max(.7,w/640);come(0);
+  const falling=mode==="watch"||mode==="gone",late=mode==="gone"?2:0;
+  // the ones before, in pencil
+  const old=mode==="watch"?met.slice(0,n):mode==="found"||mode==="was"?line:[];
+  let f=1;if(mode==="found"||mode==="was"){if(!t0)t0=now;f=calm?1:Math.min(1,(now-t0)/(mode==="found"?2600:5600));if(f<1)busy=true}
+  let g=0;if(mode==="gone"){if(!t0)t0=now;g=calm?1:Math.min(1,(now-t0)/2600);if(g<1)busy=true}
+  come(mode==="was"?ease(f/.4):mode==="gone"&&!calm?1-ease((g-.45)/.55):0);sky();if(mode==="found")plough(ease(f*2),u);
+  k.globalAlpha=mode==="was"?1-.72*ease(f*3):1;for(const m of old)stroke(m.a,m.b,"#cfd6ee",1.6*u);
+  if(mode==="found"||mode==="was"){for(const m of line){if(odd.includes(m)){const L=Math.hypot(m.b[0]-m.a[0],m.b[1]-m.a[1]),q=[m.a[0]+(m.a[0]-m.b[0])/L*.12,m.a[1]+(m.a[1]-m.b[1])/L*.12];stroke(m.a,mix(m.a,q,mode==="found"?ease(f):1),"#cfd6ee",1.2*u,[1,6*u])}else stroke(m.a,mix(m.a,where,mode==="found"?ease(f):1),"#ffd76a",1.2*u,[6*u,5*u])}}
+  k.globalAlpha=1;
+  if(mode==="found"&&f>.9){k.strokeStyle="#ffd76a";k.lineWidth=2*u;k.beginPath();k.arc(X(where[0]),Y(where[1]),15*u,0,7);k.stroke()}
+  const you=mine&&mode==="found"?mine:keys&&mode==="watch"?cur:null;if(you){const r=9*u,x=X(you[0]),y=Y(you[1]);for(const[col,wd]of[["#0b1026",5*u],["#fffaf0",2.4*u]]){k.strokeStyle=col;k.lineWidth=wd;k.beginPath();k.moveTo(x-r,y-r);k.lineTo(x+r,y+r);k.moveTo(x+r,y-r);k.lineTo(x-r,y+r);k.stroke()}}
+  if(mode==="was")quadrant(f,1);
+  if(mode==="gone"){for(const m of met.slice(0,n)){stroke(m.a,m.b,"#8d97bd",1.4*u);if(pass(m,where)<.02)stroke(m.a,mix(m.a,where,.93),"#7d86a8",1*u,[2*u,6*u])}quadrant(1,1-.84*ease(g/.55),g)}
+  if(falling&&n<met.length){busy=true;if(!start)start=now+900+late*1000;const m=met[n],s=(now-start)/1000/m.t;
+    if(s>=0){if(calm){if(s<1){k.globalAlpha=ease(s*2);stroke(m.a,m.b,"#fffaf0",m.w*u);k.globalAlpha=1}}else{const a=Math.min(1,s),b=Math.max(0,s-.45)/.9,dim=s>1?Math.max(0,1-(s-1)*2.2):1;if(mode==="watch")stroke(m.a,mix(m.a,m.b,a),"#cfd6ee",1.6*u);if(b<1&&dim>0){k.globalAlpha=dim*.35;stroke(mix(m.a,m.b,Math.min(a,b)),mix(m.a,m.b,a),"#fffaf0",m.w*2.4*u);k.globalAlpha=dim;stroke(mix(m.a,m.b,Math.min(a,Math.max(b,a-.35))),mix(m.a,m.b,a),"#fffaf0",m.w*u);k.globalAlpha=1}}
+      if(s>1.5){n++;if(n===4&&say.textContent===W.early)say.textContent=W.watch;start=now+500+luck()*500}}}
+  return busy}
+function tick(now){raf=0;if(draw(now))wake()}
+function wake(){if(!raf)raf=requestAnimationFrame(tick)}
+let wide=0;new ResizeObserver(()=>{if(c.clientWidth!==wide){wide=c.clientWidth;wake()}}).observe(c);watch();
+</script></body></html>
