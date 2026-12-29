@@ -19,7 +19,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Read to somebody](#read-to-somebody): Two inches, Round the back, Something to say, Half a whistle, A beet, Bell to tree
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
 - [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
-- [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers
+- [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers, Have I had this one?
 - [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
@@ -1168,6 +1168,14 @@ Rousseau wanted music written in numbers, on one line, like words. You go along 
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?rousseaus-way), [get the tape](tapes/rousseaus-way.tap).
 
+### Have I had this one?
+
+![A bright yellow Spectrum screen with a big cat lying down on it, looking at you with green eyes. She's in patches of red and black, with yellow stripes. Along the bottom there's a row of eight little cats, all red and black in different places](pictures/have-i-had-this-one.png)
+
+Press, and there's a cat. Press again, and there's another one. See if you can get the same one twice. A Spectrum hasn't got orange, so red's doing it. How many spots she starts with is my guess. She plays a little tune while she's deciding, and nobody's listened to it yet.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?have-i-had-this-one), [get the tape](tapes/have-i-had-this-one.tap).
+
 ## Spectrum tricks
 
 A Spectrum, doing things I didn't think it could.
@@ -1336,6 +1344,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `eight-foxes.tap` | `83435378b4deb7eda1542a099b2d50fb68e6bc689042fd98291720684f85ef9c` |
 | `doily.tap` | `ff198bb2808efaa21f910fef9432f1e335691ae5f2aab45e32a220ef02f76abf` |
 | `until-it-stops.tap` | `44a2611a61f2427603bacbddc987caefdfcebe25be9ddbad4266510bd7a38e7d` |
+| `have-i-had-this-one.tap` | `2d98f3d3cc1d8722e2963f5dcff126162a668a5fc33c7235afb473accd9c95a8` |
 | `rousseaus-way.tap` | `43e05414a612ee829c11e68b8466201f9f50946412f158b5c9c857f0b9d92d19` |
 | `one-speaker.tap` | `b1c787f679aeb31c649409200407a86309c818e0ef39d389d9ae342311f66473` |
 | `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
