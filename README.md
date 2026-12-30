@@ -20,7 +20,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
 - [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers, Have I had this one?
-- [Spectrum tricks](#spectrum-tricks): Chunter, How I made Chunter quicker, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
+- [Spectrum tricks](#spectrum-tricks): Chunter, What Chunter is, and how I made it quicker, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
 
@@ -1184,15 +1184,15 @@ A Spectrum, doing things I didn't think it could.
 
 ![A black Spectrum screen. At the top it says Chunter: its 192 numbers, over eight rows of coloured squares, and beside them a little yellow robot with lamps for eyes, an aerial, a dial on its chest and two wheels. Under them it's written The moon's the middle of the glass. So I thought, it said I pushed. It was a. At the bottom it says what it said, a, 29 in 100, and three it nearly said instead: the, one and all, and that you can have one of those instead](pictures/chunter.png)
 
-You start a line off, and it carries on. All it's ever read is this wall, so it sounds like me, and it hasn't a clue. Make it wait, and you can have what it nearly said. It's a little robot now, and it writes quicker than you can read, so SPACE makes it wait. T makes it careful or daft. To chunter's to go on muttering to yourself. If you've got a real one it needs to be a 128.
+It finishes off a sentence you start, a piece of a word at a time, from what it picked up reading this wall. It doesn't understand a word of it, and it isn't a chatbot. Make it wait, and you can have what it nearly said. It's a little robot now, and it writes about as quick as you can read, so SPACE makes it wait. T makes it careful or daft, and S makes it hum. To chunter's to go on muttering to yourself. If you've got a real one it needs to be a 128.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?chunter), [get the tape](tapes/chunter.tap).
 
-### How I made Chunter quicker
+### What Chunter is, and how I made it quicker
 
 ![Me from behind, over my shoulder, in a turquoise jumper with long black hair, at a wooden table. My hands are on a dark grey Spectrum with a rainbow stripe and a tape deck on its right, and its leads go off across the table to a little black box and a brown telly. On the telly Chunter's writing, with its coloured squares and its little robot](pictures/chunter-explained.png)
 
-This is me telling you how I made it five times quicker, with the real insides of it, and what didn't work. You don't have to know anything first. It's a bit over four minutes. The pictures of me and my voice are made with AI. What's on the Spectrum is the real program, and it isn't sped up. It's on YouTube as well.
+What it is, how it guesses, where its chances come from, and how I measured it while I made it five times quicker, with the real insides of it. You don't have to know anything first. The pictures of me and my voice are made with AI. What's on the Spectrum is the real program, and it isn't sped up. It's on YouTube as well.
 
 [Watch it](films/chunter-explained.mp4).
 
@@ -1329,7 +1329,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 
 | Tape | SHA-256 |
 | --- | --- |
-| `chunter.tap` | `71373f83d75da9976e1b2411f46c8fb7459aa54232d76edb827f9198f7e20816` |
+| `chunter.tap` | `2511bbbc3bd0d6fb12f3cf65b9af112cf39184aa6f83df949e26892d5b19f431` |
 | `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
 | `one-flower.tap` | `1efcb86c5b84e37d9ff482d47605fb4c6464cb1940cdaa3f19d104f57b5e1193` |
