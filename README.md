@@ -20,7 +20,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
 - [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers, Have I had this one?
-- [Spectrum tricks](#spectrum-tricks): After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
+- [Spectrum tricks](#spectrum-tricks): Chunter, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
 
@@ -1180,6 +1180,14 @@ Press, and there's a cat. Press again, and there's another one. See if you can g
 
 A Spectrum, doing things I didn't think it could.
 
+### Chunter
+
+![A black Spectrum screen. At the top it says Chunter, a small language model, over six rows of coloured squares and the words It's got 192 numbers in its head. Under that it's written The moon's a face. He was a. At the bottom it says how likely that was, 43 in 100, and three words it nearly said instead: the, up and one](pictures/chunter.png)
+
+You start a line off, and it carries on. All it's ever read is this wall, so it sounds like me, and it hasn't a clue. Make it wait, and you can have what it nearly said. It thinks for nearly a second about every bit of a word. T makes it careful or daft. To chunter's to go on muttering to yourself. If you've got a real one it needs to be a 128.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?chunter), [get the tape](tapes/chunter.tap).
+
 ### After hours
 
 ![A black mill at night by a canal, with a thin moon and stars, and AFTER HOURS on a sign along the top, with a 1 at one end and a 9 at the other. It's three floors of nine windows. In one top window the light's on and there's a cat. Three windows are lit yellow in the middle, and one's red at the bottom with a wheel in it. The lights are upside down in the water, and the water goes right to the edge of the telly](pictures/after-hours.png)
@@ -1313,6 +1321,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 
 | Tape | SHA-256 |
 | --- | --- |
+| `chunter.tap` | `cb8c19e10a242cdadab06ceb669d41660e0df8f9f5333524727dff72f689b019` |
 | `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
 | `one-flower.tap` | `1efcb86c5b84e37d9ff482d47605fb4c6464cb1940cdaa3f19d104f57b5e1193` |
