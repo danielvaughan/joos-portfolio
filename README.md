@@ -20,7 +20,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
 - [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers, Have I had this one?
-- [Spectrum tricks](#spectrum-tricks): Chunter, What Chunter is, and how I made it quicker, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
+- [Spectrum tricks](#spectrum-tricks): Chunter, Dotter, What Chunter is, and how I made it quicker, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
 
@@ -1196,6 +1196,14 @@ It finishes off a sentence you start, a piece of a word at a time, from what it 
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?chunter), [get the tape](tapes/chunter.tap).
 
+### Dotter
+
+![A black Spectrum screen headed DOTTER, draws a sprite, dot by dot, and under that 1 careful, 2 ordinary, 3 daft. In the middle is a big lumpy shape made of white squares, a bit like a mask on a stick, with blue squares round its edges and two loose bits floating off it. Along the bottom are ten more drawings, the size they'd be in a game. Most of them look like blobs](pictures/dotter.png)
+
+It draws a sprite, that's one of the little pictures you see in a game, one dot at a time. It looks at the dots it's done, works out how likely the next one is, and throws dice. It doesn't know what it's drawing. This is only a rehearsal: it learned from 199 sprites out of our own games. The one that learns from period Spectrum games isn't made yet. White's a dot, and blue's where it nearly put one. It passed five of the six things I tried it on. It failed the one about the drawings: I mixed twenty of its up with twenty real ones, and another AI got 38 right out of 40. I haven't tried that on people. It's never been on a real Spectrum.
+
+[Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?dotter), [get the tape](tapes/dotter.tap).
+
 ### What Chunter is, and how I made it quicker
 
 ![Me from behind, over my shoulder, in a turquoise jumper with long black hair, at a wooden table. My hands are on a dark grey Spectrum with a rainbow stripe and a tape deck on its right, and its leads go off across the table to a little black box and a brown telly. On the telly Chunter's writing, with its coloured squares and its little robot](pictures/chunter-explained.png)
@@ -1338,6 +1346,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | Tape | SHA-256 |
 | --- | --- |
 | `chunter.tap` | `2511bbbc3bd0d6fb12f3cf65b9af112cf39184aa6f83df949e26892d5b19f431` |
+| `dotter.tap` | `ed65ec8e0ce1c076d219845130984a9b42a80703bdcd0d166356b596fab9f9ba` |
 | `bed-twelve.tap` | `435c7b337c5ad4e7854a7696a7e16c6ffda6004b696bbc2925405e8ecdad8101` |
 | `somebody-has-to-go-first.tap` | `028a23e6fa0ca2519cd3715de122e851725e89ca45175f667858039153cc29b0` |
 | `one-flower.tap` | `1efcb86c5b84e37d9ff482d47605fb4c6464cb1940cdaa3f19d104f57b5e1193` |
