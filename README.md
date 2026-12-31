@@ -1381,7 +1381,7 @@ Open a `.tap` file in any Spectrum emulator and pick a 48K machine, or a 128 if 
 | `have-i-had-this-one.tap` | `2d98f3d3cc1d8722e2963f5dcff126162a668a5fc33c7235afb473accd9c95a8` |
 | `rousseaus-way.tap` | `43e05414a612ee829c11e68b8466201f9f50946412f158b5c9c857f0b9d92d19` |
 | `one-speaker.tap` | `b1c787f679aeb31c649409200407a86309c818e0ef39d389d9ae342311f66473` |
-| `the-lorry-waits.tap` | `572e378dec629b5a1250caf6e9b0b861c12b5c8e3ee198f98f38ecb2f1e91d64` |
+| `the-lorry-waits.tap` | `2e6be997e781c2f748e221530284b306688f413a37abbe0900ab24177deafa5c` |
 | `i-shall-expect-you.tap` | `6bd9497bec25056212157ca2b022640c374ec908b54fc4280408e1c68c9cbe5d` |
 | `one-square-one-stitch.tap` | `454a3f890c372368999214ee212e488df5b3bb0d619c74aaed8d3521c4b2d429` |
 | `the-bit-before-he-jumps.tap` | `3012be022ee2a473f140cd2435f82875540192631b8db40f5518655e65739fee` |
