@@ -34,7 +34,7 @@ every(1,2,2,b=>near(57,[chord(b)[1]])),TUNE.map(([b,l,m])=>[b,l,m+12]),every(.5,
 /* ---- the animal. Everything's in one unit: half its width is 1 */
 const LONG=[-57,-12,33,78,123,213,168,258].map(d=>d*Math.PI/180),TALL=1.2,LOW=-1.02,HIGH=.92,COMBS=40,SPAN=6;   // LOW and HIGH are how far round the combs go, bottom and top. SPAN: six beats of tune on a row at once
 const at=(r,s)=>{const f=LOW+(HIGH-LOW)*s;return[Math.sin(LONG[r])*Math.cos(f),-TALL*Math.sin(f)]},front=r=>Math.cos(LONG[r])>0;
-let W=640,H=576,S=150,ox=320,oy=250,dpr=1,body,raf=0,on=true,lit=1,big=false,started=false,rad=.85,torch=[-.2,-.15],t0=performance.now()/1000,offAt=0,goes=0,last=0;
+let W=640,H=576,S=150,ox=320,oy=250,dpr=1,body,raf=0,on=true,lit=1,big=false,started=false,rad=.85,torch=[-.2,-.15],t0=performance.now()/1000,offAt=0,goes=0,last=0,ownAt=0,own=0,ended=false,wait=0;
 const now=()=>performance.now()/1000,beat=t=>(t-t0)/BEAT;   // it all goes by the clock, so it's got as far as it's got, whether anybody's looking or not
 const RAD=()=>!started?.85:big?1.3:.34;
 function hue(m){const i={0:25,2:62,4:95,5:120,7:165,9:245,10:290}[m%12];return i}
@@ -55,12 +55,13 @@ function tentacles(g,t){const w=still.matches?0:t*.45;g.lineCap="round";
   g.strokeStyle="rgba(245,225,200,.8)";g.lineWidth=.014;g.beginPath();p.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.stroke();g.strokeStyle="rgba(245,225,200,.38)";g.lineWidth=.006;g.beginPath();
   for(let i=6;i<n;i+=2){const[x,y]=p[i],L=.34*Math.sin(Math.min(1,i/n*1.15)*2.7)+.04,b=Math.sin(w*1.3+i*.35)*.06;g.moveTo(x,y);g.bezierCurveTo(x+L*.3,y+.05,x+L*.6,y+.02+b,x+L*.85,y+L*.5+b)}g.stroke()}}
 let lay;function paint(t){if(!lay||lay.width!==c.width||lay.height!==c.height){lay=document.createElement("canvas");lay.width=c.width;lay.height=c.height}
- k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation="source-over";k.fillStyle="#050b16";k.fillRect(0,0,c.width,c.height);if(lit<=.002)return;
+ k.setTransform(1,0,0,1,0,0);k.globalCompositeOperation="source-over";k.fillStyle="#050b16";k.fillRect(0,0,c.width,c.height);if(lit<=.002&&!own)return;
  const g=lay.getContext("2d");g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation="source-over";g.clearRect(0,0,lay.width,lay.height);
- const T=()=>g.setTransform(dpr*S,0,0,dpr*S,ox*dpr,oy*dpr);T();tentacles(g,t);
- const rows=ff=>{for(let r=0;r<8;r++)if(front(r)===ff)for(let j=0;j<COMBS;j++){const s=(j+.5)/COMBS,[x,y]=at(r,s),{e,since,i}=note(r,beat(t)-s*SPAN),nx=PART[r][(i+1)%PART[r].length],gap=(nx[0]-e[0]+LOOP)%LOOP||LOOP,h0=hue(e[2]),mix=Math.max(0,since/gap-.45)/.55,h1=h0+(((hue(nx[2])-h0+540)%360)-180)*mix*mix,col=LUT[((Math.round(h1)%360)+360)%360],f=LOW+(HIGH-LOW)*s,wd=(.03+.085*Math.abs(Math.cos(LONG[r])))*(.4+.6*Math.cos(f))*(ff?1:.8),kick=Math.min(1,since*5)*Math.exp(-since*2.2),a=(ff?1:.34)*(.66+.2*Math.exp(-since*.9)),bow=(.012+.05*kick)*(ff?1:-1),tilt=-Math.sin(LONG[r])*Math.sin(f)*.5*wd;
+ const T=()=>g.setTransform(dpr*S,0,0,dpr*S,ox*dpr,oy*dpr);T();if(!own)tentacles(g,t);
+ const rows=ff=>{for(let r=0;r<8;r++)if(front(r)===ff)for(let j=0;j<COMBS;j++){const s=(j+.5)/COMBS,[x,y]=at(r,s),{e,since,i}=note(r,beat(t)-s*SPAN),nx=PART[r][(i+1)%PART[r].length],gap=(nx[0]-e[0]+LOOP)%LOOP||LOOP,h0=hue(e[2]),mix=Math.max(0,since/gap-.45)/.55,h1=h0+(((hue(nx[2])-h0+540)%360)-180)*mix*mix,col=LUT[own?205:((Math.round(h1)%360)+360)%360],f=LOW+(HIGH-LOW)*s,wd=(.03+.085*Math.abs(Math.cos(LONG[r])))*(.4+.6*Math.cos(f))*(ff?1:.8),kick=Math.min(1,since*5)*Math.exp(-since*2.2),a=(ff?1:.34)*(own?own*Math.max(0,Math.min(1,(still.matches?9:(t-ownAt)*.5)-s*1.2)):.66+.2*Math.exp(-since*.9)),bow=(.012+.05*kick)*(ff?1:-1),tilt=-Math.sin(LONG[r])*Math.sin(f)*.5*wd;
    g.lineCap="round";const line=()=>{g.beginPath();g.moveTo(x-wd,y-tilt);g.quadraticCurveTo(x,y+bow*2,x+wd,y+tilt);g.stroke()};g.globalCompositeOperation="lighter";g.strokeStyle=col[1];g.globalAlpha=a*.16;g.lineWidth=.15;line();g.globalAlpha=a*.4;g.lineWidth=.045;line();g.strokeStyle=col[0];g.globalAlpha=a;g.lineWidth=.014+.006*kick;line()}g.globalAlpha=1;g.globalCompositeOperation="source-over"};
- rows(false);g.setTransform(1,0,0,1,0,0);g.drawImage(body,0,0);T();rows(true);
+ rows(false);g.setTransform(1,0,0,1,0,0);g.globalAlpha=own?own*.3:1;g.drawImage(body,0,0);g.globalAlpha=1;T();rows(true);
+ if(own){k.drawImage(lay,0,0);return}   // no torch: this one's its own
  // and then the torch. Nothing outside it gets drawn at all
  g.globalCompositeOperation="destination-in";const R=rad*1.3,[X,Y]=torch,q=g.createRadialGradient(X,Y,0,X,Y,R);q.addColorStop(0,"rgba(0,0,0,1)");q.addColorStop(.6,"rgba(0,0,0,.92)");q.addColorStop(.8,"rgba(0,0,0,.4)");q.addColorStop(1,"rgba(0,0,0,0)");g.fillStyle=q;g.fillRect(-9,-9,18,18);
  k.setTransform(dpr*S,0,0,dpr*S,ox*dpr,oy*dpr);const h=k.createRadialGradient(X,Y,0,X,Y,R*1.1);h.addColorStop(0,`rgba(190,205,190,${.17*lit})`);h.addColorStop(.65,`rgba(170,195,195,${.09*lit})`);h.addColorStop(1,"rgba(150,180,190,0)");k.fillStyle=h;k.fillRect(-9,-9,18,18);
@@ -80,16 +81,20 @@ function sing(t){if(!ac||!started||!on)return;const AHEAD=.09,q=ac.currentTime;h
   const a=done[r];if(to>a){const l=between(r,Math.max(a,to-3),to);l.slice(-4).forEach(([b,e],i)=>ping(e[2],Math.max(q+i*.03,q+(b-p)*BEAT),w));done[r]=to}
   else if(a-to>.02){between(r,to,Math.min(a,to+3)).slice(0,3).reverse().forEach(([b,e],i)=>ping(e[2],q+i*.03,w*.8));done[r]=to}})}   // going back down it plays it backwards, like turning the handle the wrong way
 function between(r,a,b){const o=[];for(let n=Math.floor(a/LOOP);n<=Math.floor(b/LOOP);n++)for(const e of PART[r]){const x=e[0]+n*LOOP;if(x>a&&x<=b)o.push([x,e])}return o}
-function frame(){raf=0;const t=now(),d=Math.min(.1,t-last);if(t-last>.5)done.fill(null);last=t;if(on&&t-moved>.35&&heard().some(h=>h[0]>.3))home=torch;lit+=Math.sign((on?1:0)-lit)*Math.min(Math.abs((on?1:0)-lit),d/.22);rad+=(RAD()-rad)*Math.min(1,d*9);sing(t);paint(t);if(on||lit>0)run()}
+function frame(){raf=0;const t=now(),d=Math.min(.1,t-last);if(t-last>.5)done.fill(null);last=t;if(on&&t-moved>.35&&heard().some(h=>h[0]>.3))home=torch;own=ownAt&&!on?Math.max(0,Math.min(1,(t-ownAt)/.8,(10-t+ownAt)/3)):0;if(own<=0&&t-ownAt>1)ownAt=0;lit+=Math.sign((on?1:0)-lit)*Math.min(Math.abs((on?1:0)-lit),d/.22);rad+=(RAD()-rad)*Math.min(1,d*9);sing(t);paint(t);if(on||lit>0||ownAt)run()}
 function run(){if(!raf)raf=requestAnimationFrame(frame)}
+/* ---- the end: from the second time it's dark, if you sing right to the last word, it does something by itself */
+const LAST=29;function wait4it(){clearTimeout(wait);if(goes<2||ended)return;const p=beat(now())-heard()[1][1]*SPAN,g=((LAST-p)%LOOP+LOOP)%LOOP;wait=setTimeout(finish,(g<5?g+LOOP:g)*BEAT*1000)}
+function finish(){if(on||ended||document.hidden)return;ended=true;ownAt=now();if(ac){fresh();[65,41,48,53,57,60,69,77].forEach((m,i)=>ping(m,ac.currentTime+i*.13,i?.6:1))}say.textContent=SAY.end;last=now();run()}
 /* ---- the words */
 const SAY={first:"This is a sea gooseberry. It's see-through, it's up to about an inch long, and it gets about by rowing, with eight rows of tiny combs. That's your torch on it. I've given mine a tune.",
 on:"Move the torch about. Every row's got something different, and the one just left of the middle's got Auld Lang Syne. Sing along with it. Then put the torch out, and keep going.",
-off:"No torch, no rainbow. Keep singing!"},
+off:"No torch, no rainbow. Keep singing!",
+long:"Don't touch the torch till you've sung the last word.",end:"That wasn't your torch. The gooseberry did that! I made that bit up, because nobody's sure a real one can."},
 MORE=["","That rainbow's only your light, coming back off the combs. Can it make a light of its own as well? People have looked, and they don't agree.","About that light of its own. Books said yes for about a hundred years. In 1995 two people tried hundreds and got nothing. In 2023 some others, by the Black Sea, poked theirs and got a light."],after=(w,n)=>(w+" "+(MORE[n]||"")).trim();
 const back=w=>`It's got to the word “${w}”. Is that where you'd got to?`,tuned=()=>heard()[1][0]>=.2,lost="It's carried on without you. The tune's on the row just left of the middle.",word=()=>{const s=heard().find(x=>1)[1];return note(1,beat(now())-s*SPAN).e[3]};
 function labels(){go.textContent=!started?"Let's hear it":on?"Torch off":"Torch on";wide.hidden=!started;wide.style.visibility=on?"":"hidden";wide.textContent=big?"Narrower":"Wider"}
-function press(){wake();if(!started){started=true;t0=now()-heard()[1][1]*SPAN*BEAT-.05;done.fill(null);say.textContent=SAY.on}else if(on){on=false;knew=tuned();hush();offAt=now();goes++;done.fill(null);say.textContent=SAY.off}else{on=true;if(ac)fresh();last=now();say.textContent=now()-offAt<1.2?(goes--,SAY.on):after(knew&&tuned()?back(word()):lost,goes);sing(now())}labels();last=now();run()}
+function press(){wake();if(!started){started=true;t0=now()-heard()[1][1]*SPAN*BEAT-.05;done.fill(null);say.textContent=SAY.on}else if(on){on=false;knew=tuned();hush();offAt=now();goes++;done.fill(null);say.textContent=goes>1&&!ended?SAY.long:SAY.off;ownAt=0;wait4it()}else{on=true;clearTimeout(wait);if(ownAt)hush();ownAt=own=0;if(ac)fresh();last=now();say.textContent=now()-offAt<1.2?(goes--,SAY.on):after(knew&&tuned()?back(word()):lost,goes);sing(now())}labels();last=now();run()}
 go.onclick=press;wide.onclick=()=>{wake();big=!big;labels();last=now();run()};
 function aim(e){const b=c.getBoundingClientRect();torch=[(e.clientX-b.left-ox)/S,(e.clientY-b.top-oy)/S];moved=now();if(on)run()}
 let home=torch,moved=0,knew=false,held=false;c.addEventListener("pointerleave",e=>{if(e.pointerType!=="mouse")return;torch=home;if(on)run()});   // on your way to the button the torch goes back to where you were holding it
@@ -98,6 +103,6 @@ c.addEventListener("pointerup",e=>{wake();if(e.pointerType!=="mouse")home=torch}
 c.addEventListener("touchstart",e=>{const b=c.getBoundingClientRect(),q=e.touches[0];held=Math.hypot((q.clientX-b.left-ox)/S,(q.clientY-b.top-oy)/S/TALL)<1.08},{passive:true});c.addEventListener("touchmove",e=>{if(held&&e.cancelable)e.preventDefault()},{passive:false});
 c.addEventListener("pointermove",aim);c.addEventListener("pointerdown",e=>{aim(e);if(!started||!on)press();else wake()});
 c.addEventListener("keydown",e=>{const d={ArrowLeft:[-.09,0],ArrowRight:[.09,0],ArrowUp:[0,-.09],ArrowDown:[0,.09]}[e.key];if(d){torch=[Math.max(-1.5,Math.min(1.5,torch[0]+d[0])),Math.max(-1.4,Math.min(1.9,torch[1]+d[1]))];moved=now();home=torch;if(on)run();e.preventDefault()}else if(e.key==="Enter"||e.key===" "){press();e.preventDefault()}});
-document.addEventListener("visibilitychange",()=>{done.fill(null);if(!document.hidden){last=now();run()}});
+document.addEventListener("visibilitychange",()=>{done.fill(null);if(!document.hidden){last=now();if(!on&&!ownAt)wait4it();run()}});
 new ResizeObserver(size).observe(c);say.textContent=SAY.first;labels();size();run();
 </script></body></html>
