@@ -80,11 +80,11 @@ function sing(t){if(!ac||!started||!on)return;const AHEAD=.09,q=ac.currentTime;h
   const a=done[r];if(to>a){const l=between(r,Math.max(a,to-3),to);l.slice(-4).forEach(([b,e],i)=>ping(e[2],Math.max(q+i*.03,q+(b-p)*BEAT),w));done[r]=to}
   else if(a-to>.02){between(r,to,Math.min(a,to+3)).slice(0,3).reverse().forEach(([b,e],i)=>ping(e[2],q+i*.03,w*.8));done[r]=to}})}   // going back down it plays it backwards, like turning the handle the wrong way
 function between(r,a,b){const o=[];for(let n=Math.floor(a/LOOP);n<=Math.floor(b/LOOP);n++)for(const e of PART[r]){const x=e[0]+n*LOOP;if(x>a&&x<=b)o.push([x,e])}return o}
-function frame(){raf=0;const t=now(),d=Math.min(.1,t-last);last=t;if(on&&t-moved>.35&&heard().some(h=>h[0]>.3))home=torch;lit+=Math.sign((on?1:0)-lit)*Math.min(Math.abs((on?1:0)-lit),d/.22);rad+=(RAD()-rad)*Math.min(1,d*9);sing(t);paint(t);if(on||lit>0)run()}
+function frame(){raf=0;const t=now(),d=Math.min(.1,t-last);if(t-last>.5)done.fill(null);last=t;if(on&&t-moved>.35&&heard().some(h=>h[0]>.3))home=torch;lit+=Math.sign((on?1:0)-lit)*Math.min(Math.abs((on?1:0)-lit),d/.22);rad+=(RAD()-rad)*Math.min(1,d*9);sing(t);paint(t);if(on||lit>0)run()}
 function run(){if(!raf)raf=requestAnimationFrame(frame)}
 /* ---- the words */
 const SAY={first:"This is a sea gooseberry. It's see-through, it's up to about an inch long, and it gets about by rowing, with eight rows of tiny combs. That's your torch on it. I've given mine a tune.",
-on:"Move the torch about. Every row's got something different, and the one just left of the middle's got Auld Lang Syne. Hum along with it. Then put the torch out, and keep going.",
+on:"Move the torch about. Every row's got something different, and the one just left of the middle's got Auld Lang Syne. Sing along with it. Then put the torch out, and keep going.",
 off:"No torch, no rainbow. Keep singing!"},
 MORE=["","That rainbow's only your light, coming back off the combs. Can it make a light of its own as well? People have looked, and they don't agree.","About that light of its own. Books said yes for about a hundred years. In 1995 two people tried hundreds and got nothing. In 2023 some others, by the Black Sea, poked theirs and got a light."],after=(w,n)=>(w+" "+(MORE[n]||"")).trim();
 const back=w=>`It's got to the word “${w}”. Is that where you'd got to?`,tuned=()=>heard()[1][0]>=.2,lost="It's carried on without you. The tune's on the row just left of the middle.",word=()=>{const s=heard().find(x=>1)[1];return note(1,beat(now())-s*SPAN).e[3]};
