@@ -9,7 +9,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 ## What's here
 
 - [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
-- [Put the sound on](#put-the-sound-on): Call for the cup, Turn it till it's a tune, Somebody else's words, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker, Eight ways across, Same drum
+- [Put the sound on](#put-the-sound-on): Is it still singing?, Call for the cup, Turn it till it's a tune, Somebody else's words, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker, Eight ways across, Same drum
 - [Try it](#try-it): Lazy soap, Stir the cat, Why's satin shiny?, A penny lick, Turn it over, It just closes, Eight wheels, Come back, Just the feet, Your arm isn't long enough, The bit before he jumps, Did it push it?, Feet this way, The one that wobbles, One tick of cat, Eating the ship, One candle, It isn't black
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Where've they all come from?, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, One flower, three ways, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
@@ -141,6 +141,14 @@ There's two of you. You're the blue one. The threads are sums I made up. It isn'
 ## Put the sound on
 
 These are for listening to. You can see what's going on as well, if you can't hear it.
+
+### Is it still singing?
+
+![A see-through egg-shaped animal in the dark, with a torch on it. Up its sides are eight rows of tiny combs, glowing pink, yellow, green and blue in bands. Two long thin tentacles hang down underneath](pictures/is-it-still-singing.png)
+
+There's a sea gooseberry in the dark, and you've got a torch. Shine it on the combs and see what they do. Then put it out. Put the sound on. Which colour's which note is made up, and so is how many combs it's got. A computer's listened to it and nobody with ears has. If you want to see a real one, look in rock pools, about the beginning of summer.
+
+[Put the torch on it](https://danielvaughan.com/joos-portfolio/play/is-it-still-singing.html).
 
 ### Call for the cup
 
