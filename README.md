@@ -20,7 +20,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
 - [Round our way](#round-our-way): My side of the desk, The river under the road, Who else was in Macclesfield?, If you'd rung us up, Whose job was the noughts?, Who ruled the squares?, What the telly does to a dot, You can only score if you're serving, Where the picture comes from, Where a tape goes, One square, one stitch, The glass roof, Do the two rivers meet?, Where a twelve-inch came from, How a sprite gets into a magazine
 - [Play](#play): The mug, Whose tune is it?, The night mail, One jump, The bright shell, Dinner time, Eight foxes, Doily, Not too far ahead, Until it stops, Two sticks each, The light left on, Yellow and Cyan, A tune in numbers, Have I had this one?
-- [Spectrum tricks](#spectrum-tricks): Chunter, Dotter, What Chunter is, and how I made it quicker, After hours, The Silver Swan, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
+- [Spectrum tricks](#spectrum-tricks): Chunter, Dotter, What Chunter is, and how I made it quicker, After hours, The Silver Swan, Seventeen AI words, Duck or rabbit, The cave, Dez's theme, two ways, Greetings, Move me, What colour is it now?, One colour, The red and white ball, Weave a sum, Add up the water, Nothing is hid, Find him in the dark, on a Spectrum
 
 ## Meet somebody
 
@@ -1227,6 +1227,14 @@ Everybody's gone home, and somebody's left the music on. Every light in the mill
 In 1773 somebody made a swan out of silver, sat on water made of glass. She's got three springs in her: one's the water, one's the tune and one's the swan. So here are the three keys. Put the sound on. Hold a key to wind it up. You don't have to wind them all, and you don't have to be quick. Count the fish.
 
 [Play it](https://danielvaughan.com/joos-portfolio/play/tape.html?silver-swan), [get the tape](tapes/silver-swan.tap).
+
+### Seventeen AI words
+
+![A wooden table in lamplight, with strips of card laid out on it in rows, like a letter made of labels. They say: A large language model with 70 billion parameters. A transformer, trained on 15 trillion tokens, with a 128K context window. Run it at temperature 0.7. The jargon's on red card, and the ordinary words are on white](pictures/seventeen-words.png)
+
+There's a sentence about AI at the start, and it's nearly all jargon. I show you what each word is, on a Spectrum and on my table, one at a time. Then you have another go at reading it. Seven minutes. The pictures of me and my voice are made with AI. What's on the Spectrum's screen is the real program, and it isn't sped up. I've turned the little notes right down since the last go, and nobody's listened to it yet. It's on YouTube as well.
+
+[Watch it](films/seventeen-words.mp4).
 
 ### Duck or rabbit
 

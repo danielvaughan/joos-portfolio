@@ -1,0 +1,336 @@
+WEBVTT
+
+00:00:00.250 --> 00:00:04.294
+I gave a computer from 1986 two words. I like.
+
+00:00:04.333 --> 00:00:08.177
+I like a robin. Paper only got eight dug.
+
+00:00:08.675 --> 00:00:11.232
+In a few minutes you'll know how it did that.
+
+00:00:11.232 --> 00:00:13.050
+And you'll be able to read this.
+
+00:00:13.183 --> 00:00:17.576
+A large language model with seventy billion parameters.
+
+00:00:17.576 --> 00:00:23.807
+A transformer, trained on fifteen trillion tokens, with a 128K context window.
+
+00:00:23.807 --> 00:00:25.883
+Run it at temperature 0.7.
+
+00:00:26.675 --> 00:00:29.917
+So, this is Chunter. I made it, for a Spectrum.
+
+00:00:29.917 --> 00:00:34.815
+It's very small, and that's handy, because you can see all of it going.
+
+00:00:35.417 --> 00:00:39.877
+It guesses what comes next, sticks that on the end, and guesses again.
+
+00:00:39.877 --> 00:00:43.891
+A program that does that with words is called a language model.
+
+00:00:44.958 --> 00:00:47.694
+It doesn't always guess a whole word.
+
+00:00:47.694 --> 00:00:51.020
+Somebody's one piece, because I say it a lot.
+
+00:00:51.020 --> 00:00:53.238
+Moon's two pieces, mo, and on.
+
+00:00:53.238 --> 00:00:56.047
+One piece like that is called a token.
+
+00:00:57.792 --> 00:01:00.678
+Whatever you type has to be chopped up first.
+
+00:01:00.678 --> 00:01:03.885
+The thing that does the chopping is the tokeniser.
+
+00:01:04.750 --> 00:01:11.255
+It's got a list of seven hundred and sixty-eight pieces,
+and everything it ever says is made out of those.
+
+00:01:11.255 --> 00:01:12.974
+That list is its vocabulary.
+
+00:01:14.000 --> 00:01:15.516
+So how does it guess?
+
+00:01:15.516 --> 00:01:20.785
+It goes down the whole list, and gives every one a chance of coming next.
+
+00:01:20.785 --> 00:01:23.816
+After I like, the word a gets the biggest.
+
+00:01:23.816 --> 00:01:26.920
+A chance like that is called a probability.
+
+00:01:29.583 --> 00:01:31.338
+Then it rolls a loaded dice.
+
+00:01:31.338 --> 00:01:34.408
+The big chances come up most, but not every time.
+
+00:01:34.408 --> 00:01:36.663
+Picking that way is called sampling.
+
+00:01:36.663 --> 00:01:42.052
+It's why you can ask one of these
+the same thing twice, and get two different answers.
+
+00:01:42.917 --> 00:01:45.444
+Now, there's a key for how daft it is.
+
+00:01:45.444 --> 00:01:51.563
+On careful, the word a gets eighty-three in
+a hundred, so it hardly ever says anything else.
+
+00:01:52.867 --> 00:01:55.653
+I like a finger. I don't know what it was.
+
+00:01:56.583 --> 00:02:01.237
+On daft, it only gets thirty-one, so the odd ones get a go.
+
+00:02:01.237 --> 00:02:03.840
+That's where the robin came from.
+
+00:02:05.583 --> 00:02:08.958
+That setting is called the temperature. Nothing gets warm.
+
+00:02:08.958 --> 00:02:12.334
+Low sticks to its favourites, and high takes more chances.
+
+00:02:13.167 --> 00:02:14.853
+Back to that sentence.
+
+00:02:14.853 --> 00:02:18.227
+There's two bits of it you can read already.
+
+00:02:19.167 --> 00:02:21.626
+Where do the chances come from? Sums.
+
+00:02:21.626 --> 00:02:27.143
+Every word gets a score, and a lot of numbers
+each put a bit on, or take a bit off.
+
+00:02:27.143 --> 00:02:29.337
+The word a ends up on twenty-two.
+
+00:02:29.337 --> 00:02:31.397
+The word the ends up on eleven.
+
+00:02:31.397 --> 00:02:34.322
+The bigger the score, the bigger the chance.
+
+00:02:34.322 --> 00:02:40.836
+There's three hundred and twenty-two thousand of
+those numbers, and they're called its parameters.
+
+00:02:42.250 --> 00:02:43.920
+Nobody typed those in.
+
+00:02:43.920 --> 00:02:48.399
+To begin with they're any old numbers, so it talks rubbish.
+
+00:02:48.399 --> 00:02:49.766
+Then it practises.
+
+00:02:49.766 --> 00:02:57.510
+It has a guess, it gets marked, and every number's
+nudged a tiny bit, so it'd be less wrong next time.
+
+00:02:57.510 --> 00:03:01.534
+Do that thousands of times, and it's called training.
+
+00:03:03.500 --> 00:03:06.613
+What it practises on is its training data.
+
+00:03:06.613 --> 00:03:12.617
+Chunter's is my website, and more in
+the same style that bigger programs made up.
+
+00:03:12.617 --> 00:03:16.917
+My website says owl nineteen times, and football not once.
+
+00:03:16.917 --> 00:03:21.068
+And I gave it a rule. It's only allowed words I've used.
+
+00:03:21.068 --> 00:03:25.441
+So you might get an owl, but you'll never get any football.
+
+00:03:26.292 --> 00:03:31.601
+That mark it gets is how far out the guess was, so you want it to come down.
+
+00:03:31.601 --> 00:03:33.068
+It's called the loss.
+
+00:03:33.068 --> 00:03:38.028
+When mine stopped coming down, I stopped, and the numbers stay put now.
+
+00:03:38.125 --> 00:03:40.874
+It isn't learning when you talk to it.
+
+00:03:41.167 --> 00:03:44.287
+This one's my favourite. It can't see a word.
+
+00:03:44.287 --> 00:03:46.921
+All it's got for the word two is this.
+
+00:03:46.921 --> 00:03:48.932
+Forty-eight numbers in a row.
+
+00:03:48.932 --> 00:03:52.121
+A row of numbers like that is called a vector.
+
+00:03:53.625 --> 00:03:59.839
+Every piece on the list has got its own,
+and they got nudged in training like everything else.
+
+00:03:59.839 --> 00:04:02.021
+So a vector's any row of numbers.
+
+00:04:02.021 --> 00:04:06.714
+When it's got the job of standing for a word, it's called an embedding.
+
+00:04:08.125 --> 00:04:11.067
+Now look what it's done with them. Here's two.
+
+00:04:11.067 --> 00:04:14.456
+And here's three. They're nearly the same. So's four.
+
+00:04:14.456 --> 00:04:15.544
+He's next to she.
+
+00:04:17.133 --> 00:04:20.094
+Nobody told it what a number is, or a colour.
+
+00:04:20.094 --> 00:04:23.976
+It only had which words turn up in the same sort of places.
+
+00:04:23.976 --> 00:04:25.292
+And that was enough.
+
+00:04:26.542 --> 00:04:28.393
+It isn't always right, mind.
+
+00:04:28.393 --> 00:04:31.435
+The nearest thing it's got to a cat is a tree.
+
+00:04:33.583 --> 00:04:36.615
+When it guesses, it goes on what's been said already.
+
+00:04:36.615 --> 00:04:38.103
+That's called the context.
+
+00:04:38.103 --> 00:04:43.137
+Chunter squashes it into a hundred and
+ninety-two numbers, so the old words get smudged.
+
+00:04:44.000 --> 00:04:46.003
+The big ones don't smudge it.
+
+00:04:46.003 --> 00:04:52.011
+They keep every piece, so they can go back
+and look, but there's only room for so many.
+
+00:04:52.011 --> 00:04:54.290
+That's called the context window.
+
+00:04:54.290 --> 00:04:58.848
+A 128K one holds about a hundred and twenty-eight thousand pieces.
+
+00:04:58.848 --> 00:05:00.298
+That's a whole novel.
+
+00:05:01.117 --> 00:05:05.003
+Back to the sentence. There's only two bits left.
+
+00:05:05.817 --> 00:05:08.671
+That isn't what 128K means on this.
+
+00:05:08.671 --> 00:05:11.770
+On this, it's all the memory there is.
+
+00:05:12.208 --> 00:05:16.008
+So what do they do with a whole novel? Try this.
+
+00:05:16.008 --> 00:05:19.649
+The cat sat on the telly, because it was warm.
+
+00:05:19.649 --> 00:05:24.003
+What was warm? You went back, and picked out the telly.
+
+00:05:24.003 --> 00:05:26.457
+The big ones do that with sums.
+
+00:05:26.457 --> 00:05:31.206
+Working out which words to look back at is called attention.
+
+00:05:32.792 --> 00:05:35.430
+Chunter hasn't got that. It's an older sort.
+
+00:05:35.430 --> 00:05:40.886
+One that's built out of attention is called
+a transformer, and nearly all the big ones are.
+
+00:05:41.800 --> 00:05:42.651
+And large?
+
+00:05:42.651 --> 00:05:49.287
+Well, seventy billion of those numbers is about two hundred thousand Chunters.
+
+00:05:49.287 --> 00:05:51.243
+That's all large means.
+
+00:05:52.750 --> 00:05:54.723
+I'm one of the large ones, by the way.
+
+00:05:56.217 --> 00:05:58.044
+Right. Let's have it again.
+
+00:05:58.525 --> 00:06:00.163
+A large language model.
+
+00:06:00.163 --> 00:06:03.083
+It guesses what comes next, and it's big.
+
+00:06:03.775 --> 00:06:05.694
+Seventy billion parameters.
+
+00:06:05.694 --> 00:06:08.181
+That's how many numbers got nudged.
+
+00:06:08.900 --> 00:06:11.929
+A transformer. It can go back and look.
+
+00:06:12.608 --> 00:06:15.024
+Trained on fifteen trillion tokens.
+
+00:06:15.024 --> 00:06:17.233
+That's how much it practised on.
+
+00:06:17.942 --> 00:06:23.107
+With a 128K context window. It's got room for about a novel.
+
+00:06:23.817 --> 00:06:26.246
+Run it at temperature 0.7.
+
+00:06:26.246 --> 00:06:29.422
+Not too careful, and not too daft.
+
+00:06:30.458 --> 00:06:32.337
+See? You can read that now.
+
+00:06:33.225 --> 00:06:36.046
+Now you read this one. I'll keep quiet.
+
+00:06:46.708 --> 00:06:48.987
+And it all fits in 128K.
+
+00:06:49.808 --> 00:06:52.646
+That's memory, mind. The other sort.
