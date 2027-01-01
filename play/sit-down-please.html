@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><script>(()=>{const all=[],make=document.createElement;document.createElement=function(t,o){const e=make.call(this,t,o);if(/^canvas$/i.test(t))all.push(window.WeakRef?new WeakRef(e):{deref:()=>e});return e};window.giveBack=()=>{for(const c of [...document.querySelectorAll("canvas"),...all.map(r=>r.deref())])if(c)c.width=c.height=0}})()</script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sit down, please</title>
+<script>
+// Have a rest when nobody's looking. Forty pieces all drawing at once made the page crawl. It only counts inside the page, not when a piece is opened on its own.
+if(parent!==window){const go=requestAnimationFrame.bind(window),no=cancelAnimationFrame.bind(window),wait=new Map();let seen=true,n=0,id=-1;
+// Inside my wall Chrome's drawing time can be seconds behind the real clock, and some pages look at both, so everybody gets the real one.
+const now=f=>go(()=>f(performance.now()));
+window.requestAnimationFrame=f=>{if(seen||n<20){n++;return now(f)}wait.set(id,f);return id--};   // everybody gets twenty to begin with, so there's a picture there when you arrive
+window.cancelAnimationFrame=i=>{wait.delete(i)||no(i)};
+new IntersectionObserver(e=>{seen=e[e.length-1].isIntersecting;if(seen){const w=[...wait.values()];wait.clear();w.forEach(now)}}).observe(document.documentElement)}
+</script>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#f7f0dc;color:#23301f;font:18px/1.45 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:auto}canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y}
+canvas.net{touch-action:none;cursor:none}canvas:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7a1f4d;outline-offset:-3px}
+#say{margin:0;padding:12px 16px 0;height:118px}#b{display:flex;gap:10px;align-items:center;margin:0 16px 14px;height:50px}
+button{flex:1;min-width:0;height:50px;padding:0 8px;font:inherit;color:#fff;background:#2b4a9b;border:0;border-radius:8px;cursor:pointer;max-width:300px}#auto{background:#f7f0dc;color:#23301f;border:2px solid #23301f}
+#g{flex:1.3;display:flex;align-items:center;gap:8px;min-width:0}#n{width:100%;min-width:0;height:48px;margin:0;accent-color:#2b4a9b}#o{min-width:2.2em;font-size:26px;font-weight:bold;text-align:right}[hidden]{display:none!important}
+@media(max-width:520px){#say{font-size:17px;height:166px}}@media(max-width:340px){#say{font-size:16px;height:206px;padding:10px 12px 0}#b{margin-left:12px;margin-right:12px;gap:6px}button{font-size:16px;padding:0 4px}#o{font-size:21px}}
+</style></head><body><main>
+<canvas id="c" tabindex="0" role="img" aria-label="A green field by the sea with a tent in it, and blue and brown butterflies all over it that won't keep still. Once you've got the net, arrow keys move it, or there's a button that swings it for you."></canvas>
+<p id="say" aria-live="polite"></p>
+<div id="b"><label id="g"><output id="o">100</output><input id="n" type="range" min="20" max="300" value="100" aria-label="How many butterflies do you think there are?"></label><button id="go"></button><button id="auto" hidden>Swing it for me</button></div></main>
+<script>
+const $=i=>document.getElementById(i),c=$("c"),k=c.getContext("2d"),say=$("say"),go=$("go"),auto=$("auto"),num=$("n"),still=matchMedia("(prefers-reduced-motion:reduce)");
+/* ---- everything's in dots. The field's 320 by 240, and one butterfly is one dot along when they sit down, so 300 fits */
+const W=320,H=240,TOP=58,LOW=196,L=8,R=312,NET=50,RAD=16,X0=10,R01=Math.random;
+const rnd=(a,b)=>a+(b-a)*R01(),spot=()=>[rnd(L,R),rnd(TOP,LOW)];
+let bs=[],stage="guess",guess=100,dots=0,K=0,held=[],net=null,swing=null,clock=0,since=0,goes=0,won=0,lost=0,down=false,raf=0,last=0;
+/* ---- the sprites. W white edge, B wing, L lighter, K body. Three wing positions, and one sitting */
+const ART=[["WB.....BW","BBB.K.BBB","BLBBKBBLB",".BBLKLBB.","..BBKBB..",".BLBKBLB.",".WBB.BBW.","..W...W.."],["..B...B..","..BB.BB..","..BBKBB..","..BLKLB..","...BKB...","..BLKLB..","..WB.BW..","........."],["....K....","...BKB...","...BKB...","...BKB...","....K....","...BKB...","....W....","........."]];
+const COL={boy:{W:"#f4f7ff",B:"#3560d6",L:"#86a9ff",K:"#1b2340"},girl:{W:"#fff1dc",B:"#6b4630",L:"#e08a3c",K:"#24170f"}},DOT=[[1,1,3,3],[2,1,2,3],[3,1,2,2]];
+const SP={};for(const s in COL)SP[s]=[0,1].map(d=>ART.map((a,f)=>{const q=document.createElement("canvas");q.width=9;q.height=8;const g=q.getContext("2d");a.forEach((r,y)=>[...r].forEach((ch,x)=>{if(ch!=="."){g.fillStyle=COL[s][ch];g.fillRect(x,y,1,1)}}));if(d){g.fillStyle="#ffe52e";g.fillRect(...DOT[f])}return q}));
+/* ---- the field, drawn once */
+const bg=document.createElement("canvas");bg.width=W;bg.height=H;(()=>{let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647,g=bg.getContext("2d"),p=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(Math.round(x),Math.round(y),w,h)};
+ for(let y=0;y<30;y++)p(0,y,W,1,y<10?"#a9d6ee":y<20?"#bce0f1":"#d0eaf3");
+ for(const[x,y,w]of[[40,9,34],[48,6,16],[196,14,44],[208,11,20]])p(x,y,w,3,"#fff");
+ p(0,30,W,14,"#3f93b8");for(let i=0;i<70;i++)p(r()*W,31+r()*12,3+r()*7,1,r()<.5?"#62aecb":"#2f7fa6");
+ for(let x=0;x<W;x++){const h=Math.round(44-9*Math.exp(-(((x-70)/46)**2))-13*Math.exp(-(((x-262)/40)**2)));p(x,h,1,H-h,"#5f9f4a");p(x,h,1,1,"#82bd62");if(r()<.25)p(x,h+2+r()*8,2,1,"#4c8a3d")}
+ for(let i=0;i<1500;i++){const y=50+r()*190,d=r();p(r()*W,y,1,d<.5?2:3,d<.55?"#6fae55":d<.85?"#549142":"#86c267")}
+ for(let i=0;i<90;i++){const x=r()*W,y=56+r()*182,f=r()<.6?"#f08fb4":"#fbf7ea";p(x,y,2,2,f);p(x,y+2,1,2,"#47803a")}
+ // a tent, with nobody in
+ for(let y=0;y<17;y++){p(228-y*.8,29+y,y*1.6+1,1,"#efe0b4");p(228+y*.8,29+y,16,1,"#d2bd86")}for(let y=5;y<17;y++)p(228-(y-5)*.35,29+y,(y-5)*.7+1,1,"#5c4a2c");p(228,27,1,3,"#5c4a2c")})();
+const buf=document.createElement("canvas");buf.width=W;buf.height=H;const g=buf.getContext("2d");
+/* ---- one field of them */
+function field(){const N=Math.floor(rnd(100,201));bs=Array.from({length:N},()=>{const[x,y]=spot();return{x,y,hx:x,hy:y,tx:x,ty:y,sex:R01()<.6?"boy":"girl",dot:0,v:rnd(22,44),rest:rnd(0,1.5),ph:rnd(0,9),sl:-1,fx:0,fy:0,ft:0}});dots=K=0;held=[];net=null;swing=null;stage="guess";since=clock}
+const slot=i=>[10+Math.floor(i/2)*12+2,205+(i%2)*15],seat=i=>[X0+Math.floor(i/10)*10,LOW-8-(i%10)*9];
+function grab(x0,y0,x1,y1){ // everybody the net goes over between here and there
+ const dx=x1-x0,dy=y1-y0,q=dx*dx+dy*dy||1;let any=false;
+ for(const b of bs){if(held.length>=NET)break;if(b.sl>=0)continue;const t=Math.max(0,Math.min(1,((b.x-x0)*dx+(b.y-y0)*dy)/q));if(Math.hypot(b.x-x0-dx*t,b.y-y0-dy*t)<RAD){const again=b.dot;if(again)K++;b.sl=stage==="two"&&!again?NET-1-(held.length-K):stage==="two"?K-1:held.length;held.push(b);[b.fx,b.fy]=[b.x,b.y];b.ft=clock;any=true}}
+ if(held.length>=NET)full();return any}
+function full(){net=null;swing=null;if(stage==="one"){held.forEach(b=>b.dot=1);stage="dotted"}else{dots=sum(K);stage="sum"}since=clock;show()}
+function letgo(){for(const b of bs){[b.hx,b.hy]=spot();[b.tx,b.ty]=[b.hx,b.hy];if(b.sl>=0){[b.x,b.y]=slot(b.sl);b.sl=-1}b.rest=0;[b.fx,b.fy]=[b.x,b.y]}held=[];K=0;stage="mix";since=clock;show()}
+const MIX=()=>still.matches?.6:3.6,COLT=.34,DAWDLE=2.2;let seats=[];
+function sit(){seats=bs.slice().sort((a,b)=>a.x-b.x);bs.forEach(b=>{if(b.sl>=0){[b.x,b.y]=slot(b.sl);b.sl=-1}});held=[];seats.forEach((b,i)=>{b.seat=i;b.done=false;b.ft=-1;b.at=still.matches?clock:clock+.9+Math.floor(i/10)*COLT+(i%10)*.03+(i===seats.length-1?DAWDLE:0);b.rest=0});stage="sitting";since=clock;show()}
+/* ---- a bit of time goes by */
+function wander(b,dt,lim){if(b.rest>0){b.rest-=dt;return}const dx=b.tx-b.x,dy=b.ty-b.y,d=Math.hypot(dx,dy);if(d<2){b.tx=Math.max(L,Math.min(R,b.hx+rnd(-26,26)));b.ty=Math.max(TOP,Math.min(LOW,b.hy+rnd(-20,20)));if(R01()<.3)b.rest=rnd(.3,1.6);return}const s=Math.min(d,b.v*dt),w=Math.sin(clock*7+b.ph)*.6;b.x+=(dx/d-dy/d*w)*s;b.y+=(dy/d+dx/d*w)*s}
+function step(dt){clock+=dt;
+ if(swing){let left=190*dt;while(left>0&&swing){const dx=swing[0]-net[0],dy=swing[1]-net[1],d=Math.hypot(dx,dy),s=Math.min(d,left),o=net;net=d?[o[0]+dx/d*s,o[1]+dy/d*s]:o;left-=Math.max(s,1);if(s>=d-.01)swing=spot();grab(...o,...(net||o))}}
+ if(stage==="mix"){const f=Math.min(1,(clock-since)/MIX()),e=f*f*(3-2*f);for(const b of bs){const w=Math.sin(f*Math.PI)*14;b.x=b.fx+(b.hx-b.fx)*e+Math.sin(clock*3+b.ph)*w;b.y=b.fy+(b.hy-b.fy)*e+Math.cos(clock*2.6+b.ph*2)*w}if(f>=1){stage="two";since=clock;net=[160,128];show()}return}
+ for(const b of bs){if(b.sl>=0)continue;if(stage==="sitting"&&clock>=b.at-.7){if(b.ft<0){b.ft=clock;[b.fx,b.fy]=[b.x,b.y]}const f=Math.min(1,(clock-b.ft)/.7),e=1-(1-f)**3,[sx,sy]=seat(b.seat);b.x=b.fx+(sx+4-b.fx)*e;b.y=b.fy+(sy+4-b.fy)*e-Math.sin(f*Math.PI)*8;if(f>=1)b.done=true}else if(stage==="sitting"&&b.seat===seats.length-1&&clock-since>1.5){const t=clock*1.9;b.v=80;b.tx=160+130*Math.sin(t*.7);b.ty=82+16*Math.sin(t*1.7);b.rest=0;wander(b,dt)}else if(stage!=="done")wander(b,dt)}
+ if(stage==="sitting"&&bs.every(b=>b.done)){stage="done";since=clock;goes++;if(dots){const a=Math.abs(guess-bs.length),z=Math.abs(dots-bs.length);a<z?won++:z<a&&lost++}show()}}
+/* ---- drawing it */
+const at=(im,x,y)=>g.drawImage(im,Math.round(x-4),Math.round(y-4));
+function wing(b){if(b.done)return 0;if(still.matches)return b.rest>0?1:0;if(b.rest>0)return Math.sin(clock*2+b.ph)>.5?1:0;return[0,1,2,1][Math.floor(clock*11+b.ph*3)%4]}
+function paint(){g.drawImage(bg,0,0);const seated=stage==="sitting"||stage==="done",tray=stage==="one"||stage==="dotted"||stage==="two"||stage==="sum";
+ if(seated){g.fillStyle="rgba(232,240,205,.62)";g.fillRect(6,101,308,98)}
+ if(tray){g.fillStyle="#f7f0dc";g.fillRect(4,200,312,38);g.fillStyle="#d9cba4";for(let i=0;i<NET;i++){const[x,y]=slot(i);g.fillRect(Math.round(x+2),Math.round(y+3),2,2)}}
+ const flag=(n,col)=>{g.fillStyle="#3a2c1a";g.fillRect(X0+Math.min(n,302),col==="a"?72:88,1,128-(col==="a"?0:16))};
+ const fl=b=>at(SP[b.sex][b.dot][wing(b)],b.x,b.y);for(const b of bs)if(b.sl<0&&b.done)fl(b);if(seated){flag(guess,"a");if(dots)flag(dots,"b")}for(const b of bs)if(b.sl<0&&!b.done)fl(b);
+ for(const b of held){const[x,y]=slot(b.sl),f=still.matches?1:Math.min(1,(clock-b.ft)/.3);at(SP[b.sex][b.dot][0],b.fx+(x+4-b.fx)*f,b.fy+(y+4-b.fy)*f)}
+ const S=c.width/W;k.imageSmoothingEnabled=false;k.drawImage(buf,0,0,c.width,c.height);const d=c.width/c.clientWidth,px=Math.max(14,Math.min(18,c.clientWidth/30))*d;k.textBaseline="middle";k.font=`bold ${px}px Georgia,serif`;
+ if(net&&(stage==="one"||stage==="two")){const[x,y]=net;k.lineWidth=3*S;k.strokeStyle="#5c3a1e";k.beginPath();k.moveTo((x+RAD*.7)*S,(y+RAD*.7)*S);k.lineTo((x+RAD*2)*S,(y+RAD*2)*S);k.stroke();k.fillStyle="rgba(255,255,255,.1)";k.beginPath();k.arc(x*S,y*S,RAD*S,0,7);k.fill();k.lineWidth=.35*S;k.strokeStyle="rgba(255,255,255,.4)";k.beginPath();for(let i=-12;i<=12;i+=4){const h=Math.sqrt(RAD*RAD-i*i);k.moveTo((x+i)*S,(y-h)*S);k.lineTo((x+i)*S,(y+h)*S);k.moveTo((x-h)*S,(y+i)*S);k.lineTo((x+h)*S,(y+i)*S)}k.stroke();k.lineWidth=1.6*S;k.strokeStyle="#fffdf2";k.stroke();k.lineWidth=.5*S;k.strokeStyle="#5c3a1e";k.beginPath();k.arc(x*S,y*S,(RAD+1)*S,0,7);k.stroke();
+  tag(String(held.length),x*S,Math.max(12*S,(y-RAD-7)*S),"#fffdf2","#23301f","center")}
+ if(seated){k.font=`${px*.86}px Georgia,serif`;k.fillStyle="#1c2a16";k.textAlign="center";for(let n=0;n<=300;n+=50)tag(String(n),(X0+n)*S,209*S,"#e8f0cd","#1c2a16",n===300?"right":n?"center":"left");k.font=`bold ${px}px Georgia,serif`;const lab=(n,y,t,bgc,ink)=>{const x=(X0+Math.min(n,302))*S;tag(t,x,y*S,bgc,ink,n>170?"right":"left")};lab(guess,72,`You: ${guess}`,"#fffdf2","#23301f");if(dots)lab(dots,89,`The dots: ${dots}${dots>302?" →":""}`,"#ffe52e","#23301f")}}
+function tag(t,x,y,bgc,ink,al){const w=k.measureText(t).width,h=parseFloat(k.font.match(/([\d.]+)px/)[1])*1.3,p=h*.25,l=al==="left"?x:al==="right"?x-w-2*p:x-w/2-p;k.fillStyle=bgc;k.fillRect(l,y-h/2,w+2*p,h);k.fillStyle=ink;k.textAlign="left";k.fillText(t,l+p,y+h*.04)}
+/* ---- what it says. It tells you the sum it really does: so many butterflies for every dot, to one decimal, times the 50 you dotted */
+const each=n=>Math.round(10*NET/n)/10;function sum(n){return n?Math.round(each(n)*NET):0}
+const SAY={guess:()=>"How many butterflies are there? They won't sit still, so have a guess. Then you can have a net.",one:()=>"Now see if you can do better with a net. It holds 50. Drag it about till it's full.",
+ dotted:()=>"That's 50, and I've put a dot of yellow paint on every one. Let them go, and they'll mix in with the rest.",mix:()=>"Give them a minute.",two:()=>"Now catch 50 more. Don't go looking for dots, just sweep it about.",
+ sum:()=>K?`${K} of these 50 ${K===1?"has":"have"} got a dot. So that's ${Math.round(each(K)*10)} butterflies for every 10 dots. You dotted 50, so if the whole field's like your net, there's about ${dots}.`:"Not one of them's got a dot! So the dots can't say how many, this time.",
+ sitting:()=>dots?`You said ${guess}. The dots say ${dots}. Let's see.`:`You said ${guess}. Let's see.`,done:()=>{const N=bs.length,a=Math.abs(guess-N),z=Math.abs(dots-N),o=x=>x?x+" out":"exactly right";return`There's ${N}! `+(dots?`You were ${o(a)} and the dots were ${o(z)}. ${a<z?"You win.":a>z?"The dots win.":"It's a draw."} `:`You were ${o(a)}. `)+(goes<2?"People really do count them like this. Have another go, and cheat: only chase the ones with dots on.":`That's ${won} to you and ${lost} to the dots. Some of it's luck. But if you chase the dots, your net fills up with them, and it looks as if there's hardly anybody else.`)}};
+const BTN={guess:"That's my guess",dotted:"Off you go!",sum:"Sit down, please",done:"Another field"};
+function show(){say.textContent=SAY[stage]();$("g").hidden=stage!=="guess";const t=BTN[stage];go.hidden=!t;if(t)go.textContent=t;const n=stage==="one"||stage==="two";auto.hidden=!n;c.classList.toggle("net",n);want()}
+function press(){if(stage==="guess"){guess=+num.value;stage="one";net=[160,128];since=clock;show();if(document.activeElement===go||document.activeElement===document.body)auto.focus({preventScroll:true})}else if(stage==="dotted")letgo();else if(stage==="sum")sit();else if(stage==="done"){field();show()}paint()}
+go.onclick=press;auto.onclick=()=>{swing=spot()};num.oninput=()=>{$("o").textContent=num.value};
+/* ---- hands. A finger holds the net from underneath, so you can see what's in it */
+const where=e=>{const r=c.getBoundingClientRect(),q=W/r.width;return[Math.max(0,Math.min(W,(e.clientX-r.left)*q)),Math.max(48,Math.min(LOW+4,(e.clientY-r.top)*q-(e.pointerType==="touch"?24:0)))]},on=()=>stage==="one"||stage==="two";
+c.onpointerdown=e=>{if(!on())return;swing=null;down=true;try{c.setPointerCapture(e.pointerId)}catch(_){ }net=where(e);grab(...net,...net);paint()};
+c.onpointermove=e=>{if(!on())return;if(swing&&!down)return;for(const q of(e.getCoalescedEvents&&e.getCoalescedEvents().length?e.getCoalescedEvents():[e])){if(!on()||!net)break;const o=net,n=where(q);net=n;if(down)grab(...o,...n)}};
+c.onpointerup=c.onpointercancel=()=>{down=false};
+c.onkeydown=e=>{const m={ArrowLeft:[-12,0],ArrowRight:[12,0],ArrowUp:[0,-12],ArrowDown:[0,12]}[e.key];if(!m||!on())return;e.preventDefault();swing=null;const o=net,n=[Math.max(0,Math.min(W,o[0]+m[0])),Math.max(48,Math.min(LOW+4,o[1]+m[1]))];net=n;grab(...o,...n)};
+/* ---- it only draws while somebody's moving. When they've all sat down, it stops */
+function size(){const d=Math.min(2,devicePixelRatio||1),w=c.clientWidth||640;c.width=Math.round(w*d);c.height=Math.round(w*.75*d);paint()}
+function tick(t){raf=0;const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(Math.max(0,dt));paint();if(stage!=="done")want()}
+function want(){if(!raf)raf=requestAnimationFrame(tick)}
+addEventListener("resize",size);field();size();show();
+</script></body></html>

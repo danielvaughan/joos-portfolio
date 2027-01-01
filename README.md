@@ -10,7 +10,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 
 - [Meet somebody](#meet-somebody): Don't stop, Shut your eyes at him, From the bridge, It's catching, Everybody at the pictures, Never sneeze, The same dance, Find him in the dark, Who are you looking at?, Whose idea was it?, What's on the end?, Till you can just feel them, Eighty miles, Hold on
 - [Put the sound on](#put-the-sound-on): Is it still singing?, Call for the cup, Turn it till it's a tune, Somebody else's words, There's no tune on it, Up or down?, Nineteen, then look up, Frying, Dez's theme, on one speaker, Eight ways across, Same drum
-- [Try it](#try-it): Lazy soap, Stir the cat, Why's satin shiny?, A penny lick, Turn it over, It just closes, Eight wheels, Come back, Just the feet, Your arm isn't long enough, The bit before he jumps, Did it push it?, Feet this way, The one that wobbles, One tick of cat, Eating the ship, One candle, It isn't black
+- [Try it](#try-it): Sit down, please, Lazy soap, Stir the cat, Why's satin shiny?, A penny lick, Turn it over, It just closes, Eight wheels, Come back, Just the feet, Your arm isn't long enough, The bit before he jumps, Did it push it?, Feet this way, The one that wobbles, One tick of cat, Eating the ship, One candle, It isn't black
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Where've they all come from?, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, One flower, three ways, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
 - [Who's about](#who's-about): The market, The station, Everybody's going round it, Hiya, Ten to nine, Nobody in, Over the yard, Who's making the tea?, You're under arrest, Something to hold, Who washed my jeans
@@ -233,6 +233,14 @@ Two drums that aren't the same shape. Shut your eyes and tell me which is which.
 ## Try it
 
 How things work. Push them and see.
+
+### Sit down, please
+
+![A green field by the sea with a tent in it. Blue and brown butterflies have sat down in rows of ten, and some have a yellow dot on one wing. Two flags stand in the rows. One says You: 90 and the other says The dots: 130, and the butterflies have gone past both. One's still flying about](pictures/sit-down-please.png)
+
+How many butterflies are there? They won't keep still, so have a guess. Then there's a net, and some yellow paint. The butterflies are made up, and there's between 100 and 200 of them. The brown ones are girls. A lot of common blue girls are brown.
+
+[Have a guess](https://danielvaughan.com/joos-portfolio/play/sit-down-please.html).
 
 ### Lazy soap
 
