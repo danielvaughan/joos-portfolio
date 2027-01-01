@@ -236,7 +236,7 @@ How things work. Push them and see.
 
 ### Sit down, please
 
-![A green field by the sea with a tent in it. Blue and brown butterflies have sat down in rows of ten, and some have a yellow dot on one wing. Two flags stand in the rows. One says You: 90 and the other says The dots: 130, and the butterflies have gone past both. One's still flying about](pictures/sit-down-please.png)
+![A green field by the sea with a tent in it. Blue and brown butterflies have sat down in rows of ten, and some have a yellow dot on one wing. Two flags stand in the rows. One says You: 90 and the other says The dots: 130, and the butterflies have gone past both. The last few are still coming down](pictures/sit-down-please.png)
 
 How many butterflies are there? They won't keep still, so have a guess. Then there's a net, and some yellow paint. The butterflies are made up, and there's between 100 and 200 of them. The brown ones are girls. A lot of common blue girls are brown.
 
