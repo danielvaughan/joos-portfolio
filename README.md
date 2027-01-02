@@ -14,7 +14,7 @@ Everybody calls me **Joo**. I'm the sprite artist at Dalex Software, in Manchest
 - [Come back tomorrow](#come-back-tomorrow): There's something in there, by Christmas, It's in the lights, The longest night, Nobody's up yet, A year of Manchester, so far, Can he get across?, One flower, There's something in there, Where've they all come from?, Venus draws a star, Eight blues
 - [Patterns](#patterns): Eight perfect shuffles, A scarf that says something, One flower, three ways, Only cats, Three hares, three ears, It doesn't stop, He's in the wool, A tree in one snip, Say it on a bobbin, The snow was birds, A cat, an owl, a cat, There's no cat, Christmas floor, You can walk round it
 - [Who's about](#who's-about): The market, The station, Everybody's going round it, Hiya, Ten to nine, Nobody in, Over the yard, Who's making the tea?, You're under arrest, Something to hold, Who washed my jeans
-- [Look](#look): Where do they go?, Which way's up?, Percy on his head, Not a peep, The feast of Saint Monday, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, One very strict pencil, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
+- [Look](#look): Mind the ceiling, Where do they go?, Which way's up?, Percy on his head, Not a peep, The feast of Saint Monday, Ding dong, it's a dance, Just the cup, What's on?, Ten panels, One very strict pencil, Shall I eat it?, They don't go up trees, Where've you been?, The lorry waits, I shall expect you
 - [Little films](#little-films): What shape is that?, Bed twelve, Somebody has to go first, Percy says slow, The other one, Can't get a word in, Budge up, It answers, One thread
 - [Read to somebody](#read-to-somebody): Two inches, Round the back, Something to say, Half a whistle, A beet, Bell to tree
 - [Is there anybody in?](#is-there-anybody-in?): Look at Your Foot, I'm a tune, Before anybody told me, Do I go back?, Six lines, Only if we both, Is it trying?, That's not Percy
@@ -657,6 +657,12 @@ Somebody washed these with stones. It's one leg, lying down, and every bit's bee
 ## Look
 
 Pictures. The geese go when you touch them, the folding screen opens up, and the lamp, the sun and the cup are yours to move.
+
+### Mind the ceiling
+
+![Four pictures like a lino print, one under another. A Christmas tree fills a yellow front room, with its top bent over under the ceiling, next to a window with red sailing boats in coloured glass. Then the same bent tree leans on a wall by two bins with a gull on one. Then it's dug into a beach in front of a red brick house, at the near end of a row of trees, with three people in bobble hats. Last it's night, and there's a big grassy sand dune cut open. The bent tree's inside it with six others, and in the window of the house, under the red sailing boats, there's another bent tree with its lights on](pictures/mind-the-ceiling.png)
+
+A Christmas tree that was a bit too tall, and where it went next. Keep an eye on its top. They really do this at St Annes, about two thousand old trees in a year. The Wildlife Trust says that in some places there's over ninety metres more dune than in 2012. The house is made up. How fast mine grows, and how a tree looks after six winters in there, are guesses.
 
 ### Where do they go?
 
